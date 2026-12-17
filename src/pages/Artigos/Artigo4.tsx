@@ -51,7 +51,7 @@ const Artigo4 = () => {
             <div className="artigo-category">Guia Financeiro</div>
             <h1 className="artigo-hero-title">Quanto custa ter um rato Twister no Brasil?</h1>
             <p className="artigo-hero-meta">
-              Publicado em: {new Date().toLocaleDateString('pt-BR')} | 
+              Publicado em: 14/01/2026 | 
               Tempo de leitura: 6 minutos
             </p>
           </div>

@@ -9,6 +9,10 @@ import Artigo2 from './Artigo2'
 import Artigo3 from './Artigo3'
 import Artigo4 from './Artigo4'
 import Artigo5 from './Artigo5'
+import Artigo6 from './Artigo6'
+import Artigo7 from './Artigo7'
+import Artigo8 from './Artigo8'
+import Artigo9 from './Artigo9'
 
 // Mapeamento de slugs para componentes
 // Quando adicionar um novo artigo, adicione aqui também!
@@ -18,6 +22,10 @@ const artigoComponents: Record<string, React.ComponentType> = {
   'alimentos-toxicos': Artigo3,
   'custo-brasil': Artigo4,
   'apresentar-rato': Artigo5,
+  'twister-vs-hamster': Artigo6,
+  'doencas-comuns': Artigo7,
+  'primeiros-dias': Artigo8,
+  'limpar-gaiola': Artigo9,
 }
 
 // Função para gerar rotas dinamicamente

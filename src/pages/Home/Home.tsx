@@ -296,6 +296,68 @@ const Home = () => {
           </div>
         </Container>
       </section>
+
+      <section className="home-faq">
+        <Container>
+          <div className="sec-head">
+            <span className="sec-label">06 — Perguntas frequentes</span>
+            <div>
+              <h2>Dúvidas de quem está começando</h2>
+              <p className="sec-sub">Respostas diretas para as perguntas mais buscadas sobre Ratos Twister.</p>
+            </div>
+          </div>
+          <dl className="faq-list">
+            <div className="faq-item">
+              <dt>Rato Twister cheira mal?</dt>
+              <dd>
+                Não, quando a gaiola é limpa com frequência e o substrato é adequado. Odor forte geralmente
+                indica substrato saturado ou rotina de limpeza insuficiente.{' '}
+                <Link to="/artigos/cheira-mal">Como evitar odores</Link>
+              </dd>
+            </div>
+            <div className="faq-item">
+              <dt>Posso ter apenas um rato Twister?</dt>
+              <dd>
+                Não. Ratos são animais de colônia e precisam viver em grupos de pelo menos 2. Um rato sozinho
+                pode ficar apático e deprimido.{' '}
+                <Link to="/artigos/nao-ter-apenas-um">Entenda a regra de ouro</Link>
+              </dd>
+            </div>
+            <div className="faq-item">
+              <dt>Quanto tempo vive um rato Twister?</dt>
+              <dd>
+                A expectativa de vida é de 2 a 3 anos. Alimentação de qualidade, ambiente limpo, enriquecimento
+                diário e acompanhamento veterinário ajudam a garantir uma vida saudável.{' '}
+                <Link to="/basico">Veja os cuidados básicos</Link>
+              </dd>
+            </div>
+            <div className="faq-item">
+              <dt>Quanto custa ter um rato Twister no Brasil?</dt>
+              <dd>
+                O investimento inicial inclui gaiola, substrato e acessórios; os custos mensais ficam
+                principalmente em alimentação e substrato.{' '}
+                <Link to="/artigos/custo-brasil">Confira a tabela de gastos reais</Link>
+              </dd>
+            </div>
+            <div className="faq-item">
+              <dt>Rato Twister é um bom pet para apartamento?</dt>
+              <dd>
+                Sim. São silenciosos, limpos e se adaptam bem a ambientes internos, desde que a gaiola tenha
+                pelo menos 0,5 m³ por rato e recebam enriquecimento diário.{' '}
+                <Link to="/habitacao">Monte a gaiola ideal</Link>
+              </dd>
+            </div>
+            <div className="faq-item">
+              <dt>O que ratos Twister podem comer?</dt>
+              <dd>
+                A base deve ser ração extrusada de qualidade, complementada com vegetais e petiscos ocasionais.
+                Alguns alimentos são tóxicos e devem ser evitados.{' '}
+                <Link to="/alimentacao">Veja os alimentos permitidos e proibidos</Link>
+              </dd>
+            </div>
+          </dl>
+        </Container>
+      </section>
     </div>
   )
 }

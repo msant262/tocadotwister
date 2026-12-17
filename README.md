@@ -74,6 +74,37 @@ npm run build
 3. Lista completa de alimentos tóxicos para ratos
 4. Quanto custa ter um rato Twister no Brasil? (Tabela de gastos)
 5. Como apresentar um rato novo para o grupo (Introdução)
+6. Rato Twister vs. Hamster: diferenças e qual pet combina com você
+7. Doenças comuns em Ratos Twister: sinais, prevenção e quando ir ao veterinário
+8. Primeiros dias com seu Rato Twister: checklist completo do novo tutor
+9. Como limpar a gaiola de ratos Twister: rotina, frequência e produtos seguros
+
+## 🔍 SEO & Agentes de IA
+
+O build de produção gera um site totalmente estático e legível por máquinas:
+
+- **Prerender** (`scripts/prerender.mjs`): cada rota vira HTML completo com conteúdo,
+  `title`, `description`, `canonical`, Open Graph, Twitter Card e JSON-LD
+  (WebSite, WebPage, Article, FAQPage, BreadcrumbList, WebApplication, Organization).
+- **Markdown**: cada página também existe em `.md` (ex.: `/artigos/cheira-mal.md`),
+  referenciada no HTML com `rel="alternate" type="text/markdown"`.
+- **`llms.txt` e `llms-full.txt`**: índice curado e conteúdo completo para LLMs.
+- **`sitemap.xml` e `robots.txt`**: gerados no build, com crawlers de IA liberados.
+- **`og-image.png`**: gerada automaticamente no build.
+- **`404.html`**: shell SPA sem conteúdo prerenderizado.
+- **WebMCP** (`src/lib/webmcp.ts`): registra as ferramentas `buscar-conteudo`,
+  `ler-artigo`, `listar-guias` e `calcular-gaiola` para agentes compatíveis
+  (`window.toolManager`, com fallback para `document.modelContext`).
+  Em navegadores sem suporte é no-op.
+
+### Build de produção
+
+```bash
+npm run build:static   # tsc + vite build + prerender (requer: npx playwright install chromium)
+```
+
+O workflow do GitHub Pages (`.github/workflows/main.yml`) já executa esse pipeline
+a cada push na `main`.
 
 ## 📱 Mobile First
 

@@ -52,7 +52,7 @@ const Artigo3 = () => {
             <div className="artigo-category">Alimentação</div>
             <h1 className="artigo-hero-title">Lista completa de alimentos tóxicos para ratos</h1>
             <p className="artigo-hero-meta">
-              Publicado em: {new Date().toLocaleDateString('pt-BR')} | 
+              Publicado em: 06/01/2026 | 
               Tempo de leitura: 8 minutos
             </p>
           </div>

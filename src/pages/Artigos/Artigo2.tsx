@@ -52,7 +52,7 @@ const Artigo2 = () => {
             <div className="artigo-category">Comportamento</div>
             <h1 className="artigo-hero-title">Por que não posso ter apenas um rato Twister?</h1>
             <p className="artigo-hero-meta">
-              Publicado em: {new Date().toLocaleDateString('pt-BR')} | 
+              Publicado em: 28/12/2025 | 
               Tempo de leitura: 7 minutos
             </p>
           </div>

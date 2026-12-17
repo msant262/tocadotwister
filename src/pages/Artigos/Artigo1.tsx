@@ -42,7 +42,7 @@ const Artigo1 = () => {
             <div className="artigo-category">Cuidados Básicos</div>
             <h1 className="artigo-hero-title">Rato Twister cheira mal? Como evitar odores na gaiola</h1>
             <p className="artigo-hero-meta">
-              Publicado em: {new Date().toLocaleDateString('pt-BR')} | 
+              Publicado em: 20/12/2025 | 
               Tempo de leitura: 8 minutos
             </p>
           </div>
