@@ -108,3 +108,451 @@
     font-size: 1.0625rem;
   }
 }
+
+/* ==========================================================================
+   Sistema editorial de guias (g-*) — Basico, Habitacao, Alimentacao,
+   Enriquecimento, BrasilEuropa. Layout editorial com sumário lateral,
+   tabelas de dados e listas hairline. Sem tiles com emoji.
+   ========================================================================== */
+
+/* Hero tipográfico */
+.g-hero {
+  padding: var(--spacing-3xl) 0 var(--spacing-2xl);
+  border-bottom: 1px solid var(--color-line);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.g-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-sage-green);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+
+.g-kicker::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-sage-green);
+  border-radius: 2px;
+}
+
+.g-hero h1 {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  max-width: 22ch;
+  margin-bottom: 1rem;
+}
+
+.g-lede {
+  font-size: 1.125rem;
+  color: var(--color-soft);
+  font-weight: 500;
+  line-height: 1.6;
+  max-width: 62ch;
+  margin-bottom: 0;
+}
+
+.g-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+
+.g-meta span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.8rem;
+  background-color: var(--color-white);
+  color: var(--color-soft);
+}
+
+/* Layout com sumário */
+.g-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 2.5rem;
+}
+
+.g-toc {
+  position: sticky;
+  top: 104px;
+  align-self: start;
+}
+
+.g-toc-title {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-soft);
+  margin-bottom: 0.8rem;
+}
+
+.g-toc ul {
+  list-style: none;
+}
+
+.g-toc a {
+  display: block;
+  padding: 0.4rem 0 0.4rem 0.8rem;
+  border-left: 1px solid var(--color-line);
+  font-size: 0.85rem;
+  color: var(--color-soft);
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.g-toc a:hover {
+  color: var(--color-lead-gray);
+  border-left-color: var(--color-sage-green);
+}
+
+@media (max-width: 960px) {
+  .g-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .g-toc {
+    display: none;
+  }
+}
+
+/* Seções numeradas */
+.g-section {
+  margin-bottom: 3.2rem;
+  scroll-margin-top: 96px;
+}
+
+.g-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-sage-green);
+  margin-bottom: 0.6rem;
+}
+
+.g-section h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 0.8rem;
+}
+
+.g-intro {
+  color: var(--color-soft);
+  font-size: 1.05rem;
+  max-width: 64ch;
+  margin-bottom: 1.2rem;
+}
+
+.g-section h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 1.6rem 0 0.7rem;
+}
+
+.g-section p {
+  color: var(--color-soft);
+  max-width: 70ch;
+}
+
+.g-section strong {
+  color: var(--color-lead-gray);
+  font-weight: 700;
+}
+
+/* Tabelas de dados */
+.g-table-wrap {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  background-color: var(--color-white);
+}
+
+.g-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.g-table th {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-soft);
+  text-align: left;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--color-line);
+  background-color: var(--color-card);
+  white-space: nowrap;
+}
+
+.g-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: top;
+  color: var(--color-soft);
+}
+
+.g-table td:first-child {
+  color: var(--color-lead-gray);
+  font-weight: 500;
+}
+
+.g-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.g-table tbody tr:hover {
+  background-color: var(--color-card);
+}
+
+.g-table .num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.g-table tr.is-good td {
+  background-color: var(--color-sage-tint);
+}
+
+.g-table tr.is-warn td {
+  background-color: var(--color-mustard-tint);
+}
+
+.g-table tr.is-bad td {
+  background-color: var(--color-danger-tint);
+}
+
+.g-table tr.total td {
+  font-weight: 700;
+  color: var(--color-lead-gray);
+  background-color: var(--color-sage-tint);
+}
+
+/* Listas hairline */
+.g-rows {
+  border-top: 1px solid var(--color-line);
+}
+
+.g-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.3rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.g-row.split {
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.g-row h3,
+.g-row h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.g-row p {
+  color: var(--color-soft);
+  font-size: 0.95rem;
+  margin: 0;
+  max-width: 70ch;
+}
+
+.g-row .meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--color-sage-green);
+  white-space: nowrap;
+}
+
+/* Passos numerados */
+.g-steps {
+  list-style: none;
+  counter-reset: gstep;
+}
+
+.g-steps li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-line);
+  counter-increment: gstep;
+}
+
+.g-steps li::before {
+  content: counter(gstep, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-sage-green);
+  background-color: var(--color-sage-tint);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  align-self: start;
+}
+
+.g-steps h3,
+.g-steps h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+}
+
+.g-steps p {
+  color: var(--color-soft);
+  font-size: 0.95rem;
+  margin: 0;
+  max-width: 70ch;
+}
+
+/* Notas e destaques */
+.g-note {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: 1.2rem 1.4rem;
+  background-color: var(--color-card);
+  margin: 1.2rem 0;
+}
+
+.g-note.info {
+  background-color: var(--color-baby-blue);
+}
+
+.g-note.good {
+  background-color: var(--color-sage-tint);
+}
+
+.g-note.warn {
+  background-color: var(--color-mustard-tint);
+}
+
+.g-note.danger {
+  background-color: var(--color-danger-tint);
+}
+
+.g-note-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-lead-gray);
+  margin-bottom: 0.5rem;
+}
+
+.g-note p {
+  margin: 0;
+  color: var(--color-soft);
+  max-width: 68ch;
+}
+
+.g-note p + p {
+  margin-top: 0.5rem;
+}
+
+/* Badges semânticos */
+.g-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-line);
+  background-color: var(--color-card);
+  color: var(--color-soft);
+  margin-bottom: 0.6rem;
+}
+
+.g-badge.good {
+  background-color: var(--color-sage-tint);
+  color: var(--color-sage-green);
+}
+
+.g-badge.warn {
+  background-color: var(--color-mustard-tint);
+  color: var(--color-mustard-yellow);
+}
+
+.g-badge.danger {
+  background-color: var(--color-danger-tint);
+  color: var(--color-error);
+}
+
+/* Listas pró/contra */
+.g-pros,
+.g-cons {
+  list-style: none;
+}
+
+.g-pros li,
+.g-cons li {
+  padding: 0.3rem 0;
+  color: var(--color-soft);
+  font-size: 0.95rem;
+}
+
+.g-pros li::before {
+  content: '✓';
+  color: var(--color-sage-green);
+  font-weight: 700;
+  margin-right: 0.6rem;
+}
+
+.g-cons li::before {
+  content: '—';
+  color: var(--color-error);
+  margin-right: 0.6rem;
+}
+
+/* Chips */
+.g-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.g-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.7rem;
+  background-color: var(--color-white);
+  color: var(--color-soft);
+}

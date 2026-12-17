@@ -1,10 +1,21 @@
 import { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import anime from 'animejs'
 import Container from '../../components/Container/Container'
-import Card from '../../components/Card/Card'
-import HighlightBox from '../../components/HighlightBox/HighlightBox'
 import '../../styles/shared.css'
 import './BrasilEuropa.css'
+
+const toc = [
+  { id: 'onde-comprar', label: 'Onde comprar' },
+  { id: 'tipos-de-gaiolas', label: 'Tipos de gaiolas' },
+  { id: 'adaptacoes', label: 'Adaptações criativas' },
+  { id: 'alimentacao-substrato', label: 'Alimentação e substrato' },
+  { id: 'brinquedos-acessorios', label: 'Brinquedos e acessórios' },
+  { id: 'veterinarios', label: 'Veterinários' },
+  { id: 'comunidade', label: 'Comunidade e recursos online' },
+  { id: 'custos', label: 'Custos no Brasil' },
+  { id: 'dicas', label: 'Dicas práticas' },
+]
 
 const BrasilEuropa = () => {
   const heroRef = useRef<HTMLDivElement>(null)
@@ -15,720 +26,582 @@ const BrasilEuropa = () => {
       anime({
         targets: heroRef.current,
         opacity: [0, 1],
-        translateY: [30, 0],
-        duration: 800,
+        translateY: [18, 0],
+        duration: 700,
         easing: 'easeOutExpo',
       })
     }
-
     if (contentRef.current) {
-      const sections = contentRef.current.querySelectorAll('.content-section')
+      const sections = contentRef.current.querySelectorAll('.g-section')
       anime({
         targets: sections,
         opacity: [0, 1],
-        translateY: [50, 0],
-        scale: [0.95, 1],
-        delay: (_el, i) => i * 150,
-        duration: 800,
-        easing: 'easeOutElastic(1, .8)',
-      })
-
-      const resourceCards = contentRef.current.querySelectorAll('.resource-card')
-      anime({
-        targets: resourceCards,
-        opacity: [0, 1],
-        scale: [0.9, 1],
-        delay: (_el, i) => 300 + (i * 100),
-        duration: 500,
-        easing: 'easeOutBack',
+        translateY: [20, 0],
+        delay: (_el, i) => i * 90,
+        duration: 600,
+        easing: 'easeOutExpo',
       })
     }
   }, [])
 
   return (
     <div className="page-brasil">
-      <section className="brasil-hero" ref={heroRef}>
-        <Container>
-          <div className="brasil-hero-content">
-            <h1 className="brasil-hero-title">Brasil</h1>
-            <p className="brasil-hero-subtitle">
-              Guia completo de recursos, produtos e serviços disponíveis no Brasil para seus ratos
-            </p>
-          </div>
-        </Container>
-      </section>
       <Container>
-        <div ref={contentRef} className="brasil-page-content">
-
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Gaiolas no Brasil</h2>
-            <p className="section-description">
-              Encontre a gaiola perfeita para seus ratos usando recursos disponíveis no mercado brasileiro.
-            </p>
+        <header className="g-hero" ref={heroRef}>
+          <p className="g-kicker">Guia 05 · Mercado local</p>
+          <h1>Recursos no Brasil</h1>
+          <p className="g-lede">
+            Um guia para encontrar gaiolas, alimentação, substratos, acessórios e atendimento
+            veterinário no mercado brasileiro — com faixas de preço, alternativas e adaptações
+            que cabem na realidade local.
+          </p>
+          <div className="g-meta">
+            <span>Pet shops</span>
+            <span>Lojas online</span>
+            <span>Adaptações criativas</span>
           </div>
+        </header>
 
-          <div className="resources-grid">
-            <div className="resource-card">
-              <div className="resource-icon">🛒</div>
-              <h3>Onde Comprar</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Pet Shops Físicos:</strong>
-                  <ul>
-                    <li>Petz</li>
-                    <li>Cobasi</li>
-                    <li>Pet Center</li>
-                    <li>Lojas locais especializadas</li>
-                  </ul>
+        <div className="g-layout">
+          <nav className="g-toc" aria-label="Neste guia">
+            <p className="g-toc-title">Neste guia</p>
+            <ul>
+              {toc.map((item) => (
+                <li key={item.id}>
+                  <a href={`#${item.id}`}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div ref={contentRef}>
+            <section className="g-section" id="onde-comprar">
+              <span className="g-label">01 — Compras</span>
+              <h2>Onde comprar</h2>
+              <p className="g-intro">
+                Gaiolas aparecem em redes de pet shops, marketplaces e lojas especializadas.
+                Estoque, modelos e preços variam por região e vendedor.
+              </p>
+
+              <div className="g-rows">
+                <div className="g-row">
+                  <h4>Pet shops físicos</h4>
+                  <p>
+                    <strong>Petz, Cobasi, Pet Center</strong> e lojas locais especializadas.
+                    Comprar presencialmente permite conferir as medidas e a malha antes de levar;
+                    a seleção disponível varia por unidade.
+                  </p>
                 </div>
-                <div className="resource-item">
-                  <strong>Lojas Online:</strong>
-                  <ul>
-                    <li>Mercado Livre</li>
-                    <li>Amazon Brasil</li>
-                    <li>Americanas</li>
-                    <li>Magazine Luiza</li>
-                    <li>Shopee</li>
-                  </ul>
+                <div className="g-row">
+                  <h4>Lojas online</h4>
+                  <p>
+                    <strong>Amazon Brasil, Americanas, Magazine Luiza e Shopee.</strong>{' '}
+                    Compare preço, frete e medidas anunciadas; a disponibilidade muda conforme
+                    o vendedor e a região.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h4>Mercado Livre</h4>
+                  <p>
+                    Reúne vendedores e modelos diferentes. Confirme as dimensões, o espaçamento
+                    da malha e o frete antes de fechar a compra.
+                  </p>
                 </div>
               </div>
-            </div>
+            </section>
 
-            <div className="resource-card">
-              <div className="resource-icon">🏠</div>
-              <h3>Tipos de Gaiolas Disponíveis</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Gaiolas de Malha Fina:</strong>
-                  <ul>
-                    <li>Preço: R$ 200-600</li>
-                    <li>Malha: 0.6-0.8cm (pode precisar adaptação)</li>
-                    <li>Múltiplos níveis disponíveis</li>
-                    <li>Fácil de encontrar</li>
-                  </ul>
+            <section className="g-section" id="tipos-de-gaiolas">
+              <span className="g-label">02 — Habitação</span>
+              <h2>Tipos de gaiolas disponíveis</h2>
+              <p className="g-intro">
+                O modelo mais fácil de encontrar nem sempre está pronto para ratos. Meça a malha
+                e avalie o espaço útil, inclusive quando houver múltiplos níveis.
+              </p>
+
+              <div className="g-table-wrap">
+                <table className="g-table">
+                  <thead>
+                    <tr>
+                      <th>Tipo</th>
+                      <th>Preço médio</th>
+                      <th>Observações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Gaiolas de malha fina</td>
+                      <td className="num">R$ 200–600</td>
+                      <td>
+                        Malha de 0,6–0,8 cm, que pode precisar de adaptação. Há modelos com
+                        múltiplos níveis e são fáceis de encontrar.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Gaiolas para hamsters ou coelhos</td>
+                      <td className="num">Preços variados</td>
+                      <td>Podem ser adaptadas para ratos; verifique sempre o tamanho da malha.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="g-note warn">
+                <span className="g-note-label">Atenção à malha</span>
+                <p>
+                  Ratos podem escapar por malhas maiores que 1 cm. Sempre verifique a medida antes
+                  de comprar e, se necessário, reforce a estrutura com tela de arame fino.
+                </p>
+              </div>
+              <p className="g-intro">
+                Para avaliar dimensões e enriquecimento do espaço, consulte o guia de{' '}
+                <Link to="/habitacao">habitação</Link>.
+              </p>
+            </section>
+
+            <section className="g-section" id="adaptacoes">
+              <span className="g-label">03 — Habitação</span>
+              <h2>Adaptações criativas</h2>
+              <p className="g-intro">
+                Telas, móveis e conexões permitem aproveitar materiais encontrados no Brasil para
+                ampliar o habitat sem depender apenas de gaiolas prontas.
+              </p>
+
+              <ol className="g-steps">
+                <li>
+                  <div>
+                    <h4>Reforçar a malha</h4>
+                    <p>
+                      Use <strong>tela de arame fino de 0,5 cm</strong> para reforçar gaiolas com
+                      malha grande. <strong>Materiais:</strong> tela e fixadores, disponíveis em
+                      lojas de construção. <strong>Custo:</strong> varia conforme a área a cobrir
+                      e permite aproveitar a estrutura existente.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h4>Adaptar móveis</h4>
+                    <p>
+                      Transforme estantes ou armários em gaiolas grandes usando telas.{' '}
+                      <strong>Materiais:</strong> móvel, telas e ferramentas. <strong>Custo:</strong>{' '}
+                      depende do móvel e dos materiais, mas pode oferecer muito espaço por um preço
+                      menor.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h4>Montar gaiolas modulares</h4>
+                    <p>
+                      Combine múltiplas gaiolas pequenas conectadas com túneis para criar um habitat
+                      grande. <strong>Materiais:</strong> gaiolas e túneis. <strong>Custo:</strong>{' '}
+                      varia com o número de módulos e conexões.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <section className="g-section" id="alimentacao-substrato">
+              <span className="g-label">04 — Nutrição e higiene</span>
+              <h2>Alimentação e substrato no Brasil</h2>
+              <p className="g-intro">
+                Pet shops, lojas de ração, feiras e supermercados suprem a maior parte das
+                necessidades. A procedência da madeira e a composição dos alimentos merecem atenção.
+              </p>
+
+              <h3>Substratos</h3>
+              <div className="g-rows">
+                <div className="g-row split">
+                  <div>
+                    <span className="g-badge good">Recomendado</span>
+                    <h4>Celulose</h4>
+                    <p>
+                      Muito absorvente, com bom controle de odor, sem poeira e segura para ratos.
+                      Encontrada em pet shops físicos e online; marcas disponíveis incluem{' '}
+                      <strong>Chipsi</strong> e <strong>Carefresh</strong> (importado).
+                    </p>
+                  </div>
+                  <span className="meta">R$ 30–80 / pacote</span>
                 </div>
-                <div className="resource-item">
-                  <strong>Gaiolas para Hamsters/Coelhos:</strong>
-                  <ul>
-                    <li>Podem ser adaptadas para ratos</li>
-                    <li>Verificar tamanho da malha</li>
-                    <li>Preços variados</li>
-                  </ul>
+                <div className="g-row split">
+                  <div>
+                    <span className="g-badge warn">Madeira segura</span>
+                    <h4>Granulado de madeira</h4>
+                    <p>
+                      Absorvente, com bom controle de odor e econômico em grandes quantidades.
+                      Vendido em pet shops e lojas de ração. Use apenas madeiras seguras: evite
+                      pinus, eucalipto e outras madeiras tóxicas.
+                    </p>
+                  </div>
+                  <span className="meta">R$ 20–50 / saco</span>
+                </div>
+                <div className="g-row">
+                  <h4>Maravalha de madeira segura</h4>
+                  <p>
+                    Disponível em pet shops e econômica. Verifique sempre o tipo de madeira antes
+                    de usar.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h4>Papel picado</h4>
+                  <p>
+                    Alternativa para fazer em casa: use papel sem tinta. É econômico e seguro.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h4>Substratos de papel reciclado</h4>
+                  <p>
+                    Disponíveis em pet shops, são ecológicos e oferecem boa absorção.
+                  </p>
                 </div>
               </div>
-            </div>
 
-            <div className="resource-card highlight">
-              <div className="resource-icon">🔧</div>
-              <h3>Adaptações Criativas</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Opção 1: Reforçar Malha</strong>
-                  <p>Use tela de arame fino (0.5cm) para reforçar gaiolas com malha grande. Disponível em lojas de construção.</p>
+              <h3>Rações e alimentos</h3>
+              <div className="g-rows">
+                <div className="g-row">
+                  <h4>Rações para hamsters ou coelhos</h4>
+                  <p>
+                    Podem ser usadas para ratos, mas é preciso verificar a composição e evitar
+                    rações com muitos açúcares. Marcas citadas no mercado:{' '}
+                    <strong>Nutrópica, Golden e Friskies</strong>.
+                  </p>
                 </div>
-                <div className="resource-item">
-                  <strong>Opção 2: Adaptar Móveis</strong>
-                  <p>Transforme estantes ou armários em gaiolas grandes usando telas. Muito espaço por preço menor!</p>
+                <div className="g-row">
+                  <h4>Rações importadas</h4>
+                  <p>
+                    <strong>Science Selective</strong> é encontrada em alguns pet shops;{' '}
+                    <strong>Oxbow</strong> é rara, mas está disponível online. Os preços costumam
+                    ser mais altos.
+                  </p>
                 </div>
-                <div className="resource-item">
-                  <strong>Opção 3: Gaiolas Modulares</strong>
-                  <p>Combine múltiplas gaiolas pequenas conectadas com túneis para criar um habitat grande.</p>
+                <div className="g-row">
+                  <h4>Alimentos frescos</h4>
+                  <p>
+                    O Brasil oferece grande variedade de frutas e legumes frescos o ano todo.
+                    Compre em <strong>feiras livres</strong>, que costumam ter o melhor preço, ou
+                    em sacolões, supermercados e hortifrutis.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h4>Frutas e legumes locais</h4>
+                  <p>
+                    Banana, geralmente muito barata, mamão, abóbora, brócolis, cenoura e muitas
+                    outras opções locais podem variar a dieta.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h4>Petiscos comerciais</h4>
+                  <p>
+                    Disponíveis em pet shops. Verifique os ingredientes e use com moderação.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h4>Petiscos naturais</h4>
+                  <p>
+                    Nozes e sementes de feiras e supermercados, frutas secas e ovos cozidos são
+                    alternativas aos petiscos industrializados.
+                  </p>
                 </div>
               </div>
-            </div>
-          </div>
 
-          <HighlightBox variant="info" icon="💡">
-            <p>
-              <strong>Dica:</strong> Sempre verifique o tamanho da malha antes de comprar. 
-              Ratos podem escapar por malhas maiores que 1cm. Se necessário, use tela de arame 
-              fino para reforçar.
-            </p>
-          </HighlightBox>
-        </Card>
-      </section>
+              <div className="g-note info">
+                <span className="g-note-label">Complementação</span>
+                <p>
+                  Como rações específicas para ratos são raras no Brasil, complemente a dieta com
+                  alimentos frescos variados. Isso ajuda a suprir lacunas nutricionais e costuma
+                  sair muito mais barato.
+                </p>
+              </div>
+              <p className="g-intro">
+                Veja como montar uma dieta adequada no guia de{' '}
+                <Link to="/alimentacao">alimentação</Link>.
+              </p>
+            </section>
 
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Substratos no Brasil</h2>
-            <p className="section-description">
-              Encontre os melhores substratos disponíveis no mercado brasileiro para seus ratos.
-            </p>
-          </div>
+            <section className="g-section" id="brinquedos-acessorios">
+              <span className="g-label">05 — Enriquecimento</span>
+              <h2>Brinquedos e acessórios</h2>
+              <p className="g-intro">
+                É possível comprar itens prontos ou criar enriquecimento com materiais baratos,
+                reciclados e encontrados em lojas de bairro.
+              </p>
 
-          <div className="resources-grid">
-            <div className="resource-card highlight">
-              <div className="resource-icon">✅</div>
-              <h3>Celulose</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Características:</strong>
-                  <ul>
-                    <li>Muito absorvente</li>
-                    <li>Controle de odor bom</li>
-                    <li>Sem poeira</li>
-                    <li>Seguro para ratos</li>
-                  </ul>
+              <div className="g-rows">
+                <div className="g-row">
+                  <h4>Pet shops</h4>
+                  <p>
+                    Procure brinquedos para hamsters e coelhos, redes de descanso, casinhas,
+                    escadas e túneis.
+                  </p>
                 </div>
-                <div className="resource-item">
-                  <strong>Onde encontrar:</strong>
-                  <ul>
-                    <li>Pet shops físicos e online</li>
-                    <li>Marcas: Chipsi, Carefresh (importado)</li>
-                    <li>Preço: R$ 30-80 por pacote</li>
-                  </ul>
+                <div className="g-row">
+                  <h4>Lojas online</h4>
+                  <p>
+                    Mercado Livre, Shopee, Amazon Brasil e lojas especializadas em pets reúnem
+                    brinquedos e acessórios.
+                  </p>
                 </div>
-                <div className="resource-recommendation">
-                  <strong>✅ RECOMENDADO:</strong> Excelente opção brasileira!
+                <div className="g-row">
+                  <h4>DIY: materiais baratos no Brasil</h4>
+                  <p>
+                    Rolos de papel higiênico são gratuitos; caixas de papelão podem ser conseguidas
+                    em supermercados; cordas de algodão, em lojas de tecido; e madeira segura, em
+                    lojas de construção.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h4>Onde encontrar materiais</h4>
+                  <p>
+                    Lojas de R$ 1,99, lojas de construção, lojas de tecido e a reciclagem doméstica
+                    são boas fontes para projetos caseiros.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h4>Lojas de artesanato e construção</h4>
+                  <p>
+                    Lojas de artesanato oferecem materiais para DIY, cordas, tecidos e ferramentas
+                    básicas. Lojas de construção fornecem telas de arame, madeira segura e
+                    ferramentas.
+                  </p>
                 </div>
               </div>
-            </div>
+            </section>
 
-            <div className="resource-card">
-              <div className="resource-icon">🌲</div>
-              <h3>Granulado de Madeira</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Características:</strong>
-                  <ul>
-                    <li>Absorvente</li>
-                    <li>Controle de odor bom</li>
-                    <li>Econômico em grandes quantidades</li>
-                  </ul>
+            <section className="g-section" id="veterinarios">
+              <span className="g-label">06 — Saúde</span>
+              <h2>Veterinários no Brasil</h2>
+              <p className="g-intro">
+                O atendimento a animais exóticos e pequenos mamíferos exige pesquisa antecipada.
+                Nem todo profissional tem experiência com ratos.
+              </p>
+
+              <div className="g-rows">
+                <div className="g-row">
+                  <span className="g-badge warn">Desafio local</span>
+                  <h4>Situação no Brasil</h4>
+                  <p>
+                    Veterinários de exóticos são raros e estão concentrados em grandes centros
+                    urbanos. Muitos profissionais não têm experiência com ratos, pode ser difícil
+                    encontrar atendimento qualificado e os custos podem ser altos.
+                  </p>
                 </div>
-                <div className="resource-item">
-                  <strong>Onde encontrar:</strong>
-                  <ul>
-                    <li>Pet shops</li>
-                    <li>Lojas de ração</li>
-                    <li>Preço: R$ 20-50 por saco</li>
-                  </ul>
+                <div className="g-row">
+                  <h4>Grupos e comunidades</h4>
+                  <p>
+                    Busque indicações em grupos no Facebook e no WhatsApp, fóruns online e redes
+                    sociais de tutores.
+                  </p>
                 </div>
-                <div className="resource-warning">
-                  <strong>⚠️ ATENÇÃO:</strong> Apenas madeiras seguras! Evite pinus, eucalipto e outras madeiras tóxicas.
+                <div className="g-row">
+                  <h4>Pesquisa online</h4>
+                  <p>
+                    Pesquise por “veterinário exóticos [sua cidade]”, consulte o CRMV do seu estado
+                    e peça recomendações em grupos.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h4>Antes de precisar</h4>
+                  <p>
+                    Identifique um veterinário antes de uma emergência, salve contatos, visite a
+                    clínica previamente e pergunte sobre a experiência do profissional com ratos.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h4>Em emergências</h4>
+                  <p>
+                    Tenha o contato salvo no celular, saiba o endereço da clínica, prepare o
+                    transporte e mantenha um kit de emergência em casa.
+                  </p>
                 </div>
               </div>
-            </div>
 
-            <div className="resource-card">
-              <div className="resource-icon">📄</div>
-              <h3>Outras Opções</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Maravalha (Madeira Segura):</strong>
-                  <ul>
-                    <li>Disponível em pet shops</li>
-                    <li>Econômica</li>
-                    <li>Verificar tipo de madeira</li>
-                  </ul>
-                </div>
-                <div className="resource-item">
-                  <strong>Papel Picado:</strong>
-                  <ul>
-                    <li>Faça você mesmo</li>
-                    <li>Use papel sem tinta</li>
-                    <li>Econômico e seguro</li>
-                  </ul>
-                </div>
-                <div className="resource-item">
-                  <strong>Substratos de Papel Reciclado:</strong>
-                  <ul>
-                    <li>Disponíveis em pet shops</li>
-                    <li>Ecológicos</li>
-                    <li>Boa absorção</li>
-                  </ul>
-                </div>
+              <div className="g-note danger">
+                <span className="g-note-label">Crítico</span>
+                <p>
+                  Sempre tenha um veterinário de exóticos identificado antes de precisar.
+                  Emergências acontecem, e procurar atendimento só nesse momento faz perder tempo.
+                  Pesquise na sua região e mantenha o contato salvo.
+                </p>
               </div>
-            </div>
-          </div>
-        </Card>
-      </section>
+            </section>
 
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Ração e Alimentação no Brasil</h2>
-            <p className="section-description">
-              Encontre rações e alimentos adequados para seus ratos no mercado brasileiro.
-            </p>
-          </div>
+            <section className="g-section" id="comunidade">
+              <span className="g-label">07 — Rede de apoio</span>
+              <h2>Comunidade e recursos online</h2>
+              <p className="g-intro">
+                Outros tutores ajudam a localizar produtos e profissionais, além de compartilhar
+                experiências que fazem sentido para a realidade brasileira.
+              </p>
 
-          <div className="resources-grid">
-            <div className="resource-card">
-              <div className="resource-icon">🍽️</div>
-              <h3>Rações Disponíveis</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Rações para Hamsters/Coelhos:</strong>
-                  <ul>
-                    <li>Podem ser usadas para ratos</li>
-                    <li>Verificar composição</li>
-                    <li>Evitar rações com muitos açúcares</li>
-                    <li>Marcas: Nutrópica, Golden, Friskies</li>
-                  </ul>
+              <div className="g-rows">
+                <div className="g-row">
+                  <h4>Facebook</h4>
+                  <p>
+                    Há grupos de tutores de ratos e grupos regionais para compartilhar experiências
+                    e recomendações de produtos e veterinários.
+                  </p>
                 </div>
-                <div className="resource-item">
-                  <strong>Rações Importadas:</strong>
-                  <ul>
-                    <li>Science Selective (encontrada em alguns pet shops)</li>
-                    <li>Oxbow (rara, mas disponível online)</li>
-                    <li>Preços mais altos</li>
-                  </ul>
+                <div className="g-row">
+                  <h4>WhatsApp</h4>
+                  <p>
+                    Grupos locais oferecem suporte rápido e compartilhamento de dicas.
+                  </p>
                 </div>
-              </div>
-            </div>
-
-            <div className="resource-card highlight">
-              <div className="resource-icon">🍎</div>
-              <h3>Alimentos Frescos</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Vantagem do Brasil:</strong>
-                  <p>Grande variedade de frutas e legumes frescos disponíveis o ano todo!</p>
+                <div className="g-row">
+                  <h4>Conteúdo em português</h4>
+                  <p>
+                    Sites especializados, blogs de tutores, vídeos no YouTube, fóruns e comunidades
+                    ampliam o repertório de cuidados.
+                  </p>
                 </div>
-                <div className="resource-item">
-                  <strong>Onde comprar:</strong>
-                  <ul>
-                    <li>Feiras livres (melhor preço)</li>
-                    <li>Sacolões</li>
-                    <li>Supermercados</li>
-                    <li>Hortifruti</li>
-                  </ul>
+                <div className="g-row">
+                  <h4>Conteúdo em inglês</h4>
+                  <p>
+                    Vale traduzir recursos europeus e americanos, incluindo guias completos e
+                    pesquisas científicas.
+                  </p>
                 </div>
-                <div className="resource-item">
-                  <strong>Frutas e Legumes Locais:</strong>
-                  <ul>
-                    <li>Banana (muito barata)</li>
-                    <li>Mamão</li>
-                    <li>Abóbora</li>
-                    <li>Brócolis</li>
-                    <li>Cenoura</li>
-                    <li>E muitos outros!</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="resource-card">
-              <div className="resource-icon">🥜</div>
-              <h3>Petiscos e Suplementos</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Petiscos Comerciais:</strong>
-                  <ul>
-                    <li>Disponíveis em pet shops</li>
-                    <li>Verificar ingredientes</li>
-                    <li>Usar com moderação</li>
-                  </ul>
-                </div>
-                <div className="resource-item">
-                  <strong>Petiscos Naturais:</strong>
-                  <ul>
-                    <li>Nozes e sementes (feiras e supermercados)</li>
-                    <li>Frutas secas</li>
-                    <li>Ovos cozidos</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <HighlightBox variant="info" icon="💡">
-            <p>
-              <strong>Dica:</strong> Como rações específicas para ratos são raras no Brasil, 
-              complemente a dieta com alimentos frescos variados. Isso compensa qualquer 
-              deficiência nutricional e é muito mais barato!
-            </p>
-          </HighlightBox>
-        </Card>
-      </section>
-
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Brinquedos e Acessórios</h2>
-            <p className="section-description">
-              Encontre ou crie brinquedos e acessórios para enriquecer o ambiente dos seus ratos.
-            </p>
-          </div>
-
-          <div className="resources-grid">
-            <div className="resource-card">
-              <div className="resource-icon">🛒</div>
-              <h3>Onde Comprar</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Pet Shops:</strong>
-                  <ul>
-                    <li>Brinquedos para hamsters/coelhos</li>
-                    <li>Rede de descanso</li>
-                    <li>Casinhas</li>
-                    <li>Escadas e túneis</li>
-                  </ul>
-                </div>
-                <div className="resource-item">
-                  <strong>Lojas Online:</strong>
-                  <ul>
-                    <li>Mercado Livre</li>
-                    <li>Shopee</li>
-                    <li>Amazon Brasil</li>
-                    <li>Lojas especializadas em pets</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="resource-card highlight">
-              <div className="resource-icon">🛠️</div>
-              <h3>DIY - Faça Você Mesmo</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Materiais Baratos no Brasil:</strong>
-                  <ul>
-                    <li>Rolos de papel higiênico (grátis!)</li>
-                    <li>Caixas de papelão (supermercados)</li>
-                    <li>Cordas de algodão (lojas de tecido)</li>
-                    <li>Madeira (lojas de construção)</li>
-                  </ul>
-                </div>
-                <div className="resource-item">
-                  <strong>Onde Encontrar Materiais:</strong>
-                  <ul>
-                    <li>Lojas de R$ 1,99</li>
-                    <li>Lojas de construção</li>
-                    <li>Lojas de tecido</li>
-                    <li>Reciclagem doméstica</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="resource-card">
-              <div className="resource-icon">🏪</div>
-              <h3>Lojas Especializadas</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Lojas de Artesanato:</strong>
-                  <ul>
-                    <li>Materiais para DIY</li>
-                    <li>Cordas e tecidos</li>
-                    <li>Ferramentas básicas</li>
-                  </ul>
-                </div>
-                <div className="resource-item">
-                  <strong>Lojas de Construção:</strong>
-                  <ul>
-                    <li>Telas de arame</li>
-                    <li>Madeira segura</li>
-                    <li>Ferramentas</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Card>
-      </section>
-
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Veterinários no Brasil</h2>
-            <p className="section-description">
-              Encontre veterinários especializados em animais exóticos e pequenos mamíferos no Brasil.
-            </p>
-          </div>
-
-          <div className="resources-grid">
-            <div className="resource-card warning">
-              <div className="resource-icon">⚠️</div>
-              <h3>Situação no Brasil</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Desafios:</strong>
-                  <ul>
-                    <li>Veterinários de exóticos são <strong>raros</strong></li>
-                    <li>Muitos veterinários não têm experiência com ratos</li>
-                    <li>Pode ser difícil encontrar profissionais qualificados</li>
-                    <li>Custos podem ser altos</li>
-                    <li>Concentrados em grandes centros urbanos</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="resource-card">
-              <div className="resource-icon">🔍</div>
-              <h3>Como Encontrar</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Grupos e Comunidades:</strong>
-                  <ul>
-                    <li>Grupos no Facebook</li>
-                    <li>Grupos no WhatsApp</li>
-                    <li>Fóruns online</li>
-                    <li>Redes sociais de tutores</li>
-                  </ul>
-                </div>
-                <div className="resource-item">
-                  <strong>Pesquisa Online:</strong>
-                  <ul>
-                    <li>Busque por "veterinário exóticos [sua cidade]"</li>
-                    <li>Consulte CRMV do seu estado</li>
-                    <li>Peça recomendações em grupos</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="resource-card highlight">
-              <div className="resource-icon">💡</div>
-              <h3>Dicas Importantes</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Antes de Precisar:</strong>
-                  <ul>
-                    <li>Identifique um veterinário ANTES de precisar</li>
-                    <li>Salve contatos de emergência</li>
-                    <li>Visite a clínica antes de uma emergência</li>
-                    <li>Pergunte sobre experiência com ratos</li>
-                  </ul>
-                </div>
-                <div className="resource-item">
-                  <strong>Em Emergências:</strong>
-                  <ul>
-                    <li>Tenha contato salvo no celular</li>
-                    <li>Saiba o endereço da clínica</li>
-                    <li>Tenha transporte preparado</li>
-                    <li>Mantenha kit de emergência em casa</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <HighlightBox variant="warning" icon="⚠️">
-            <p>
-              <strong>CRÍTICO:</strong> Sempre tenha um veterinário de exóticos identificado 
-              ANTES de precisar! Emergências acontecem e você não quer perder tempo procurando. 
-              Pesquise na sua região e mantenha contato salvo.
-            </p>
-          </HighlightBox>
-        </Card>
-      </section>
-
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Comunidade e Recursos Online</h2>
-            <p className="section-description">
-              Conecte-se com outros tutores de ratos no Brasil e acesse recursos úteis.
-            </p>
-          </div>
-
-          <div className="resources-grid">
-            <div className="resource-card">
-              <div className="resource-icon">👥</div>
-              <h3>Grupos e Comunidades</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Facebook:</strong>
-                  <ul>
-                    <li>Grupos de tutores de ratos</li>
-                    <li>Grupos regionais</li>
-                    <li>Compartilhamento de experiências</li>
-                    <li>Recomendações de produtos e veterinários</li>
-                  </ul>
-                </div>
-                <div className="resource-item">
-                  <strong>WhatsApp:</strong>
-                  <ul>
-                    <li>Grupos locais</li>
-                    <li>Suporte rápido</li>
-                    <li>Compartilhamento de dicas</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="resource-card">
-              <div className="resource-icon">📚</div>
-              <h3>Recursos Online</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>Conteúdo em Português:</strong>
-                  <ul>
-                    <li>Sites especializados</li>
-                    <li>Blogs de tutores</li>
-                    <li>Vídeos no YouTube</li>
-                    <li>Fóruns e comunidades</li>
-                  </ul>
-                </div>
-                <div className="resource-item">
-                  <strong>Conteúdo em Inglês (traduzir):</strong>
-                  <ul>
-                    <li>Recursos europeus e americanos</li>
-                    <li>Guias completos</li>
-                    <li>Pesquisas científicas</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="resource-card highlight">
-              <div className="resource-icon">🤝</div>
-              <h3>Benefícios da Comunidade</h3>
-              <div className="resource-list">
-                <div className="resource-item">
-                  <strong>O que você ganha:</strong>
-                  <ul>
+                <div className="g-row">
+                  <h4>Benefícios da comunidade</h4>
+                  <ul className="g-pros">
                     <li>Dicas específicas para o Brasil</li>
-                    <li>Recomendações de produtos locais</li>
-                    <li>Indicações de veterinários</li>
-                    <li>Suporte emocional</li>
-                    <li>Compartilhamento de experiências</li>
+                    <li>Recomendações de produtos locais e indicações de veterinários</li>
+                    <li>Suporte emocional e compartilhamento de experiências</li>
                     <li>Alertas sobre produtos perigosos</li>
                   </ul>
                 </div>
               </div>
-            </div>
+            </section>
+
+            <section className="g-section" id="custos">
+              <span className="g-label">08 — Planejamento financeiro</span>
+              <h2>Custos no Brasil</h2>
+              <p className="g-intro">
+                As faixas abaixo reúnem gastos iniciais, mensais e eventuais. Elas variam com a
+                região, a qualidade dos produtos e as necessidades de saúde.
+              </p>
+
+              <div className="g-table-wrap">
+                <table className="g-table">
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Referência</th>
+                      <th>Faixa</th>
+                      <th>Observações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Gaiola</td>
+                      <td>Inicial</td>
+                      <td className="num">R$ 200–600</td>
+                      <td>Depende do tamanho e da qualidade; adaptações criativas podem reduzir o custo.</td>
+                    </tr>
+                    <tr>
+                      <td>Substrato</td>
+                      <td>Mensal</td>
+                      <td className="num">R$ 30–80</td>
+                      <td>Celulose é a melhor opção; comprar em grandes quantidades economiza.</td>
+                    </tr>
+                    <tr>
+                      <td>Ração</td>
+                      <td>Mensal</td>
+                      <td className="num">R$ 20–60</td>
+                      <td>Ração para hamsters ou coelhos; alimentos frescos complementam e são baratos.</td>
+                    </tr>
+                    <tr>
+                      <td>Brinquedos e acessórios</td>
+                      <td>Conforme necessário</td>
+                      <td className="num">R$ 0–200</td>
+                      <td>DIY pode ser quase grátis, e materiais reciclados são ótimos.</td>
+                    </tr>
+                    <tr>
+                      <td>Consulta veterinária</td>
+                      <td>Por consulta</td>
+                      <td className="num">R$ 100–300</td>
+                      <td>Varia muito por região; emergências podem custar mais.</td>
+                    </tr>
+                    <tr>
+                      <td>Medicamentos e tratamentos</td>
+                      <td>Por tratamento</td>
+                      <td className="num">R$ 50–500+</td>
+                      <td>Depende do problema; alguns medicamentos são caros.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="g-note info">
+                <span className="g-note-label">Dica de economia</span>
+                <p>
+                  Brinquedos caseiros, adaptações de gaiolas e alimentos frescos de feiras podem
+                  economizar muito sem comprometer a qualidade de vida dos ratos.
+                </p>
+              </div>
+              <p className="g-intro">
+                Veja o detalhamento no artigo{' '}
+                <Link to="/artigos/custo-brasil">quanto custa ter um rato Twister no Brasil?</Link>
+              </p>
+            </section>
+
+            <section className="g-section" id="dicas">
+              <span className="g-label">09 — Economia</span>
+              <h2>Dicas práticas</h2>
+              <p className="g-intro">
+                Comparar canais, comprar com planejamento e usar a criatividade ajuda a aproveitar
+                o mercado brasileiro sem abrir mão do essencial.
+              </p>
+
+              <div className="g-rows">
+                <div className="g-row">
+                  <h4>Compare preços e frete</h4>
+                  <p>
+                    Mercado Livre, Shopee e Amazon podem ter preços diferentes para o mesmo produto.
+                    Compare lojas e plataformas e inclua o frete no valor final.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h4>Aproveite as feiras livres</h4>
+                  <p>
+                    Frutas e legumes frescos costumam custar muito menos que no supermercado e são
+                    ótimos para complementar a dieta dos ratos.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h4>Seja criativo</h4>
+                  <p>
+                    Materiais reciclados e brinquedos DIY são econômicos, divertidos e permitem
+                    personalização total para os ratos.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h4>Participe de grupos</h4>
+                  <p>
+                    Grupos brasileiros compartilham dicas específicas para a nossa realidade,
+                    recomendações de produtos locais e indicações de veterinários.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h4>Compre em quantidade</h4>
+                  <p>
+                    Substratos e rações em grandes quantidades saem mais baratos. Organize compras
+                    coletivas com outros tutores.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h4>Priorize o essencial</h4>
+                  <p>
+                    Invista primeiro em espaço adequado, alimentação balanceada, enriquecimento e
+                    cuidados veterinários. O resto é complemento.
+                  </p>
+                </div>
+              </div>
+            </section>
           </div>
-        </Card>
-      </section>
-
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Custos no Brasil</h2>
-            <p className="section-description">
-              Entenda os custos de manter ratos no Brasil e como economizar.
-            </p>
-          </div>
-
-          <div className="costs-breakdown">
-            <div className="cost-item-modern">
-              <div className="cost-icon">🏠</div>
-              <h3>Gaiola</h3>
-              <div className="cost-range">R$ 200 - 600</div>
-              <p>Depende do tamanho e qualidade. Adaptações criativas podem reduzir custos.</p>
-            </div>
-
-            <div className="cost-item-modern">
-              <div className="cost-icon">🌿</div>
-              <h3>Substrato (mensal)</h3>
-              <div className="cost-range">R$ 30 - 80</div>
-              <p>Celulose é a melhor opção. Comprar em grandes quantidades economiza.</p>
-            </div>
-
-            <div className="cost-item-modern">
-              <div className="cost-icon">🍽️</div>
-              <h3>Ração (mensal)</h3>
-              <div className="cost-range">R$ 20 - 60</div>
-              <p>Ração para hamsters/coelhos. Alimentos frescos complementam e são baratos.</p>
-            </div>
-
-            <div className="cost-item-modern">
-              <div className="cost-icon">🎪</div>
-              <h3>Brinquedos e Acessórios</h3>
-              <div className="cost-range">R$ 0 - 200</div>
-              <p>DIY pode ser quase grátis! Materiais reciclados são ótimos.</p>
-            </div>
-
-            <div className="cost-item-modern">
-              <div className="cost-icon">👨‍⚕️</div>
-              <h3>Consulta Veterinária</h3>
-              <div className="cost-range">R$ 100 - 300</div>
-              <p>Varia muito por região. Emergências podem custar mais.</p>
-            </div>
-
-            <div className="cost-item-modern">
-              <div className="cost-icon">💊</div>
-              <h3>Medicamentos e Tratamentos</h3>
-              <div className="cost-range">R$ 50 - 500+</div>
-              <p>Depende do problema. Alguns medicamentos são caros.</p>
-            </div>
-          </div>
-
-          <HighlightBox variant="info" icon="💰">
-            <p>
-              <strong>Dica de Economia:</strong> Use criatividade e DIY para reduzir custos! 
-              Brinquedos caseiros, adaptações de gaiolas e alimentos frescos de feiras podem 
-              economizar muito dinheiro sem comprometer a qualidade de vida dos seus ratos.
-            </p>
-          </HighlightBox>
-        </Card>
-      </section>
-
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Dicas para Aproveitar o Melhor do Brasil</h2>
-            <p className="section-description">
-              Aproveite as vantagens do mercado brasileiro para criar o melhor ambiente para seus ratos.
-            </p>
-          </div>
-
-          <div className="tips-grid-modern">
-            <div className="tip-card">
-              <div className="tip-icon">🛒</div>
-              <h3>Compare Preços</h3>
-              <p>
-                Compare preços entre diferentes lojas e plataformas online. Mercado Livre, 
-                Shopee e Amazon podem ter preços diferentes para o mesmo produto.
-              </p>
-            </div>
-
-            <div className="tip-card">
-              <div className="tip-icon">🌾</div>
-              <h3>Aproveite Feiras Livres</h3>
-              <p>
-                Feiras livres oferecem frutas e legumes frescos a preços muito menores que 
-                supermercados. Perfeito para complementar a dieta dos ratos!
-              </p>
-            </div>
-
-            <div className="tip-card">
-              <div className="tip-icon">🛠️</div>
-              <h3>Seja Criativo</h3>
-              <p>
-                Use materiais reciclados e faça brinquedos DIY. É econômico, divertido e 
-                permite personalização total para seus ratos.
-              </p>
-            </div>
-
-            <div className="tip-card">
-              <div className="tip-icon">👥</div>
-              <h3>Participe de Grupos</h3>
-              <p>
-                Grupos brasileiros compartilham dicas específicas para nossa realidade, 
-                recomendações de produtos locais e indicações de veterinários.
-              </p>
-            </div>
-
-            <div className="tip-card">
-              <div className="tip-icon">📦</div>
-              <h3>Compre em Quantidade</h3>
-              <p>
-                Substratos e rações comprados em grandes quantidades saem mais baratos. 
-                Organize-se com outros tutores para compras coletivas.
-              </p>
-            </div>
-
-            <div className="tip-card">
-              <div className="tip-icon">✅</div>
-              <h3>Priorize o Essencial</h3>
-              <p>
-                Foque no que é realmente importante: espaço adequado, alimentação balanceada, 
-                enriquecimento e cuidados veterinários. O resto é complemento.
-              </p>
-            </div>
-          </div>
-        </Card>
-      </section>
-      </div>
-    </Container>
+        </div>
+      </Container>
     </div>
   )
 }

@@ -2,1278 +2,723 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import anime from 'animejs'
 import Container from '../../components/Container/Container'
-import Card from '../../components/Card/Card'
-import Button from '../../components/Button/Button'
 import '../../styles/shared.css'
 import './Habitacao.css'
 
+const toc = [
+  { id: 'calculo-espaco', label: 'Cálculo de espaço' },
+  { id: 'gaiola-aquario', label: 'Gaiola vs. aquário' },
+  { id: 'tipos-gaiola', label: 'Tipos de gaiola' },
+  { id: 'substratos', label: 'Substratos' },
+  { id: 'limpeza', label: 'Limpeza e manutenção' },
+  { id: 'acessorios', label: 'Acessórios essenciais' },
+  { id: 'montagem', label: 'Montagem passo a passo' },
+  { id: 'problemas', label: 'Problemas comuns' },
+  { id: 'custos', label: 'Custos' },
+  { id: 'localizacao', label: 'Localização da gaiola' },
+]
+
 const Habitacao = () => {
   const heroRef = useRef<HTMLDivElement>(null)
-  const cardsRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    // Animar hero
     if (heroRef.current) {
       anime({
         targets: heroRef.current,
         opacity: [0, 1],
-        translateY: [30, 0],
-        duration: 800,
+        translateY: [18, 0],
+        duration: 700,
         easing: 'easeOutExpo',
       })
     }
-
-    // Animar seções de conteúdo
-    if (cardsRef.current) {
-      const cards = cardsRef.current.querySelectorAll('.content-section')
+    if (contentRef.current) {
+      const sections = contentRef.current.querySelectorAll('.g-section')
       anime({
-        targets: cards,
+        targets: sections,
         opacity: [0, 1],
-        translateY: [50, 0],
-        scale: [0.95, 1],
-        delay: (_el, i) => i * 150,
-        duration: 800,
-        easing: 'easeOutElastic(1, .8)',
-      })
-
-      // Animar comparison items
-      const comparisonItems = cardsRef.current.querySelectorAll('.comparison-item')
-      anime({
-        targets: comparisonItems,
-        opacity: [0, 1],
-        translateX: [-30, 0],
-        delay: (_el, i) => 600 + (i * 100),
+        translateY: [20, 0],
+        delay: (_el, i) => i * 90,
         duration: 600,
         easing: 'easeOutExpo',
-      })
-
-      // Animar substrate items
-      const substrateItems = cardsRef.current.querySelectorAll('.substrate-item')
-      anime({
-        targets: substrateItems,
-        opacity: [0, 1],
-        scale: [0.9, 1],
-        delay: (_el, i) => 400 + (i * 100),
-        duration: 500,
-        easing: 'easeOutBack',
       })
     }
   }, [])
 
   return (
     <div className="page-habitacao">
-      <section className="habitacao-hero" ref={heroRef}>
-        <Container>
-          <div className="habitacao-hero-content">
-            <h1 className="habitacao-hero-title">Habitação - A Gaiola Ideal</h1>
-            <p className="habitacao-hero-subtitle">
-              Aprenda a escolher e montar o ambiente perfeito para seus ratos
-            </p>
-          </div>
-        </Container>
-      </section>
       <Container>
-        <div ref={cardsRef} className="habitacao-page-content">
-
-      <section className="content-section">
-        <Card>
-          <h2>Cálculo de Espaço</h2>
-          <p>
-            O espaço mínimo recomendado é calculado pelo <strong>volume</strong> da gaiola, 
-            não apenas pela área do piso. Ratos são escaladores e precisam de altura.
+        <header className="g-hero" ref={heroRef}>
+          <p className="g-kicker">Guia 02 · Habitação</p>
+          <h1>Habitação: a gaiola ideal</h1>
+          <p className="g-lede">
+            Como calcular o espaço, escolher uma gaiola ventilada, montar cada nível e
+            manter o ambiente seguro, confortável e limpo para o seu grupo de ratos.
           </p>
-          
-          <h3>Fórmula de Cálculo</h3>
-          <div className="formula-box">
-            <p>
-              <strong>Volume mínimo por rato:</strong> 0,5 m³ (500 litros)
-            </p>
-            <p>
-              <strong>Fórmula:</strong> Altura × Largura × Profundidade = Volume total
-            </p>
-            <p>
-              <strong>Exemplo:</strong> Uma gaiola de 100cm × 50cm × 80cm = 0,4 m³
-            </p>
-            <p className="note">
-              Esta gaiola seria adequada para <strong>1 rato</strong>, mas lembre-se: 
-              nunca tenha apenas um! O mínimo são 2 ratos, então você precisaria de 
-              pelo menos 0,8 m³ de volume.
-            </p>
+          <div className="g-meta">
+            <span>0,5 m³ por rato</span>
+            <span>Grupo mínimo: 2 ratos</span>
+            <span>Substrato sem poeira</span>
           </div>
+        </header>
 
-          <div className="cta-box">
-            <div className="cta-content">
-              <div className="cta-icon-large">🧮</div>
-              <h3>Calculadora de Gaiola</h3>
-              <p>Descubra quantos ratos cabem na sua gaiola com nossa calculadora interativa!</p>
-              <Button as={Link} to="/calculadora" size="lg" className="cta-button">
-                <span>Calcular Agora</span>
-                <span className="cta-arrow">→</span>
-              </Button>
-            </div>
-          </div>
-        </Card>
-      </section>
+        <div className="g-layout">
+          <nav className="g-toc" aria-label="Neste guia">
+            <p className="g-toc-title">Neste guia</p>
+            <ul>
+              {toc.map((item) => (
+                <li key={item.id}>
+                  <a href={`#${item.id}`}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Gaiola vs. Aquário</h2>
-            <p className="section-description">
-              Entenda por que gaiolas são essenciais e aquários são perigosos para ratos
-            </p>
-          </div>
-          
-          <div className="danger-alert-modern">
-            <div className="danger-icon">🚫</div>
-            <div className="danger-content">
-              <h3>⚠️ PROIBIDO: Aquários e Terrários</h3>
-              <p>
-                <strong>Nunca use aquários ou terrários de vidro para ratos!</strong> 
-                Eles são extremamente perigosos e podem causar doenças fatais.
+          <div ref={contentRef}>
+            <section className="g-section" id="calculo-espaco">
+              <span className="g-label">01 — Cálculo de espaço</span>
+              <h2>Quanto espaço os ratos precisam?</h2>
+              <p className="g-intro">
+                O espaço mínimo é calculado pelo <strong>volume</strong> da gaiola, não apenas
+                pela área do piso. Ratos são escaladores e precisam aproveitar também a altura.
               </p>
-            </div>
-          </div>
 
-          <div className="comparison-modern">
-            <div className="comparison-card bad-modern">
-              <div className="comparison-header">
-                <div className="comparison-icon">❌</div>
-                <h3>Aquários</h3>
-                <span className="comparison-badge danger-badge">PERIGOSO</span>
-              </div>
-              <div className="comparison-content">
-                <div className="comparison-point">
-                  <span className="point-icon">💨</span>
-                  <div>
-                    <strong>Ventilação Inadequada</strong>
-                    <p>Amônia se acumula rapidamente, causando intoxicação</p>
-                  </div>
+              <div className="g-note info">
+                <span className="g-note-label">Fórmula de cálculo</span>
+                <p><strong>Volume mínimo por rato:</strong> 0,5 m³ (500 litros).</p>
+                <div className="g-chips">
+                  <span className="g-chip">Altura × largura × profundidade = volume total</span>
+                  <span className="g-chip">100 cm × 50 cm × 80 cm = 0,4 m³</span>
                 </div>
-                <div className="comparison-point">
-                  <span className="point-icon">💧</span>
-                  <div>
-                    <strong>Umidade Alta</strong>
-                    <p>Causa problemas respiratórios graves e infecções</p>
-                  </div>
-                </div>
-                <div className="comparison-point">
-                  <span className="point-icon">🚫</span>
-                  <div>
-                    <strong>Sem Escalada</strong>
-                    <p>Ratos não podem usar suas habilidades naturais</p>
-                  </div>
-                </div>
-                <div className="comparison-point">
-                  <span className="point-icon">🌡️</span>
-                  <div>
-                    <strong>Calor Excessivo</strong>
-                    <p>Vidro retém calor, causando superaquecimento</p>
-                  </div>
-                </div>
-                <div className="comparison-point">
-                  <span className="point-icon">🏥</span>
-                  <div>
-                    <strong>Doenças Respiratórias</strong>
-                    <p>Risco muito alto de infecções fatais</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="comparison-card good-modern">
-              <div className="comparison-header">
-                <div className="comparison-icon">✅</div>
-                <h3>Gaiolas de Malha</h3>
-                <span className="comparison-badge success-badge">RECOMENDADO</span>
-              </div>
-              <div className="comparison-content">
-                <div className="comparison-point">
-                  <span className="point-icon">💨</span>
-                  <div>
-                    <strong>Ventilação Excelente</strong>
-                    <p>Ar circula livremente, mantendo ambiente saudável</p>
-                  </div>
-                </div>
-                <div className="comparison-point">
-                  <span className="point-icon">💧</span>
-                  <div>
-                    <strong>Umidade Controlada</strong>
-                    <p>Ambiente seco e saudável, sem acúmulo de umidade</p>
-                  </div>
-                </div>
-                <div className="comparison-point">
-                  <span className="point-icon">🧗</span>
-                  <div>
-                    <strong>Escalada Natural</strong>
-                    <p>Ratos podem subir, explorar e exercitar</p>
-                  </div>
-                </div>
-                <div className="comparison-point">
-                  <span className="point-icon">🌡️</span>
-                  <div>
-                    <strong>Temperatura Adequada</strong>
-                    <p>Não retém calor excessivo, mantém temperatura ideal</p>
-                  </div>
-                </div>
-                <div className="comparison-point">
-                  <span className="point-icon">❤️</span>
-                  <div>
-                    <strong>Saúde Respiratória</strong>
-                    <p>Risco muito menor de doenças e infecções</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Card>
-      </section>
-
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Substratos Seguros</h2>
-            <p className="section-description">
-              O substrato (cama) é fundamental para a saúde dos seus ratos. Ele absorve 
-              urina, controla odores e fornece conforto.
-            </p>
-          </div>
-
-          <div className="substrates-modern">
-            <div className="substrates-section">
-              <div className="section-title-modern">
-                <span className="title-icon">✅</span>
-                <h3>Substratos Recomendados</h3>
-              </div>
-              
-              <div className="substrate-grid">
-                <div className="substrate-card recommended-modern">
-                  <div className="substrate-header">
-                    <div className="substrate-icon">📄</div>
-                    <h4>Celulose</h4>
-                  </div>
-                  <div className="substrate-features">
-                    <div className="feature-tag">Absorvente</div>
-                    <div className="feature-tag">Sem poeira</div>
-                    <div className="feature-tag">Biodegradável</div>
-                  </div>
-                  <p className="substrate-description">
-                    Fácil de encontrar no Brasil, ideal para iniciantes. 
-                    Excelente custo-benefício.
-                  </p>
-                  <div className="substrate-where">
-                    <strong>📍 Onde encontrar:</strong> Pet shops, lojas online
-                  </div>
-                </div>
-
-                <div className="substrate-card recommended-modern">
-                  <div className="substrate-header">
-                    <div className="substrate-icon">🌿</div>
-                    <h4>Hemp (Cânhamo)</h4>
-                  </div>
-                  <div className="substrate-features">
-                    <div className="feature-tag">Muito absorvente</div>
-                    <div className="feature-tag">Controle de odor</div>
-                    <div className="feature-tag">Sustentável</div>
-                  </div>
-                  <p className="substrate-description">
-                    Tendência europeia, considerado um dos melhores substratos. 
-                    Controle de odor excelente.
-                  </p>
-                  <div className="substrate-where">
-                    <strong>📍 Onde encontrar:</strong> Importado ou lojas especializadas
-                  </div>
-                </div>
-
-                <div className="substrate-card recommended-modern">
-                  <div className="substrate-header">
-                    <div className="substrate-icon">🪵</div>
-                    <h4>Granulado de Madeira</h4>
-                  </div>
-                  <div className="substrate-features">
-                    <div className="feature-tag">Absorvente</div>
-                    <div className="feature-tag">Econômico</div>
-                    <div className="feature-tag warning-tag">⚠️ Sem pinus</div>
-                  </div>
-                  <p className="substrate-description">
-                    Econômico em grandes quantidades, controle de odor bom. 
-                    <strong> ATENÇÃO:</strong> Apenas madeiras seguras (evite pinus).
-                  </p>
-                  <div className="substrate-where">
-                    <strong>📍 Onde encontrar:</strong> Pet shops, lojas especializadas
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="substrates-section">
-              <div className="section-title-modern danger-title">
-                <span className="title-icon">❌</span>
-                <h3>Substratos Perigosos</h3>
-              </div>
-              
-              <div className="substrate-grid">
-                <div className="substrate-card dangerous-modern">
-                  <div className="substrate-header">
-                    <div className="substrate-icon">⚠️</div>
-                    <h4>Maravalha de Pinus</h4>
-                    <span className="danger-label">FATAL</span>
-                  </div>
-                  <div className="danger-reasons">
-                    <div className="danger-reason">
-                      <span className="danger-mark">⚠️</span>
-                      <p><strong>Contém fenóis tóxicos</strong> que causam problemas respiratórios graves</p>
-                    </div>
-                    <div className="danger-reason">
-                      <span className="danger-mark">💀</span>
-                      <p><strong>Pode ser fatal</strong> para ratos</p>
-                    </div>
-                  </div>
-                  <div className="danger-warning">
-                    <strong>🚨 NUNCA use maravalha de pinus ou qualquer madeira de coníferas!</strong>
-                  </div>
-                </div>
-
-                <div className="substrate-card dangerous-modern">
-                  <div className="substrate-header">
-                    <div className="substrate-icon">⚠️</div>
-                    <h4>Serragem Fina</h4>
-                    <span className="danger-label">PERIGOSO</span>
-                  </div>
-                  <div className="danger-reasons">
-                    <div className="danger-reason">
-                      <span className="danger-mark">💨</span>
-                      <p><strong>Poeira excessiva</strong> causa problemas respiratórios</p>
-                    </div>
-                    <div className="danger-reason">
-                      <span className="danger-mark">🏥</span>
-                      <p>Pode levar a <strong>infecções respiratórias</strong></p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="substrate-card dangerous-modern">
-                  <div className="substrate-header">
-                    <div className="substrate-icon">⚠️</div>
-                    <h4>Jornal</h4>
-                    <span className="danger-label">TÓXICO</span>
-                  </div>
-                  <div className="danger-reasons">
-                    <div className="danger-reason">
-                      <span className="danger-mark">🖨️</span>
-                      <p><strong>Tinta tóxica</strong> pode ser ingerida</p>
-                    </div>
-                    <div className="danger-reason">
-                      <span className="danger-mark">💧</span>
-                      <p><strong>Não absorve bem</strong>, mantém umidade</p>
-                    </div>
-                    <div className="danger-reason">
-                      <span className="danger-mark">🏥</span>
-                      <p>Pode causar <strong>problemas de saúde</strong></p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Card>
-      </section>
-
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Tipos de Gaiolas</h2>
-            <p className="section-description">
-              Existem diferentes tipos de gaiolas disponíveis no mercado. Cada uma tem suas 
-              vantagens e desvantagens. Escolha a melhor opção para você e seus ratos.
-            </p>
-          </div>
-
-          <div className="cage-types-compact">
-            <div className="cage-type-compact featured">
-              <div className="cage-compact-header">
-                <div className="cage-title-section">
-                  <div className="cage-icon-compact">🏗️</div>
-                  <h3>Gaiolas de Malha Fina</h3>
-                  <span className="cage-badge-compact">⭐ MELHOR PARA BRASIL</span>
-                </div>
-                <div className="cage-pros-section">
-                  <h4>✅ Vantagens</h4>
-                  <ul>
-                    <li>Ventilação excelente</li>
-                    <li>Permite escalada natural</li>
-                    <li>Fácil de limpar</li>
-                    <li>Disponível no Brasil</li>
-                    <li>Bom custo-benefício</li>
-                  </ul>
-                </div>
-                <div className="cage-cons-section">
-                  <h4>⚠️ Atenção</h4>
-                  <ul>
-                    <li>Verifique o espaçamento da malha</li>
-                    <li>Algumas podem ter qualidade variável</li>
-                  </ul>
-                </div>
-              </div>
-              <div className="cage-price-compact">
-                <strong>💰 Preço:</strong> R$ 500 - R$ 1.500
-              </div>
-            </div>
-
-            <div className="cage-type-compact">
-              <div className="cage-compact-header">
-                <div className="cage-title-section">
-                  <div className="cage-icon-compact">🔧</div>
-                  <h3>Gaiolas DIY</h3>
-                  <span className="cage-badge-compact creative">🔧 DIY</span>
-                </div>
-                <div className="cage-pros-section">
-                  <h4>✅ Vantagens</h4>
-                  <ul>
-                    <li>Totalmente personalizável</li>
-                    <li>Pode ser mais barato</li>
-                    <li>Tamanho sob medida</li>
-                    <li>Satisfação de criar algo único</li>
-                  </ul>
-                </div>
-                <div className="cage-cons-section">
-                  <h4>⚠️ Requisitos</h4>
-                  <ul>
-                    <li>Requer conhecimento técnico</li>
-                    <li>Precisa garantir segurança total</li>
-                    <li>Tempo de construção</li>
-                    <li>Pode ser trabalhoso</li>
-                  </ul>
-                </div>
-              </div>
-              <div className="cage-price-compact">
-                <strong>💰 Preço:</strong> R$ 300 - R$ 1.000 (materiais)
-              </div>
-            </div>
-          </div>
-
-          <div className="cage-orientation-section">
-            <h3>Gaiolas Verticais vs. Horizontais</h3>
-            <div className="orientation-comparison">
-              <div className="orientation-card vertical">
-                <div className="orientation-icon">⬆️</div>
-                <h4>Gaiolas Verticais</h4>
                 <p>
-                  <strong>Ideal para ratos!</strong> Gaiolas altas aproveitam melhor o espaço 
-                  e permitem que os ratos escalem, exercitando suas habilidades naturais.
+                  <strong>No exemplo acima:</strong> a gaiola seria adequada para 1 rato, mas
+                  companhia não é opcional. Como o mínimo são 2 ratos, seriam necessários pelo
+                  menos 0,8 m³ de volume segundo esse exemplo.
                 </p>
-                <ul>
-                  <li>✅ Aproveitam melhor o espaço vertical</li>
-                  <li>✅ Permitem múltiplos níveis</li>
-                  <li>✅ Estimulam escalada e exercício</li>
-                  <li>✅ Mais adequadas para comportamento natural</li>
-                </ul>
-                <div className="orientation-note">
-                  <strong>Recomendado:</strong> Mínimo 60-80cm de altura
-                </div>
               </div>
 
-              <div className="orientation-card horizontal">
-                <div className="orientation-icon">➡️</div>
-                <h4>Gaiolas Horizontais</h4>
-                <p>
-                  <strong>Menos ideal.</strong> Gaiolas largas mas baixas não aproveitam 
-                  bem o espaço e limitam as atividades de escalada dos ratos.
-                </p>
-                <ul>
-                  <li>⚠️ Menos espaço vertical para escalada</li>
-                  <li>⚠️ Limitam comportamento natural</li>
-                  <li>⚠️ Ocupam mais espaço no chão</li>
-                  <li>✅ Podem ser úteis para ratos idosos ou com limitações</li>
-                </ul>
-                <div className="orientation-note warning">
-                  <strong>Atenção:</strong> Prefira gaiolas verticais sempre que possível
-                </div>
-              </div>
-            </div>
-          </div>
-        </Card>
-      </section>
-
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Localização da Gaiola</h2>
-            <p className="section-description">
-              A localização da gaiola é crucial para o bem-estar dos seus ratos. 
-              Escolha um local que atenda às necessidades deles.
-            </p>
-          </div>
-
-          <div className="location-comparison">
-            <div className="location-card ideal-location">
-              <div className="location-header">
-                <div className="location-icon-large">✅</div>
-                <h3>Locais Ideais</h3>
-                <span className="location-badge success">RECOMENDADO</span>
-              </div>
-              <div className="location-points">
-                <div className="location-point">
-                  <div className="point-number">1</div>
-                  <div className="point-content">
-                    <strong>Altura Média</strong>
-                    <p>Coloque a gaiola na altura dos olhos ou um pouco acima. Isso facilita interação e observação.</p>
-                  </div>
-                </div>
-                <div className="location-point">
-                  <div className="point-number">2</div>
-                  <div className="point-content">
-                    <strong>Área Social</strong>
-                    <p>Onde a família passa tempo (sala, escritório). Ratos gostam de estar perto das pessoas.</p>
-                  </div>
-                </div>
-                <div className="location-point">
-                  <div className="point-number">3</div>
-                  <div className="point-content">
-                    <strong>Ventilação Adequada</strong>
-                    <p>Bem ventilado, mas sem correntes de ar diretas. Ar fresco é essencial.</p>
-                  </div>
-                </div>
-                <div className="location-point">
-                  <div className="point-number">4</div>
-                  <div className="point-content">
-                    <strong>Luz Natural</strong>
-                    <p>Acesso à luz do dia, mas não sol direto. Mantém ciclo circadiano natural.</p>
-                  </div>
-                </div>
-                <div className="location-point">
-                  <div className="point-number">5</div>
-                  <div className="point-content">
-                    <strong>Temperatura Ideal</strong>
-                    <p>Entre 18°C e 24°C, longe de aquecedores/ar condicionado diretos.</p>
-                  </div>
-                </div>
-                <div className="location-point">
-                  <div className="point-number">6</div>
-                  <div className="point-content">
-                    <strong>Superfície Estável</strong>
-                    <p>Sem vibrações, em local seguro onde não possa cair ou ser derrubada.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="location-card avoid-location">
-              <div className="location-header">
-                <div className="location-icon-large">❌</div>
-                <h3>Locais a Evitar</h3>
-                <span className="location-badge danger">PERIGOSO</span>
-              </div>
-              <div className="location-points">
-                <div className="location-point danger-point">
-                  <div className="point-icon-danger">🚫</div>
-                  <div className="point-content">
-                    <strong>Chão</strong>
-                    <p>Muito baixo, exposto a correntes de ar, poeira e umidade do chão.</p>
-                  </div>
-                </div>
-                <div className="location-point danger-point">
-                  <div className="point-icon-danger">🚫</div>
-                  <div className="point-content">
-                    <strong>Garagem</strong>
-                    <p>Fumos, produtos químicos, temperatura instável, risco de acidentes.</p>
-                  </div>
-                </div>
-                <div className="location-point danger-point">
-                  <div className="point-icon-danger">🚫</div>
-                  <div className="point-content">
-                    <strong>Cozinha</strong>
-                    <p>Fumos de cozimento, produtos de limpeza, risco de contaminação.</p>
-                  </div>
-                </div>
-                <div className="location-point danger-point">
-                  <div className="point-icon-danger">🚫</div>
-                  <div className="point-content">
-                    <strong>Quarto</strong>
-                    <p>Ruído noturno pode incomodar (ratos são crepusculares e ativos à noite).</p>
-                  </div>
-                </div>
-                <div className="location-point danger-point">
-                  <div className="point-icon-danger">🚫</div>
-                  <div className="point-content">
-                    <strong>Varanda</strong>
-                    <p>Exposição ao sol, chuva, mudanças bruscas de temperatura, risco de superaquecimento.</p>
-                  </div>
-                </div>
-                <div className="location-point danger-point">
-                  <div className="point-icon-danger">🚫</div>
-                  <div className="point-content">
-                    <strong>Perto de Janelas</strong>
-                    <p>Correntes de ar diretas e mudanças bruscas de temperatura.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Card>
-      </section>
-
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Manutenção e Limpeza</h2>
-            <p className="section-description">
-              Manter a gaiola limpa é essencial para a saúde dos seus ratos. Uma rotina de 
-              limpeza adequada previne doenças e odores.
-            </p>
-          </div>
-
-          <div className="cleaning-schedule-modern">
-            <div className="cleaning-card daily">
-              <div className="cleaning-header">
-                <div className="cleaning-icon-large">🧹</div>
-                <div>
-                  <h3>Limpeza Diária</h3>
-                  <span className="cleaning-frequency">Todos os dias</span>
-                </div>
-              </div>
-              <div className="cleaning-tasks">
-                <div className="cleaning-task">
-                  <span className="task-icon">🍽️</span>
-                  <span>Remover restos de comida</span>
-                </div>
-                <div className="cleaning-task">
-                  <span className="task-icon">💧</span>
-                  <span>Trocar água dos bebedouros</span>
-                </div>
-                <div className="cleaning-task">
-                  <span className="task-icon">💩</span>
-                  <span>Verificar fezes em excesso</span>
-                </div>
-                <div className="cleaning-task">
-                  <span className="task-icon">🧽</span>
-                  <span>Limpar áreas molhadas</span>
-                </div>
-              </div>
-              <div className="cleaning-time">
-                <strong>⏱️ Tempo:</strong> 5-10 minutos
-              </div>
-            </div>
-
-            <div className="cleaning-card weekly">
-              <div className="cleaning-header">
-                <div className="cleaning-icon-large">🧽</div>
-                <div>
-                  <h3>Limpeza Semanal</h3>
-                  <span className="cleaning-frequency">Uma vez por semana</span>
-                </div>
-              </div>
-              <div className="cleaning-tasks">
-                <div className="cleaning-task">
-                  <span className="task-icon">🛏️</span>
-                  <span>Trocar todo o substrato</span>
-                </div>
-                <div className="cleaning-task">
-                  <span className="task-icon">🍽️</span>
-                  <span>Lavar potes de comida e água</span>
-                </div>
-                <div className="cleaning-task">
-                  <span className="task-icon">🎪</span>
-                  <span>Limpar brinquedos e acessórios</span>
-                </div>
-                <div className="cleaning-task">
-                  <span className="task-icon">🔍</span>
-                  <span>Verificar estado da gaiola</span>
-                </div>
-              </div>
-              <div className="cleaning-time">
-                <strong>⏱️ Tempo:</strong> 30-45 minutos
-              </div>
-            </div>
-
-            <div className="cleaning-card monthly">
-              <div className="cleaning-header">
-                <div className="cleaning-icon-large">✨</div>
-                <div>
-                  <h3>Limpeza Mensal</h3>
-                  <span className="cleaning-frequency">Uma vez por mês</span>
-                </div>
-              </div>
-              <div className="cleaning-tasks">
-                <div className="cleaning-task">
-                  <span className="task-icon">🔧</span>
-                  <span>Desmontar e lavar toda a gaiola</span>
-                </div>
-                <div className="cleaning-task">
-                  <span className="task-icon">🧴</span>
-                  <span>Desinfetar com produto seguro</span>
-                </div>
-                <div className="cleaning-task">
-                  <span className="task-icon">🔍</span>
-                  <span>Verificar e reparar danos</span>
-                </div>
-                <div className="cleaning-task">
-                  <span className="task-icon">🎨</span>
-                  <span>Reorganizar layout</span>
-                </div>
-              </div>
-              <div className="cleaning-time">
-                <strong>⏱️ Tempo:</strong> 1-2 horas
-              </div>
-            </div>
-          </div>
-
-          <div className="cleaning-warning-modern">
-            <div className="warning-icon">⚠️</div>
-            <div className="warning-content">
-              <h4>Produtos de Limpeza Seguros</h4>
-              <p>
-                <strong>Use apenas produtos seguros para animais!</strong> Evite produtos com 
-                amônia, cloro ou fragrâncias fortes. <strong>Vinagre branco diluído</strong> 
-                (1 parte vinagre para 3 partes água) é uma opção segura e eficaz.
+              <p className="g-intro">
+                Meça a sua gaiola e descubra quantos ratos ela acomoda com a{' '}
+                <Link to="/calculadora">calculadora de gaiola</Link>.
               </p>
-              <div className="safe-products">
-                <span className="product-tag safe">✅ Vinagre branco diluído</span>
-                <span className="product-tag safe">✅ Água e sabão neutro</span>
-                <span className="product-tag safe">✅ Produtos específicos para pets</span>
-                <span className="product-tag unsafe">❌ Amônia</span>
-                <span className="product-tag unsafe">❌ Cloro</span>
-                <span className="product-tag unsafe">❌ Fragrâncias fortes</span>
-              </div>
-            </div>
-          </div>
-        </Card>
-      </section>
+            </section>
 
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Acessórios Essenciais</h2>
-            <p className="section-description">
-              Além da gaiola e substrato, existem acessórios essenciais que todo rato precisa 
-              para viver confortavelmente e com saúde.
-            </p>
-          </div>
-
-          <div className="accessories-categories">
-            <div className="accessory-category">
-              <div className="category-header">
-                <h3>⭐ Essenciais (Obrigatórios)</h3>
-                <p>Itens que você DEVE ter</p>
-              </div>
-              <div className="accessories-grid-modern">
-                <div className="accessory-card-modern essential">
-                  <div className="accessory-badge">ESSENCIAL</div>
-                  <div className="accessory-icon-modern">💧</div>
-                  <h4>Bebedouros de Bilha</h4>
-                  <div className="accessory-details">
-                    <div className="detail-item">
-                      <strong>📊 Quantidade:</strong> Mínimo 1 por rato, ideal 2 por rato
-                    </div>
-                    <div className="detail-item">
-                      <strong>🔧 Tipos:</strong> Bebedouros de bilha com bico de aço inoxidável
-                    </div>
-                    <div className="detail-item">
-                      <strong>🧹 Manutenção:</strong> Limpar e trocar água diariamente
-                    </div>
-                    <div className="detail-item">
-                      <strong>📍 Posicionamento:</strong> Fixar na altura adequada
-                    </div>
-                  </div>
-                  <div className="accessory-price">💰 R$ 15 - R$ 40 cada</div>
-                </div>
-
-                <div className="accessory-card-modern essential">
-                  <div className="accessory-badge">ESSENCIAL</div>
-                  <div className="accessory-icon-modern">🍽️</div>
-                  <h4>Potes de Comida</h4>
-                  <div className="accessory-details">
-                    <div className="detail-item">
-                      <strong>📊 Quantidade:</strong> 1-2 potes para o grupo
-                    </div>
-                    <div className="detail-item">
-                      <strong>🔧 Material:</strong> Cerâmica pesada ou aço inoxidável
-                    </div>
-                    <div className="detail-item">
-                      <strong>📏 Tamanho:</strong> Suficiente para a ração diária
-                    </div>
-                    <div className="detail-item">
-                      <strong>💡 Dica:</strong> Potes pesados evitam que sejam virados
-                    </div>
-                  </div>
-                  <div className="accessory-price">💰 R$ 10 - R$ 30 cada</div>
-                </div>
-
-                <div className="accessory-card-modern essential">
-                  <div className="accessory-badge">ESSENCIAL</div>
-                  <div className="accessory-icon-modern">🏠</div>
-                  <h4>Tocas e Esconderijos</h4>
-                  <div className="accessory-details">
-                    <div className="detail-item">
-                      <strong>📊 Quantidade:</strong> Mínimo 1 por rato, ideal 2 por rato
-                    </div>
-                    <div className="detail-item">
-                      <strong>🔧 Tipos:</strong> Casinhas de plástico, madeira ou tecido
-                    </div>
-                    <div className="detail-item">
-                      <strong>❤️ Importância:</strong> Ratos precisam de lugares seguros
-                    </div>
-                    <div className="detail-item">
-                      <strong>💡 Dica:</strong> Múltiplas tocas reduzem conflitos
-                    </div>
-                  </div>
-                  <div className="accessory-price">💰 R$ 20 - R$ 80 cada</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="accessory-category">
-              <div className="category-header">
-                <h3>⭐ Importantes (Recomendados)</h3>
-                <p>Itens que melhoram muito a qualidade de vida</p>
-              </div>
-              <div className="accessories-grid-modern">
-                <div className="accessory-card-modern important">
-                  <div className="accessory-badge important-badge">IMPORTANTE</div>
-                  <div className="accessory-icon-modern">🪜</div>
-                  <h4>Plataformas e Níveis</h4>
-                  <div className="accessory-details">
-                    <div className="detail-item">
-                      <strong>🎯 Função:</strong> Criar múltiplos níveis na gaiola
-                    </div>
-                    <div className="detail-item">
-                      <strong>🔧 Material:</strong> Madeira segura, plástico ou metal
-                    </div>
-                    <div className="detail-item">
-                      <strong>📈 Benefício:</strong> Aumenta o espaço utilizável
-                    </div>
-                    <div className="detail-item">
-                      <strong>💡 Dica:</strong> Conecte com rampas ou escadas
-                    </div>
-                  </div>
-                  <div className="accessory-price">💰 R$ 30 - R$ 100</div>
-                </div>
-
-                <div className="accessory-card-modern important">
-                  <div className="accessory-badge important-badge">IMPORTANTE</div>
-                  <div className="accessory-icon-modern">🕸️</div>
-                  <h4>Redes e Cordas</h4>
-                  <div className="accessory-details">
-                    <div className="detail-item">
-                      <strong>🎯 Função:</strong> Criar áreas de escalada e descanso
-                    </div>
-                    <div className="detail-item">
-                      <strong>🔧 Material:</strong> Corda de algodão ou sisal
-                    </div>
-                    <div className="detail-item">
-                      <strong>📈 Benefício:</strong> Exercício e enriquecimento
-                    </div>
-                    <div className="detail-item">
-                      <strong>💡 Dica:</strong> Troque quando desgastadas
-                    </div>
-                  </div>
-                  <div className="accessory-price">💰 R$ 15 - R$ 50</div>
-                </div>
-
-                <div className="accessory-card-modern optional">
-                  <div className="accessory-badge optional-badge">OPCIONAL</div>
-                  <div className="accessory-icon-modern">🎪</div>
-                  <h4>Brinquedos e Enriquecimento</h4>
-                  <div className="accessory-details">
-                    <div className="detail-item">
-                      <strong>🎯 Tipos:</strong> Rodas, túneis, brinquedos de madeira
-                    </div>
-                    <div className="detail-item">
-                      <strong>❤️ Importância:</strong> Previne tédio e comportamentos destrutivos
-                    </div>
-                    <div className="detail-item">
-                      <strong>🔄 Rotatividade:</strong> Troque brinquedos regularmente
-                    </div>
-                    <div className="detail-item">
-                      <strong>💡 Dica:</strong> Muitos podem ser feitos em casa (DIY)
-                    </div>
-                  </div>
-                  <div className="accessory-price">💰 R$ 10 - R$ 80</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Card>
-      </section>
-
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Dicas de Montagem</h2>
-            <p className="section-description">
-              A organização da gaiola é tão importante quanto o tamanho. Uma gaiola bem 
-              organizada oferece mais espaço, segurança e enriquecimento para seus ratos.
-            </p>
-          </div>
-
-          <div className="setup-tips-modern">
-            <div className="setup-tip-modern">
-              <div className="tip-number">1</div>
-              <div className="tip-content">
-                <h4>Distribuição de Níveis</h4>
-                <p>
-                  Crie pelo menos 2-3 níveis na gaiola usando plataformas. Isso aumenta 
-                  significativamente o espaço utilizável. Conecte os níveis com rampas, 
-                  escadas ou redes.
-                </p>
-                <div className="tip-benefit">
-                  <span className="benefit-icon">📈</span>
-                  <span>Aumenta o espaço utilizável em até 200%</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="setup-tip-modern">
-              <div className="tip-number">2</div>
-              <div className="tip-content">
-                <h4>Zonas Funcionais</h4>
-                <p>
-                  Organize a gaiola em zonas: área de alimentação (potes), área de descanso 
-                  (tocas), área de exercício (redes, brinquedos) e área de higiene (canto 
-                  com substrato mais profundo).
-                </p>
-                <div className="tip-benefit">
-                  <span className="benefit-icon">🎯</span>
-                  <span>Melhora organização e bem-estar</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="setup-tip-modern">
-              <div className="tip-number">3</div>
-              <div className="tip-content">
-                <h4>Múltiplas Tocas</h4>
-                <p>
-                  Coloque pelo menos uma toca por rato em diferentes níveis. Isso permite 
-                  que cada rato tenha seu espaço e reduz conflitos. Use tocas de diferentes 
-                  tamanhos e materiais.
-                </p>
-                <div className="tip-benefit">
-                  <span className="benefit-icon">❤️</span>
-                  <span>Reduz conflitos e estresse</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="setup-tip-modern">
-              <div className="tip-number">4</div>
-              <div className="tip-content">
-                <h4>Rotas de Fuga</h4>
-                <p>
-                  Sempre tenha múltiplas rotas entre os níveis. Se um rato for perseguido, 
-                  precisa de caminhos alternativos para escapar. Isso previne bullying e 
-                  estresse.
-                </p>
-                <div className="tip-benefit">
-                  <span className="benefit-icon">🛡️</span>
-                  <span>Previne bullying e agressão</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="setup-tip-modern">
-              <div className="tip-number">5</div>
-              <div className="tip-content">
-                <h4>Espaço para Exercício</h4>
-                <p>
-                  Reserve áreas abertas para corrida e brincadeiras. Não encha a gaiola 
-                  completamente - ratos precisam de espaço para se mover livremente.
-                </p>
-                <div className="tip-benefit">
-                  <span className="benefit-icon">🏃</span>
-                  <span>Permite exercício e brincadeiras</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="setup-tip-modern">
-              <div className="tip-number">6</div>
-              <div className="tip-content">
-                <h4>Segurança em Primeiro Lugar</h4>
-                <p>
-                  Verifique que todos os acessórios estão bem fixados. Plataformas devem 
-                  ser estáveis, redes não devem ter buracos grandes, e brinquedos não devem 
-                  ter partes soltas que possam ser engolidas.
-                </p>
-                <div className="tip-benefit">
-                  <span className="benefit-icon">🔒</span>
-                  <span>Previne acidentes e ferimentos</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Card>
-      </section>
-
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Problemas Comuns e Soluções</h2>
-            <p className="section-description">
-              Encontre soluções rápidas para os problemas mais comuns na criação de ratos.
-            </p>
-          </div>
-
-          <div className="problems-solutions-modern">
-            <div className="problem-card">
-              <div className="problem-header">
-                <div className="problem-icon">🔴</div>
-                <h3>Odor Forte</h3>
-              </div>
-              <div className="solutions-list">
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Aumente a frequência de limpeza</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Use substrato mais absorvente (Hemp ou Celulose)</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Verifique se há áreas molhadas não limpas</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Considere aumentar a ventilação</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Verifique a saúde dos ratos (odor pode indicar doença)</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="problem-card">
-              <div className="problem-header">
-                <div className="problem-icon">🔴</div>
-                <h3>Gaiola Muito Pequena</h3>
-              </div>
-              <div className="solutions-list">
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Calcule o volume necessário (0,5 m³ por rato)</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Considere conectar múltiplas gaiolas</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Use plataformas para criar mais níveis</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Remova acessórios desnecessários</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Planeje upgrade para gaiola maior</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="problem-card">
-              <div className="problem-header">
-                <div className="problem-icon">🔴</div>
-                <h3>Ratos Escapando</h3>
-              </div>
-              <div className="solutions-list">
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Verifique o espaçamento da malha (máximo 1cm)</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Inspecione a gaiola regularmente por danos</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Certifique-se que todas as portas estão bem fechadas</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Use travas de segurança se necessário</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Verifique se não há buracos ou aberturas</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="problem-card">
-              <div className="problem-header">
-                <div className="problem-icon">🔴</div>
-                <h3>Substrato Espalhado</h3>
-              </div>
-              <div className="solutions-list">
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Use bandejas profundas (mínimo 10cm de altura)</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Considere usar guarda-pó ou tela ao redor da gaiola</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Coloque a gaiola em uma área fácil de limpar</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Use substrato mais pesado (granulado de madeira)</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Reduza a quantidade de substrato se necessário</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="problem-card">
-              <div className="problem-header">
-                <div className="problem-icon">🔴</div>
-                <h3>Conflitos entre Ratos</h3>
-              </div>
-              <div className="solutions-list">
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Aumente o número de recursos (tocas, potes, bebedouros)</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Garanta múltiplas rotas de fuga</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Verifique se a gaiola não está superlotada</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Adicione mais níveis e espaços</span>
-                </div>
-                <div className="solution-item">
-                  <span className="solution-check">✅</span>
-                  <span>Considere separar temporariamente se necessário</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Card>
-      </section>
-
-      <section className="content-section">
-        <Card>
-          <div className="section-header-modern">
-            <h2>Custos de Habitação</h2>
-            <p className="section-description">
-              Ter uma gaiola adequada envolve custos iniciais e de manutenção. É importante 
-              planejar financeiramente antes de adquirir seus ratos.
-            </p>
-          </div>
-
-          <div className="cost-breakdown-modern">
-            <div className="cost-card initial">
-              <div className="cost-header">
-                <div className="cost-icon-large">💰</div>
-                <h3>Investimento Inicial</h3>
-                <span className="cost-badge">Uma vez</span>
-              </div>
-              <div className="cost-items">
-                <div className="cost-line">
-                  <span className="cost-label">Gaiola adequada (para 2-4 ratos)</span>
-                  <span className="cost-value">R$ 500 - R$ 1.800</span>
-                </div>
-                <div className="cost-line">
-                  <span className="cost-label">Bebedouros de bilha (2-4 unidades)</span>
-                  <span className="cost-value">R$ 50 - R$ 150</span>
-                </div>
-                <div className="cost-line">
-                  <span className="cost-label">Potes de comida pesados (2 unidades)</span>
-                  <span className="cost-value">R$ 40 - R$ 120</span>
-                </div>
-                <div className="cost-line">
-                  <span className="cost-label">Tocas e esconderijos (3-4 unidades)</span>
-                  <span className="cost-value">R$ 80 - R$ 300</span>
-                </div>
-                <div className="cost-line">
-                  <span className="cost-label">Plataformas e níveis</span>
-                  <span className="cost-value">R$ 80 - R$ 250</span>
-                </div>
-                <div className="cost-line">
-                  <span className="cost-label">Redes e cordas</span>
-                  <span className="cost-value">R$ 50 - R$ 150</span>
-                </div>
-                <div className="cost-line">
-                  <span className="cost-label">Brinquedos e enriquecimento inicial</span>
-                  <span className="cost-value">R$ 80 - R$ 200</span>
-                </div>
-                <div className="cost-line">
-                  <span className="cost-label">Substrato inicial (volume grande)</span>
-                  <span className="cost-value">R$ 100 - R$ 250</span>
-                </div>
-                <div className="cost-line">
-                  <span className="cost-label">Produtos de limpeza seguros</span>
-                  <span className="cost-value">R$ 30 - R$ 80</span>
-                </div>
-              </div>
-              <div className="cost-total-modern">
-                <div className="total-label">Total Inicial</div>
-                <div className="total-value">R$ 1.010 - R$ 3.300</div>
-              </div>
-            </div>
-
-            <div className="cost-card monthly">
-              <div className="cost-header">
-                <div className="cost-icon-large">💵</div>
-                <h3>Custos Mensais</h3>
-                <span className="cost-badge">Recorrente</span>
-              </div>
-              <div className="cost-items">
-                <div className="cost-line">
-                  <span className="cost-label">Substrato (reposição mensal)</span>
-                  <span className="cost-value">R$ 60 - R$ 180</span>
-                </div>
-                <div className="cost-line">
-                  <span className="cost-label">Reposição de acessórios desgastados</span>
-                  <span className="cost-value">R$ 30 - R$ 80</span>
-                </div>
-                <div className="cost-line">
-                  <span className="cost-label">Produtos de limpeza seguros</span>
-                  <span className="cost-value">R$ 20 - R$ 50</span>
-                </div>
-                <div className="cost-line">
-                  <span className="cost-label">Brinquedos e enriquecimento novos</span>
-                  <span className="cost-value">R$ 30 - R$ 80</span>
-                </div>
-              </div>
-              <div className="cost-total-modern">
-                <div className="total-label">Total Mensal</div>
-                <div className="total-value">R$ 140 - R$ 390</div>
-              </div>
-            </div>
-          </div>
-
-          <div className="cost-tip-modern">
-            <div className="tip-icon">💡</div>
-            <div className="tip-content">
-              <h4>Dica de Economia</h4>
-              <p>
-                Você pode economizar fazendo muitos acessórios em casa (DIY) usando materiais 
-                seguros como papelão, cordas de algodão e madeira não tratada. Isso reduz 
-                significativamente os custos iniciais e mensais.
+            <section className="g-section" id="gaiola-aquario">
+              <span className="g-label">02 — Ventilação e segurança</span>
+              <h2>Gaiola vs. aquário</h2>
+              <p className="g-intro">
+                A circulação de ar muda completamente a qualidade do ambiente. Gaiolas de malha
+                permitem escalada e ventilação; aquários e terrários de vidro concentram riscos.
               </p>
-              <div className="diy-examples">
-                <span className="diy-tag">📦 Brinquedos de papelão</span>
-                <span className="diy-tag">🪢 Redes de corda</span>
-                <span className="diy-tag">🏠 Tocas de caixa</span>
-                <span className="diy-tag">🪜 Plataformas de madeira</span>
+
+              <div className="g-note danger">
+                <span className="g-note-label">Proibido: aquários e terrários</span>
+                <p>
+                  <strong>Nunca use aquários ou terrários de vidro para ratos.</strong> Eles são
+                  extremamente perigosos: amônia, umidade e calor podem se acumular e causar
+                  doenças respiratórias graves e até fatais.
+                </p>
               </div>
-            </div>
+
+              <div className="g-table-wrap">
+                <table className="g-table">
+                  <thead>
+                    <tr>
+                      <th>Aspecto</th>
+                      <th>Gaiola de malha</th>
+                      <th>Aquário ou terrário</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Ventilação</td>
+                      <td>Excelente: o ar circula livremente e o ambiente permanece saudável.</td>
+                      <td>Inadequada: a amônia se acumula rapidamente e pode causar intoxicação.</td>
+                    </tr>
+                    <tr>
+                      <td>Umidade</td>
+                      <td>Controlada, com ambiente seco e sem acúmulo de umidade.</td>
+                      <td>Alta, favorecendo problemas respiratórios graves e infecções.</td>
+                    </tr>
+                    <tr>
+                      <td>Escalada</td>
+                      <td>Permite subir, explorar, exercitar-se e expressar o comportamento natural.</td>
+                      <td>Não oferece estrutura para usar essa habilidade natural.</td>
+                    </tr>
+                    <tr>
+                      <td>Temperatura</td>
+                      <td>Não retém calor excessivo e ajuda a manter a temperatura adequada.</td>
+                      <td>O vidro retém calor e pode provocar superaquecimento.</td>
+                    </tr>
+                    <tr>
+                      <td>Saúde respiratória</td>
+                      <td>Risco muito menor de doenças e infecções.</td>
+                      <td>Risco muito alto de infecções respiratórias fatais.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section className="g-section" id="tipos-gaiola">
+              <span className="g-label">03 — Estrutura</span>
+              <h2>Tipos de gaiola</h2>
+              <p className="g-intro">
+                Cada construção tem vantagens e exigências diferentes. Compare o investimento,
+                a manutenção e a segurança antes de escolher.
+              </p>
+
+              <div className="g-rows">
+                <div className="g-row split">
+                  <div>
+                    <span className="g-badge good">Melhor para o Brasil</span>
+                    <h3>Gaiolas de malha fina</h3>
+                    <ul className="g-pros">
+                      <li>Ventilação excelente e escalada natural</li>
+                      <li>Fáceis de limpar e disponíveis no Brasil</li>
+                      <li>Bom custo-benefício</li>
+                    </ul>
+                    <ul className="g-cons">
+                      <li>Verifique o espaçamento da malha</li>
+                      <li>A qualidade pode variar entre modelos</li>
+                    </ul>
+                  </div>
+                  <span className="meta">R$ 500 – 1.500</span>
+                </div>
+
+                <div className="g-row split">
+                  <div>
+                    <span className="g-badge">DIY</span>
+                    <h3>Gaiolas feitas em casa</h3>
+                    <ul className="g-pros">
+                      <li>Totalmente personalizáveis e com tamanho sob medida</li>
+                      <li>Podem ser mais baratas</li>
+                      <li>Permitem criar algo único</li>
+                    </ul>
+                    <ul className="g-cons">
+                      <li>Exigem conhecimento técnico e segurança total</li>
+                      <li>Pedem tempo de construção e podem ser trabalhosas</li>
+                    </ul>
+                  </div>
+                  <span className="meta">R$ 300 – 1.000 · materiais</span>
+                </div>
+              </div>
+
+              <h3>Verticais ou horizontais?</h3>
+              <div className="g-rows">
+                <div className="g-row split">
+                  <div>
+                    <span className="g-badge good">Recomendado</span>
+                    <h4>Gaiolas verticais</h4>
+                    <p>
+                      Altas e ideais para ratos: aproveitam melhor o espaço, permitem múltiplos
+                      níveis e estimulam escalada, exercício e comportamento natural.
+                    </p>
+                  </div>
+                  <span className="meta">mínimo 60–80 cm de altura</span>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge warn">Menos ideal</span>
+                  <h4>Gaiolas horizontais</h4>
+                  <p>
+                    Largas e baixas, oferecem menos espaço vertical, limitam a escalada e ocupam
+                    mais espaço no chão. Podem ser úteis para ratos idosos ou com limitações,
+                    mas prefira modelos verticais sempre que possível.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section className="g-section" id="substratos">
+              <span className="g-label">04 — Substratos</span>
+              <h2>Uma cama segura, absorvente e sem poeira</h2>
+              <p className="g-intro">
+                O substrato absorve urina, controla odores e oferece conforto. A escolha do
+                material também protege as vias respiratórias dos ratos.
+              </p>
+
+              <div className="g-table-wrap">
+                <table className="g-table">
+                  <thead>
+                    <tr>
+                      <th>Material</th>
+                      <th>Segurança</th>
+                      <th>Absorção e odor</th>
+                      <th>Poeira</th>
+                      <th>Custo e observações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="is-good">
+                      <td>Celulose</td>
+                      <td>Recomendada</td>
+                      <td>Absorvente</td>
+                      <td>Sem poeira</td>
+                      <td>
+                        Biodegradável, fácil de encontrar no Brasil e com excelente
+                        custo-benefício; ideal para iniciantes. Pet shops e lojas online.
+                      </td>
+                    </tr>
+                    <tr className="is-good">
+                      <td>Hemp (cânhamo)</td>
+                      <td>Recomendado</td>
+                      <td>Muito absorvente; excelente controle de odor</td>
+                      <td>—</td>
+                      <td>
+                        Sustentável e considerado um dos melhores substratos; tendência europeia.
+                        Importado ou encontrado em lojas especializadas.
+                      </td>
+                    </tr>
+                    <tr className="is-good">
+                      <td>Granulado de madeira segura</td>
+                      <td>Somente madeiras seguras; evite pinus</td>
+                      <td>Absorvente; bom controle de odor</td>
+                      <td>—</td>
+                      <td>
+                        Econômico em grandes quantidades. Encontrado em pet shops e lojas
+                        especializadas.
+                      </td>
+                    </tr>
+                    <tr className="is-bad">
+                      <td>Maravalha de pinus, pinho ou cedro</td>
+                      <td>Perigosa e potencialmente fatal: contém fenóis tóxicos</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>Causa problemas respiratórios graves. Nunca use madeira de coníferas.</td>
+                    </tr>
+                    <tr className="is-bad">
+                      <td>Serragem fina</td>
+                      <td>Perigosa; pode causar infecções respiratórias</td>
+                      <td>—</td>
+                      <td>Excessiva</td>
+                      <td>A poeira provoca problemas respiratórios.</td>
+                    </tr>
+                    <tr className="is-bad">
+                      <td>Jornal</td>
+                      <td>Tóxico: a tinta pode ser ingerida e causar problemas de saúde</td>
+                      <td>Absorve mal e mantém a umidade</td>
+                      <td>—</td>
+                      <td>Não utilizar como substrato.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="g-note danger">
+                <span className="g-note-label">Madeiras de coníferas</span>
+                <p>
+                  <strong>Nunca use maravalha de pinus, pinho, cedro ou outras coníferas.</strong>
+                  {' '}Os fenóis tóxicos podem provocar doenças respiratórias graves e ser fatais.
+                </p>
+              </div>
+            </section>
+
+            <section className="g-section" id="limpeza">
+              <span className="g-label">05 — Limpeza e manutenção</span>
+              <h2>Uma rotina que previne odores e doenças</h2>
+              <p className="g-intro">
+                Pequenas intervenções diárias e limpezas completas regulares mantêm a gaiola
+                saudável sem deixar sujeira e umidade se acumularem.
+              </p>
+
+              <div className="g-rows">
+                <div className="g-row split">
+                  <div>
+                    <h3>Rotina diária</h3>
+                    <p>
+                      Remova restos de comida, troque a água dos bebedouros, verifique fezes em
+                      excesso e limpe áreas molhadas.
+                    </p>
+                  </div>
+                  <span className="meta">todos os dias · 5–10 min</span>
+                </div>
+                <div className="g-row split">
+                  <div>
+                    <h3>Limpeza semanal</h3>
+                    <p>
+                      Troque todo o substrato, lave potes de comida e água, limpe brinquedos e
+                      acessórios e verifique o estado da gaiola.
+                    </p>
+                  </div>
+                  <span className="meta">1× por semana · 30–45 min</span>
+                </div>
+                <div className="g-row split">
+                  <div>
+                    <h3>Limpeza mensal</h3>
+                    <p>
+                      Desmonte e lave toda a gaiola, desinfete com produto seguro, verifique e
+                      repare danos e reorganize o layout.
+                    </p>
+                  </div>
+                  <span className="meta">1× por mês · 1–2 h</span>
+                </div>
+              </div>
+
+              <div className="g-note good">
+                <span className="g-note-label">Produtos seguros</span>
+                <p>
+                  Use apenas produtos seguros para animais: <strong>vinagre branco diluído</strong>
+                  {' '}(1 parte de vinagre para 3 partes de água), água com sabão neutro ou produtos
+                  específicos para pets.
+                </p>
+              </div>
+              <div className="g-note danger">
+                <span className="g-note-label">Produtos proibidos</span>
+                <p>
+                  Evite amônia, cloro e fragrâncias fortes. Eles não são seguros para a limpeza
+                  do ambiente dos ratos.
+                </p>
+              </div>
+
+              <p className="g-intro">
+                Veja o detalhamento em <Link to="/artigos/limpar-gaiola">como limpar a gaiola</Link>
+                {' '}e entenda como controlar o odor no artigo <Link to="/artigos/cheira-mal">por que a gaiola cheira mal?</Link>
+              </p>
+            </section>
+
+            <section className="g-section" id="acessorios">
+              <span className="g-label">06 — Acessórios essenciais</span>
+              <h2>O que colocar na gaiola</h2>
+              <p className="g-intro">
+                Além da estrutura e do substrato, os acessórios garantem acesso a recursos,
+                abrigo, exercício e conforto para todos os ratos.
+              </p>
+
+              <div className="g-rows">
+                <div className="g-row split">
+                  <div>
+                    <span className="g-badge good">Essencial</span>
+                    <h3>Bebedouros de bilha</h3>
+                    <p>
+                      <strong>Quantidade:</strong> mínimo de 1 por rato, ideal de 2 por rato.
+                      Prefira bico de aço inoxidável, fixe na altura adequada e limpe e troque a
+                      água diariamente.
+                    </p>
+                  </div>
+                  <span className="meta">R$ 15 – 40 cada</span>
+                </div>
+                <div className="g-row split">
+                  <div>
+                    <span className="g-badge good">Essencial</span>
+                    <h3>Potes de comida</h3>
+                    <p>
+                      Use 1–2 potes para o grupo, de cerâmica pesada ou aço inoxidável, com tamanho
+                      suficiente para a ração diária. O peso evita que sejam virados.
+                    </p>
+                  </div>
+                  <span className="meta">R$ 10 – 30 cada</span>
+                </div>
+                <div className="g-row split">
+                  <div>
+                    <span className="g-badge good">Essencial</span>
+                    <h3>Tocas e esconderijos</h3>
+                    <p>
+                      Ofereça no mínimo 1 por rato, idealmente 2 por rato, em plástico, madeira ou
+                      tecido. Ratos precisam de lugares seguros, e múltiplas tocas reduzem conflitos.
+                    </p>
+                  </div>
+                  <span className="meta">R$ 20 – 80 cada</span>
+                </div>
+                <div className="g-row split">
+                  <div>
+                    <span className="g-badge warn">Importante</span>
+                    <h3>Plataformas e níveis</h3>
+                    <p>
+                      Criam múltiplos níveis e aumentam o espaço utilizável. Use madeira segura,
+                      plástico ou metal e conecte os níveis com rampas ou escadas.
+                    </p>
+                  </div>
+                  <span className="meta">R$ 30 – 100</span>
+                </div>
+                <div className="g-row split">
+                  <div>
+                    <span className="g-badge warn">Importante</span>
+                    <h3>Redes e cordas</h3>
+                    <p>
+                      Cordas de algodão ou sisal criam áreas de escalada e descanso, oferecendo
+                      exercício e enriquecimento. Troque-as quando estiverem desgastadas.
+                    </p>
+                  </div>
+                  <span className="meta">R$ 15 – 50</span>
+                </div>
+                <div className="g-row split">
+                  <div>
+                    <span className="g-badge">Opcional</span>
+                    <h3>Brinquedos e enriquecimento</h3>
+                    <p>
+                      Rodas, túneis e brinquedos de madeira previnem tédio e comportamentos
+                      destrutivos. Troque os brinquedos regularmente; muitos podem ser feitos em casa.
+                    </p>
+                  </div>
+                  <span className="meta">R$ 10 – 80</span>
+                </div>
+              </div>
+
+              <p className="g-intro">
+                Aprofunde os cuidados com <Link to="/alimentacao">alimentação</Link> e descubra
+                mais ideias no guia de <Link to="/enriquecimento">enriquecimento ambiental</Link>.
+              </p>
+            </section>
+
+            <section className="g-section" id="montagem">
+              <span className="g-label">07 — Montagem passo a passo</span>
+              <h2>Organize espaço, recursos e rotas de fuga</h2>
+              <p className="g-intro">
+                A organização é tão importante quanto o tamanho: uma boa montagem amplia o espaço
+                útil e melhora a segurança e o enriquecimento sem transformar a gaiola em um labirinto.
+              </p>
+
+              <ol className="g-steps">
+                <li>
+                  <div>
+                    <h3>Distribua os níveis</h3>
+                    <p>
+                      Crie pelo menos 2–3 níveis com plataformas e conecte-os com rampas, escadas
+                      ou redes. Isso aumenta significativamente o espaço utilizável — em até 200%.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>Defina zonas funcionais</h3>
+                    <p>
+                      Separe alimentação (potes), descanso (tocas), exercício (redes e brinquedos)
+                      e higiene (um canto com substrato mais profundo). A organização melhora o
+                      bem-estar.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>Ofereça múltiplas tocas</h3>
+                    <p>
+                      Coloque pelo menos uma toca por rato em diferentes níveis, variando tamanhos
+                      e materiais. Cada animal terá seu espaço, o que reduz conflitos e estresse.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>Crie rotas de fuga</h3>
+                    <p>
+                      Mantenha múltiplos caminhos entre os níveis. Se um rato for perseguido, ele
+                      precisará de alternativas para escapar; isso previne bullying, estresse e agressão.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>Reserve espaço para exercício</h3>
+                    <p>
+                      Deixe áreas abertas para corrida e brincadeiras. Não encha completamente a
+                      gaiola: os ratos precisam se mover livremente.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>Confira a segurança</h3>
+                    <p>
+                      Fixe bem todos os acessórios e mantenha as plataformas estáveis. Redes não
+                      devem ter buracos grandes, nem brinquedos partes soltas que possam ser engolidas.
+                      Assim você previne acidentes e ferimentos.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <section className="g-section" id="problemas">
+              <span className="g-label">08 — Problemas comuns</span>
+              <h2>Diagnóstico e soluções</h2>
+              <p className="g-intro">
+                Odor, fugas e conflitos geralmente apontam para ajustes de manutenção, espaço ou
+                distribuição de recursos. Comece pela causa mais direta e observe o grupo.
+              </p>
+
+              <div className="g-rows">
+                <div className="g-row">
+                  <h3>Odor forte</h3>
+                  <p>
+                    Aumente a frequência de limpeza; use substrato mais absorvente, como hemp ou
+                    celulose; procure áreas molhadas não limpas; melhore a ventilação e verifique
+                    a saúde dos ratos, pois o odor também pode indicar doença. Leia mais em{' '}
+                    <Link to="/artigos/cheira-mal">por que a gaiola cheira mal?</Link>
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h3>Gaiola muito pequena</h3>
+                  <p>
+                    Recalcule o volume necessário (0,5 m³ por rato), considere conectar múltiplas
+                    gaiolas, use plataformas para criar níveis e remova acessórios desnecessários.
+                    Planeje a troca por uma gaiola maior.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h3>Ratos escapando</h3>
+                  <p>
+                    Verifique se a malha tem espaçamento máximo de 1 cm e inspecione regularmente
+                    danos, buracos e aberturas. Confirme o fechamento de todas as portas e use
+                    travas de segurança se necessário.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h3>Substrato espalhado</h3>
+                  <p>
+                    Use bandejas profundas, com no mínimo 10 cm de altura, e considere guarda-pó
+                    ou tela ao redor da gaiola. Coloque-a em uma área fácil de limpar, experimente
+                    substrato mais pesado, como granulado de madeira segura, e reduza a quantidade
+                    se necessário.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h3>Conflitos entre ratos</h3>
+                  <p>
+                    Aumente o número de tocas, potes e bebedouros, garanta múltiplas rotas de fuga
+                    e verifique se a gaiola não está superlotada. Adicione níveis e espaços e
+                    considere separar os ratos temporariamente, se necessário.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section className="g-section" id="custos">
+              <span className="g-label">09 — Custos</span>
+              <h2>Investimento inicial e manutenção mensal</h2>
+              <p className="g-intro">
+                Planeje a estrutura completa antes de adquirir os ratos. As faixas abaixo incluem
+                a gaiola, os recursos do grupo e os itens de reposição.
+              </p>
+
+              <h3>Investimento inicial</h3>
+              <div className="g-table-wrap">
+                <table className="g-table">
+                  <thead>
+                    <tr><th>Item</th><th>Faixa de custo</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Gaiola adequada para 2–4 ratos</td><td className="num">R$ 500 – 1.800</td></tr>
+                    <tr><td>Bebedouros de bilha (2–4 unidades)</td><td className="num">R$ 50 – 150</td></tr>
+                    <tr><td>Potes de comida pesados (2 unidades)</td><td className="num">R$ 40 – 120</td></tr>
+                    <tr><td>Tocas e esconderijos (3–4 unidades)</td><td className="num">R$ 80 – 300</td></tr>
+                    <tr><td>Plataformas e níveis</td><td className="num">R$ 80 – 250</td></tr>
+                    <tr><td>Redes e cordas</td><td className="num">R$ 50 – 150</td></tr>
+                    <tr><td>Brinquedos e enriquecimento inicial</td><td className="num">R$ 80 – 200</td></tr>
+                    <tr><td>Substrato inicial (volume grande)</td><td className="num">R$ 100 – 250</td></tr>
+                    <tr><td>Produtos de limpeza seguros</td><td className="num">R$ 30 – 80</td></tr>
+                    <tr className="total"><td>Total inicial</td><td className="num">R$ 1.010 – 3.300</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Custos mensais</h3>
+              <div className="g-table-wrap">
+                <table className="g-table">
+                  <thead>
+                    <tr><th>Item</th><th>Faixa de custo</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Reposição mensal de substrato</td><td className="num">R$ 60 – 180</td></tr>
+                    <tr><td>Reposição de acessórios desgastados</td><td className="num">R$ 30 – 80</td></tr>
+                    <tr><td>Produtos de limpeza seguros</td><td className="num">R$ 20 – 50</td></tr>
+                    <tr><td>Brinquedos e enriquecimento novos</td><td className="num">R$ 30 – 80</td></tr>
+                    <tr className="total"><td>Total mensal</td><td className="num">R$ 140 – 390</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="g-note good">
+                <span className="g-note-label">Como economizar com DIY</span>
+                <p>
+                  Faça acessórios em casa com materiais seguros, como papelão, cordas de algodão
+                  e madeira não tratada. Isso reduz significativamente os custos iniciais e mensais.
+                </p>
+                <div className="g-chips">
+                  <span className="g-chip">Brinquedos de papelão</span>
+                  <span className="g-chip">Redes de corda</span>
+                  <span className="g-chip">Tocas de caixa</span>
+                  <span className="g-chip">Plataformas de madeira</span>
+                </div>
+              </div>
+            </section>
+
+            <section className="g-section" id="localizacao">
+              <span className="g-label">10 — Localização da gaiola</span>
+              <h2>Perto da rotina, longe de riscos</h2>
+              <p className="g-intro">
+                O lugar da gaiola influencia temperatura, qualidade do ar, descanso e interação.
+                Escolha uma superfície segura em um ambiente social e estável.
+              </p>
+
+              <h3>Locais e condições ideais</h3>
+              <div className="g-rows">
+                <div className="g-row">
+                  <span className="g-badge good">Recomendado</span>
+                  <h4>Altura média</h4>
+                  <p>Na altura dos olhos ou um pouco acima, para facilitar interação e observação.</p>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge good">Recomendado</span>
+                  <h4>Área social</h4>
+                  <p>Sala ou escritório onde a família passa tempo: ratos gostam de estar perto das pessoas.</p>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge good">Recomendado</span>
+                  <h4>Ventilação adequada</h4>
+                  <p>Ambiente bem ventilado e com ar fresco, mas sem correntes de ar diretas.</p>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge good">Recomendado</span>
+                  <h4>Luz natural indireta</h4>
+                  <p>Acesso à luz do dia, sem sol direto, para manter o ciclo circadiano natural.</p>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge good">Recomendado</span>
+                  <h4>Temperatura entre 18 °C e 24 °C</h4>
+                  <p>Longe do ar direto de aquecedores e aparelhos de ar-condicionado.</p>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge good">Recomendado</span>
+                  <h4>Superfície estável</h4>
+                  <p>Sem vibrações e em local seguro, onde a gaiola não possa cair nem ser derrubada.</p>
+                </div>
+              </div>
+
+              <h3>Locais a evitar</h3>
+              <div className="g-rows">
+                <div className="g-row">
+                  <span className="g-badge danger">Evitar</span>
+                  <h4>Chão</h4>
+                  <p>Baixo demais e exposto a correntes de ar, poeira e umidade.</p>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge danger">Evitar</span>
+                  <h4>Garagem</h4>
+                  <p>Fumos, produtos químicos, temperatura instável e risco de acidentes.</p>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge danger">Evitar</span>
+                  <h4>Cozinha</h4>
+                  <p>Fumos de cozimento, produtos de limpeza e risco de contaminação.</p>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge danger">Evitar</span>
+                  <h4>Quarto</h4>
+                  <p>O ruído noturno pode incomodar: ratos são crepusculares e ficam ativos à noite.</p>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge danger">Evitar</span>
+                  <h4>Varanda</h4>
+                  <p>Sol, chuva e mudanças bruscas de temperatura trazem risco de superaquecimento.</p>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge danger">Evitar</span>
+                  <h4>Perto de janelas</h4>
+                  <p>Correntes de ar diretas e mudanças bruscas de temperatura.</p>
+                </div>
+              </div>
+            </section>
           </div>
-        </Card>
-      </section>
         </div>
       </Container>
     </div>
@@ -1281,4 +726,3 @@ const Habitacao = () => {
 }
 
 export default Habitacao
-
