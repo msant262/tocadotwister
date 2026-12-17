@@ -87,6 +87,8 @@ const guides = [
   { route: '/brasil-europa', title: 'Recursos no Brasil', description: 'Produtos e serviços disponíveis no mercado brasileiro.' },
   { route: '/calculadora', title: 'Calculadora de Gaiola', description: 'Quantos ratos cabem na sua gaiola, a partir das dimensões.' },
   { route: '/quiz', title: 'Quiz do Tutor', description: 'Teste seus conhecimentos sobre criação responsável.' },
+  { route: '/checklist', title: 'Checklist do Novo Tutor', description: 'Checklist interativo de preparação para a chegada dos ratos.' },
+  { route: '/alimentos', title: 'Base de Alimentos', description: 'Busque se um alimento é seguro, moderado ou tóxico para ratos.' },
 ]
 
 export function initWebMcp(): void {

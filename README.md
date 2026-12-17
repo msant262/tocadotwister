@@ -65,8 +65,10 @@ npm run build
 - **Brasil vs. Europa**: Comparação de padrões
 
 ### Ferramentas Interativas
-- **Calculadora de Gaiola**: Calcula quantos ratos cabem em uma gaiola
-- **Quiz**: Teste seus conhecimentos sobre Ratos Twister
+- **Calculadora de Gaiola**: presets de tamanhos comuns, grupo desejado, volume necessário
+- **Quiz**: 12 perguntas com categorias, explicação imediata, desempenho por área e revisão
+- **Checklist do Novo Tutor**: 18 itens de preparação com progresso salvo no navegador
+- **Base de Alimentos**: busca e filtros por status (seguro, moderação, tóxico) e categoria
 
 ### Artigos SEO
 1. Rato Twister cheira mal? Como evitar odores na gaiola
@@ -78,6 +80,10 @@ npm run build
 7. Doenças comuns em Ratos Twister: sinais, prevenção e quando ir ao veterinário
 8. Primeiros dias com seu Rato Twister: checklist completo do novo tutor
 9. Como limpar a gaiola de ratos Twister: rotina, frequência e produtos seguros
+10. Rato Twister para crianças: prós, contras e regras de segurança
+11. Frutas seguras para ratos Twister: tabela do que pode e do que evitar
+12. Rato Twister idoso: cuidados, adaptações e qualidade de vida
+13. Rato Twister macho ou fêmea: diferenças de temperamento, tamanho e cuidados
 
 ## 🔍 SEO & Agentes de IA
 

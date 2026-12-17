@@ -1,0 +1,73 @@
+/* Checklist — itens interativos no design system */
+.page-checklist {
+  padding-bottom: var(--spacing-2xl);
+}
+
+.page-checklist .checklist-progress {
+  height: 6px;
+  background-color: var(--color-card-2);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.page-checklist .checklist-progress .progress-fill {
+  height: 100%;
+  background-color: var(--color-sage-green);
+  border-radius: 6px;
+  transition: width 0.25s ease;
+}
+
+.page-checklist .checklist-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.page-checklist .checklist-row label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  cursor: pointer;
+  font-size: 0.98rem;
+  color: var(--color-lead-gray);
+}
+
+.page-checklist .checklist-row input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-sage-green);
+  flex: 0 0 18px;
+  transform: translateY(2px);
+  cursor: pointer;
+}
+
+.page-checklist .checklist-row.done .checklist-text {
+  color: var(--color-soft);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-sage-green);
+}
+
+.page-checklist .checklist-row > a {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-sage-green);
+  white-space: nowrap;
+}
+
+.page-checklist .checklist-actions {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-top: 1.6rem;
+}
+
+@media (max-width: 640px) {
+  .page-checklist .checklist-row {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}

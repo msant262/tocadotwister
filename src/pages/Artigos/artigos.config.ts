@@ -93,6 +93,42 @@ export const artigosConfig: ArtigoConfig[] = [
     publishedDate: '2026-12-17',
     featured: false,
   },
+  {
+    slug: 'para-criancas',
+    title: 'Rato Twister para crianças: prós, contras e regras de segurança',
+    excerpt: 'Ratos podem ser ótimos pets para famílias, mas exigem responsabilidade adulta. Prós, contras, regras de manuseio seguro e orientação por faixa etária.',
+    category: 'Família',
+    readTime: '7 min',
+    publishedDate: '2026-12-17',
+    featured: true,
+  },
+  {
+    slug: 'frutas-seguras',
+    title: 'Frutas seguras para ratos Twister: tabela do que pode e do que evitar',
+    excerpt: 'Tabela completa de frutas permitidas e proibidas, preparo correto, frequência ideal e como usar frutas como enriquecimento e recompensa de treino.',
+    category: 'Alimentação',
+    readTime: '7 min',
+    publishedDate: '2026-12-17',
+    featured: true,
+  },
+  {
+    slug: 'rato-idoso',
+    title: 'Rato Twister idoso: cuidados, adaptações e qualidade de vida',
+    excerpt: 'Sinais de envelhecimento, adaptações na gaiola, alimentação, saúde preventiva e conforto emocional para garantir uma velhice tranquila.',
+    category: 'Cuidados avançados',
+    readTime: '8 min',
+    publishedDate: '2026-12-17',
+    featured: false,
+  },
+  {
+    slug: 'macho-ou-femea',
+    title: 'Rato Twister macho ou fêmea: diferenças de temperamento, tamanho e cuidados',
+    excerpt: 'Tabela comparativa de temperamento, energia, cheiro e saúde entre machos e fêmeas — e por que a personalidade individual importa mais que o sexo.',
+    category: 'Comportamento',
+    readTime: '7 min',
+    publishedDate: '2026-12-17',
+    featured: false,
+  },
 ]
 
 // Função helper para obter artigo por slug

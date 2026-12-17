@@ -9,6 +9,8 @@ import Enriquecimento from './pages/Enriquecimento/Enriquecimento'
 import BrasilEuropa from './pages/BrasilEuropa/BrasilEuropa'
 import Calculadora from './pages/Calculadora/Calculadora'
 import Quiz from './pages/Quiz/Quiz'
+import Checklist from './pages/Checklist/Checklist'
+import Alimentos from './pages/Alimentos/Alimentos'
 import ArtigosList from './pages/Artigos/ArtigosList'
 import { generateArtigoRoutes } from './pages/Artigos/artigos.routes'
 import './App.css'
@@ -27,6 +29,8 @@ function App() {
           <Route path="/brasil-europa" element={<BrasilEuropa />} />
           <Route path="/calculadora" element={<Calculadora />} />
           <Route path="/quiz" element={<Quiz />} />
+          <Route path="/checklist" element={<Checklist />} />
+          <Route path="/alimentos" element={<Alimentos />} />
           <Route path="/artigos" element={<ArtigosList />} />
           {/* Rotas de artigos geradas dinamicamente */}
           {generateArtigoRoutes()}

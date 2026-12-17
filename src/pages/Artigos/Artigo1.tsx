@@ -2,9 +2,21 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import anime from 'animejs'
 import Container from '../../components/Container/Container'
-import Card from '../../components/Card/Card'
-import HighlightBox from '../../components/HighlightBox/HighlightBox'
+import '../../styles/shared.css'
 import './Artigos.css'
+
+const toc = [
+  { id: 'causas-odor', label: 'Por que ratos podem cheirar mal?' },
+  { id: 'substrato', label: 'Escolha do substrato' },
+  { id: 'limpeza', label: 'Rotina de limpeza' },
+  { id: 'ventilacao-higiene', label: 'Ventilação e higiene' },
+  { id: 'espaco', label: 'Espaço e número de ratos' },
+  { id: 'produtos', label: 'Produtos: usar e evitar' },
+  { id: 'sinais-problemas', label: 'Quando o cheiro indica problemas' },
+  { id: 'checklist', label: 'Checklist de prevenção' },
+  { id: 'conclusao', label: 'Conclusão' },
+  { id: 'faq', label: 'Perguntas frequentes' },
+]
 
 const Artigo1 = () => {
   const heroRef = useRef<HTMLDivElement>(null)
@@ -15,19 +27,18 @@ const Artigo1 = () => {
       anime({
         targets: heroRef.current,
         opacity: [0, 1],
-        translateY: [30, 0],
-        duration: 800,
+        translateY: [18, 0],
+        duration: 700,
         easing: 'easeOutExpo',
       })
     }
-
     if (contentRef.current) {
-      const sections = contentRef.current.querySelectorAll('h2, h3')
+      const sections = contentRef.current.querySelectorAll('.g-section')
       anime({
         targets: sections,
         opacity: [0, 1],
         translateY: [20, 0],
-        delay: (_el, i) => i * 100,
+        delay: (_el, i) => i * 90,
         duration: 600,
         easing: 'easeOutExpo',
       })
@@ -36,568 +47,489 @@ const Artigo1 = () => {
 
   return (
     <div className="page-artigo">
-      <section className="artigo-hero" ref={heroRef}>
-        <Container>
-          <div className="artigo-hero-content">
-            <div className="artigo-category">Cuidados Básicos</div>
-            <h1 className="artigo-hero-title">Rato Twister cheira mal? Como evitar odores na gaiola</h1>
-            <p className="artigo-hero-meta">
-              Publicado em: 20/12/2025 | 
-              Tempo de leitura: 8 minutos
-            </p>
-          </div>
-        </Container>
-      </section>
       <Container>
-        <article className="artigo">
-          <div className="artigo-content" ref={contentRef}>
-            <Card>
-              <p className="artigo-intro">
-                Uma das preocupações mais comuns de quem está pensando em ter um Rato Twister 
-                é sobre o cheiro. A boa notícia é que com os cuidados adequados, você pode 
-                manter uma gaiola praticamente sem odores desagradáveis! Neste guia completo, 
-                você aprenderá tudo sobre prevenção e controle de odores.
+        <header className="g-hero" ref={heroRef}>
+          <p className="g-kicker">Artigo · Cuidados Básicos</p>
+          <h1>Rato Twister cheira mal? Como evitar odores na gaiola</h1>
+          <p className="g-lede">
+            Com os cuidados adequados, a gaiola pode ficar praticamente sem odores desagradáveis.
+            Entenda as causas do cheiro e como preveni-lo com substrato, limpeza e ventilação adequados.
+          </p>
+          <div className="g-meta">
+            <span>Publicado em: 20/12/2025</span>
+            <span>Leitura: 8 min</span>
+          </div>
+        </header>
+
+        <div className="g-layout">
+          <nav className="g-toc" aria-label="Neste artigo">
+            <p className="g-toc-title">Neste artigo</p>
+            <ul>
+              {toc.map((item) => (
+                <li key={item.id}>
+                  <a href={`#${item.id}`}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div ref={contentRef}>
+            <section className="g-section" id="causas-odor">
+              <span className="g-label">01 — Origem dos odores</span>
+              <h2>Por que ratos podem cheirar mal?</h2>
+              <p className="g-intro">
+                Entender a origem dos odores é o primeiro passo para combatê-los. Em geral,
+                o cheiro vem de uma combinação de urina, substrato, ventilação e microorganismos.
               </p>
 
-            <h2>Por que ratos podem cheirar mal?</h2>
-            <p>
-              Entender a origem dos odores é o primeiro passo para combatê-los. O odor em 
-              gaiolas de ratos geralmente vem de várias fontes:
-            </p>
-            
-            <div className="odor-sources">
-              <div className="odor-source-card">
-                <div className="odor-icon">💧</div>
-                <h3>Urina Acumulada</h3>
-                <p>
-                  A urina de ratos contém amônia, que produz um cheiro forte e característico 
-                  quando se acumula. Ratos urinam frequentemente para marcar território, 
-                  então a acumulação é comum.
-                </p>
-                <div className="odor-details">
-                  <strong>Por que acontece:</strong> Ratos marcam território com urina, 
-                  especialmente machos. Em gaiolas pequenas ou com muitos ratos, a urina 
-                  se acumula rapidamente.
+              <div className="g-rows">
+                <div className="g-row">
+                  <h3>Urina acumulada</h3>
+                  <p>
+                    A urina contém amônia, que produz um cheiro forte quando se acumula. Ratos urinam
+                    com frequência para marcar território, especialmente os machos; em gaiolas pequenas
+                    ou com muitos ratos, o acúmulo acontece rapidamente.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h3>Substrato saturado</h3>
+                  <p>
+                    Substratos de baixa qualidade ou saturados de urina começam a cheirar rapidamente.
+                    Quando não conseguem mais absorver, a urina fica exposta. Substrato escurecido,
+                    úmido ao toque ou com manchas amareladas indica saturação.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h3>Ventilação inadequada</h3>
+                  <p>
+                    Gaiolas mal ventiladas retêm odores e amônia no ar, especialmente aquários e
+                    gaiolas com poucas aberturas. Além do odor, a amônia pode causar problemas
+                    respiratórios nos ratos.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <h3>Bactérias e fungos</h3>
+                  <p>
+                    Ambientes úmidos e sujos favorecem bactérias e fungos, que produzem odores e podem
+                    prejudicar a saúde. Limpeza regular e substrato seco previnem o crescimento desses
+                    microorganismos.
+                  </p>
                 </div>
               </div>
+            </section>
 
-              <div className="odor-source-card">
-                <div className="odor-icon">🌿</div>
-                <h3>Substrato Saturado</h3>
-                <p>
-                  Substratos de baixa qualidade ou saturados de urina começam a cheirar 
-                  rapidamente. Quando o substrato não consegue mais absorver, a urina 
-                  fica exposta.
-                </p>
-                <div className="odor-details">
-                  <strong>Sinais:</strong> Substrato escurecido, úmido ao toque, ou com 
-                  manchas amareladas indicam saturação.
-                </div>
-              </div>
+            <section className="g-section" id="substrato">
+              <span className="g-label">02 — Prevenção</span>
+              <h2>Escolha o substrato certo</h2>
+              <p className="g-intro">
+                O substrato é a base do controle de odores. Opções absorventes, seguras e de baixa
+                poeira fazem toda a diferença.
+              </p>
 
-              <div className="odor-source-card">
-                <div className="odor-icon">💨</div>
-                <h3>Ventilação Inadequada</h3>
-                <p>
-                  Gaiolas mal ventiladas retêm odores e permitem acúmulo de amônia no ar. 
-                  Isso é especialmente problemático em aquários ou gaiolas com poucas aberturas.
-                </p>
-                <div className="odor-details">
-                  <strong>Problema:</strong> Amônia no ar pode causar problemas respiratórios 
-                  nos ratos além do odor desagradável.
-                </div>
-              </div>
-
-              <div className="odor-source-card">
-                <div className="odor-icon">🦠</div>
-                <h3>Bactérias e Fungos</h3>
-                <p>
-                  Ambientes úmidos e sujos favorecem o crescimento de bactérias e fungos, 
-                  que produzem odores característicos e podem ser prejudiciais à saúde.
-                </p>
-                <div className="odor-details">
-                  <strong>Prevenção:</strong> Limpeza regular e substrato seco previnem 
-                  o crescimento de microorganismos.
-                </div>
-              </div>
-            </div>
-
-            <h2>Como evitar odores na gaiola</h2>
-            <p>
-              A prevenção é sempre melhor que a correção. Siga estas estratégias comprovadas 
-              para manter sua gaiola sem odores:
-            </p>
-
-            <h3>1. Escolha o substrato certo</h3>
-            <p>
-              O substrato é a base do controle de odores. Substratos de alta qualidade fazem 
-              toda a diferença:
-            </p>
-            
-            <div className="substrate-comparison">
-              <div className="substrate-card highlight">
-                <div className="substrate-icon">✅</div>
-                <h4>Celulose</h4>
-                <div className="substrate-pros">
-                  <strong>Vantagens:</strong>
-                  <ul>
-                    <li>Muito absorvente (até 3x seu peso)</li>
+              <div className="g-rows">
+                <div className="g-row">
+                  <span className="g-badge good">Recomendado para o Brasil</span>
+                  <h3>Celulose</h3>
+                  <ul className="g-pros">
+                    <li>Muito absorvente: até 3 vezes seu peso</li>
                     <li>Excelente controle de odor</li>
-                    <li>Sem poeira</li>
-                    <li>Seguro para ratos</li>
+                    <li>Sem poeira e segura para ratos</li>
                     <li>Disponível no Brasil</li>
                   </ul>
+                  <p><strong>Onde encontrar:</strong> pet shops e lojas online, por R$ 30–80.</p>
                 </div>
-                <div className="substrate-where">
-                  <strong>Onde encontrar:</strong> Pet shops, lojas online (R$ 30-80)
-                </div>
-                <div className="substrate-recommendation">
-                  <strong>✅ RECOMENDADO para o Brasil</strong>
-                </div>
-              </div>
-
-              <div className="substrate-card">
-                <div className="substrate-icon">🌿</div>
-                <h4>Hemp (Cânhamo)</h4>
-                <div className="substrate-pros">
-                  <strong>Vantagens:</strong>
-                  <ul>
-                    <li>Excelente controle de odor</li>
-                    <li>Muito absorvente</li>
-                    <li>Sustentável</li>
-                    <li>Baixa poeira</li>
+                <div className="g-row">
+                  <span className="g-badge good">Boa opção</span>
+                  <h3>Hemp (cânhamo)</h3>
+                  <ul className="g-pros">
+                    <li>Excelente controle de odor e muito absorvente</li>
+                    <li>Sustentável e com baixa poeira</li>
                   </ul>
+                  <p><strong>Disponibilidade:</strong> importado e difícil de encontrar no Brasil.</p>
                 </div>
-                <div className="substrate-where">
-                  <strong>Disponibilidade:</strong> Importado, difícil encontrar no Brasil
-                </div>
-              </div>
-
-              <div className="substrate-card">
-                <div className="substrate-icon">🌲</div>
-                <h4>Granulado de Madeira</h4>
-                <div className="substrate-pros">
-                  <strong>Vantagens:</strong>
-                  <ul>
-                    <li>Absorvente</li>
+                <div className="g-row">
+                  <span className="g-badge warn">Atenção à madeira</span>
+                  <h3>Granulado de madeira</h3>
+                  <ul className="g-pros">
+                    <li>Absorvente e com bom controle de odor</li>
                     <li>Econômico em grandes quantidades</li>
-                    <li>Bom controle de odor</li>
                   </ul>
-                </div>
-                <div className="substrate-warning">
-                  <strong>⚠️ ATENÇÃO:</strong> Apenas madeiras seguras! Evite pinus, 
-                  eucalipto e outras madeiras tóxicas.
+                  <p>
+                    Use apenas madeiras seguras. Evite pinus, eucalipto e outras madeiras tóxicas.
+                  </p>
                 </div>
               </div>
-            </div>
 
-            <HighlightBox variant="info" icon="💡">
-              <p>
-                <strong>Dica de Economia:</strong> Evite substratos baratos ou de baixa qualidade. 
-                Eles podem parecer econômicos, mas você precisará trocar com mais frequência, 
-                acabando por gastar mais. Invista em qualidade!
+              <div className="g-note info">
+                <span className="g-note-label">Dica de economia</span>
+                <p>
+                  Evite substratos baratos ou de baixa qualidade. Eles exigem trocas mais frequentes
+                  e podem acabar custando mais; invista em qualidade.
+                </p>
+              </div>
+            </section>
+
+            <section className="g-section" id="limpeza">
+              <span className="g-label">03 — Manutenção</span>
+              <h2>Limpeza regular e sistemática</h2>
+              <p className="g-intro">
+                A frequência depende do tamanho da gaiola, do número de ratos e do substrato.
+                Crie uma rotina que funcione para você e para o grupo.
               </p>
-            </HighlightBox>
 
-            <h3>2. Limpeza regular e sistemática</h3>
-            <p>
-              A frequência de limpeza depende do tamanho da gaiola, número de ratos e tipo de 
-              substrato. Crie uma rotina que funcione para você:
-            </p>
-
-            <div className="cleaning-schedule">
-              <div className="cleaning-card">
-                <div className="cleaning-icon">🔄</div>
-                <h4>Limpeza Parcial (Diária)</h4>
-                <div className="cleaning-steps">
-                  <strong>O que fazer:</strong>
-                  <ul>
-                    <li>Remova áreas molhadas ou sujas</li>
-                    <li>Substitua apenas o substrato molhado</li>
-                    <li>Limpe potes de comida e água</li>
-                    <li>Verifique bebedouros</li>
-                  </ul>
+              <div className="g-rows">
+                <div className="g-row split">
+                  <div>
+                    <h3>Limpeza parcial diária</h3>
+                    <ul className="g-pros">
+                      <li>Remova áreas molhadas ou sujas e substitua apenas o substrato molhado</li>
+                      <li>Limpe potes de comida e água</li>
+                      <li>Verifique os bebedouros</li>
+                    </ul>
+                  </div>
+                  <span className="meta">5–10 min</span>
                 </div>
-                <div className="cleaning-time">
-                  <strong>⏱️ Tempo:</strong> 5-10 minutos
+                <div className="g-row split">
+                  <div>
+                    <h3>Limpeza completa, 1–2 vezes por semana</h3>
+                    <ul className="g-pros">
+                      <li>Remova todo o substrato antigo e adicione substrato novo</li>
+                      <li>Limpe casinhas, brinquedos, grades e portas</li>
+                      <li>Reorganize os acessórios</li>
+                    </ul>
+                  </div>
+                  <span className="meta">20–30 min</span>
                 </div>
-              </div>
-
-              <div className="cleaning-card">
-                <div className="cleaning-icon">🧹</div>
-                <h4>Limpeza Completa (1-2x por semana)</h4>
-                <div className="cleaning-steps">
-                  <strong>O que fazer:</strong>
-                  <ul>
-                    <li>Remova todo o substrato antigo</li>
-                    <li>Limpe acessórios (casinhas, brinquedos)</li>
-                    <li>Limpe grades e portas</li>
-                    <li>Adicione substrato novo</li>
-                    <li>Reorganize acessórios</li>
-                  </ul>
-                </div>
-                <div className="cleaning-time">
-                  <strong>⏱️ Tempo:</strong> 20-30 minutos
+                <div className="g-row split">
+                  <div>
+                    <h3>Limpeza profunda, a cada 2–4 semanas</h3>
+                    <ul className="g-pros">
+                      <li>Desmonte a gaiola completamente</li>
+                      <li>Lave todas as partes com água e vinagre</li>
+                      <li>Deixe secar completamente</li>
+                      <li>Substitua substrato e acessórios e monte tudo novamente</li>
+                    </ul>
+                  </div>
+                  <span className="meta">1–2 h</span>
                 </div>
               </div>
 
-              <div className="cleaning-card">
-                <div className="cleaning-icon">✨</div>
-                <h4>Limpeza Profunda (A cada 2-4 semanas)</h4>
-                <div className="cleaning-steps">
-                  <strong>O que fazer:</strong>
-                  <ul>
-                    <li>Desmonte a gaiola completamente</li>
-                    <li>Lave todas as partes com água e vinagre</li>
-                    <li>Deixe secar completamente</li>
-                    <li>Substitua substrato e acessórios</li>
-                    <li>Monte tudo novamente</li>
-                  </ul>
-                </div>
-                <div className="cleaning-time">
-                  <strong>⏱️ Tempo:</strong> 1-2 horas
-                </div>
-              </div>
-            </div>
-
-            <div className="cleaning-tips">
-              <h4>💡 Dicas para facilitar a limpeza:</h4>
-              <ul>
-                <li><strong>Tenha substrato extra:</strong> Mantenha um estoque para não ficar sem</li>
-                <li><strong>Use luvas:</strong> Proteja suas mãos durante a limpeza</li>
-                <li><strong>Limpe em local arejado:</strong> Preferencialmente ao ar livre ou com janelas abertas</li>
-                <li><strong>Crie uma rotina:</strong> Escolha dias fixos para facilitar a organização</li>
-                <li><strong>Envolva a família:</strong> Divida as tarefas para não sobrecarregar</li>
-              </ul>
-            </div>
-
-            <h3>3. Ventilação adequada</h3>
-            <p>
-              A ventilação é crucial para prevenir acúmulo de amônia e odores. Entenda por quê:
-            </p>
-
-            <HighlightBox variant="warning" icon="⚠️">
-              <p>
-                <strong>NUNCA use aquários ou recipientes fechados!</strong> Eles não permitem 
-                circulação de ar adequada, causando acúmulo de amônia que é prejudicial à saúde 
-                dos ratos e produz odores fortes.
-              </p>
-            </HighlightBox>
-
-            <div className="ventilation-tips">
-              <h4>Características de uma gaiola bem ventilada:</h4>
-              <ul>
-                <li><strong>Malha em todos os lados:</strong> Permite circulação de ar 360°</li>
-                <li><strong>Espaçamento adequado:</strong> Malha de 0.5-0.8cm é ideal</li>
-                <li><strong>Múltiplas aberturas:</strong> Portas e aberturas facilitam ventilação</li>
-                <li><strong>Localização:</strong> Coloque em local arejado, não em cantos fechados</li>
-              </ul>
-            </div>
-
-            <h3>4. Bebedouros e potes limpos</h3>
-            <p>
-              Bebedouros e potes sujos são fontes de bactérias e odores. Mantenha-os sempre limpos:
-            </p>
-            <div className="water-care">
-              <div className="water-tip">
-                <strong>Bebedouros de Bilha:</strong>
-                <ul>
-                  <li>Limpe semanalmente com água quente e escova</li>
-                  <li>Troque a água diariamente</li>
-                  <li>Verifique se não há acúmulo de algas ou sujeira</li>
-                  <li>Use vinagre para limpeza profunda (enxágue bem)</li>
+              <div className="g-note info">
+                <span className="g-note-label">Para facilitar a limpeza</span>
+                <ul className="g-pros">
+                  <li>Mantenha um estoque extra de substrato para não ficar sem</li>
+                  <li>Use luvas para proteger as mãos</li>
+                  <li>Limpe em local arejado, ao ar livre ou com janelas abertas</li>
+                  <li>Escolha dias fixos para criar uma rotina</li>
+                  <li>Divida as tarefas com a família para não sobrecarregar ninguém</li>
                 </ul>
               </div>
-              <div className="water-tip">
-                <strong>Potes de Água:</strong>
-                <ul>
-                  <li>Lave diariamente</li>
-                  <li>Verifique se não há substrato dentro</li>
-                  <li>Substitua se estiver rachado ou sujo</li>
-                </ul>
-              </div>
-            </div>
+            </section>
 
-            <h3>5. Número adequado de ratos e espaço</h3>
-            <p>
-              Uma gaiola superlotada produzirá mais urina e fezes, aumentando odores significativamente. 
-              O espaço adequado é essencial:
-            </p>
-            <div className="space-guidelines">
-              <div className="space-card">
-                <strong>Volume mínimo por rato:</strong> 0,5 m³ (500 litros)
-              </div>
-              <div className="space-card">
-                <strong>Fórmula:</strong> Altura × Largura × Profundidade = Volume total
-              </div>
-              <div className="space-card warning">
-                <strong>⚠️ Atenção:</strong> Nunca tenha apenas 1 rato! O mínimo são 2 ratos, 
-                então você precisa de pelo menos 1 m³ de volume.
-              </div>
-            </div>
-            <p>
-              <strong>Dica:</strong> Use nossa <Link to="/calculadora">Calculadora de Gaiola</Link> para 
-              descobrir quantos ratos cabem na sua gaiola!
-            </p>
+            <section className="g-section" id="ventilacao-higiene">
+              <span className="g-label">04 — Ar e utensílios</span>
+              <h2>Ventilação adequada e potes limpos</h2>
+              <p className="g-intro">
+                A circulação de ar previne o acúmulo de amônia, enquanto bebedouros e potes limpos
+                evitam bactérias e odores.
+              </p>
 
-            <h2>Produtos que ajudam (e os que não ajudam)</h2>
-            <p>
-              Escolher os produtos certos faz toda a diferença. Alguns ajudam, outros podem 
-              ser perigosos ou piorar o problema.
-            </p>
+              <div className="g-note danger">
+                <span className="g-note-label">Nunca use aquários ou recipientes fechados</span>
+                <p>
+                  Eles não permitem circulação de ar adequada. O acúmulo de amônia é prejudicial
+                  à saúde dos ratos e produz odores fortes.
+                </p>
+              </div>
 
-            <h3>✅ Produtos úteis e seguros</h3>
-            <div className="products-grid">
-              <div className="product-card good">
-                <div className="product-icon">🍶</div>
-                <h4>Vinagre Branco</h4>
-                <div className="product-info">
-                  <strong>Uso:</strong> Limpeza profunda de gaiolas e acessórios
-                  <br />
-                  <strong>Como usar:</strong> Dilua 1:1 com água, aplique, deixe agir 10-15 minutos, enxágue bem
-                  <br />
-                  <strong>Vantagem:</strong> Natural, barato, elimina odores e desinfeta
-                  <br />
-                  <strong>Onde encontrar:</strong> Supermercados (R$ 3-5)
+              <h3>Características de uma gaiola bem ventilada</h3>
+              <div className="g-rows">
+                <div className="g-row">
+                  <h4>Malha em todos os lados</h4>
+                  <p>Permite circulação de ar em 360°.</p>
+                </div>
+                <div className="g-row">
+                  <h4>Espaçamento adequado</h4>
+                  <p>Malha de 0,5–0,8 cm é ideal.</p>
+                </div>
+                <div className="g-row">
+                  <h4>Múltiplas aberturas</h4>
+                  <p>Portas e aberturas facilitam a ventilação.</p>
+                </div>
+                <div className="g-row">
+                  <h4>Localização arejada</h4>
+                  <p>Evite cantos fechados ao posicionar a gaiola.</p>
                 </div>
               </div>
 
-              <div className="product-card good">
-                <div className="product-icon">🧪</div>
-                <h4>Bicarbonato de Sódio</h4>
-                <div className="product-info">
-                  <strong>Uso:</strong> Neutralizar odores no substrato
-                  <br />
-                  <strong>Como usar:</strong> Polvilhe uma camada fina sobre o substrato antes de adicionar mais
-                  <br />
-                  <strong>Vantagem:</strong> Absorve odores, seguro, barato
-                  <br />
-                  <strong>Onde encontrar:</strong> Farmácias, supermercados (R$ 2-4)
+              <h3>Bebedouros e potes</h3>
+              <div className="g-rows">
+                <div className="g-row">
+                  <h4>Bebedouros de bilha</h4>
+                  <ul className="g-pros">
+                    <li>Limpe semanalmente com água quente e escova</li>
+                    <li>Troque a água diariamente</li>
+                    <li>Verifique acúmulo de algas ou sujeira</li>
+                    <li>Use vinagre na limpeza profunda e enxágue bem</li>
+                  </ul>
+                </div>
+                <div className="g-row">
+                  <h4>Potes de água</h4>
+                  <ul className="g-pros">
+                    <li>Lave diariamente e verifique se há substrato dentro</li>
+                    <li>Substitua se estiver rachado ou sujo</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section className="g-section" id="espaco">
+              <span className="g-label">05 — Dimensionamento</span>
+              <h2>Número adequado de ratos e espaço</h2>
+              <p className="g-intro">
+                Uma gaiola superlotada produz mais urina e fezes, aumentando significativamente
+                os odores. O espaço adequado é essencial.
+              </p>
+
+              <div className="g-rows">
+                <div className="g-row split">
+                  <div>
+                    <h3>Volume mínimo por rato</h3>
+                    <p>Calcule o volume total multiplicando altura × largura × profundidade.</p>
+                  </div>
+                  <span className="meta">0,5 m³ · 500 L</span>
+                </div>
+                <div className="g-row split">
+                  <div>
+                    <h3>Mínimo para uma dupla</h3>
+                    <p>Nunca tenha apenas um rato: o mínimo são dois.</p>
+                  </div>
+                  <span className="meta">1 m³</span>
+                </div>
+              </div>
+              <p>
+                Use nossa <Link to="/calculadora">Calculadora de Gaiola</Link> para descobrir
+                quantos ratos cabem na sua gaiola.
+              </p>
+            </section>
+
+            <section className="g-section" id="produtos">
+              <span className="g-label">06 — Limpeza segura</span>
+              <h2>Produtos que ajudam — e os que não ajudam</h2>
+              <p className="g-intro">
+                Alguns produtos removem a causa do odor com segurança; outros apenas mascaram
+                o problema ou podem ser perigosos.
+              </p>
+
+              <h3>Produtos úteis e seguros</h3>
+              <div className="g-rows">
+                <div className="g-row">
+                  <span className="g-badge good">Usar</span>
+                  <h4>Vinagre branco</h4>
+                  <p>
+                    Para limpeza profunda de gaiolas e acessórios, dilua 1:1 com água, aplique,
+                    deixe agir por 10–15 minutos e enxágue bem. É natural, barato, elimina odores
+                    e desinfeta. Encontrado em supermercados por R$ 3–5.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge good">Usar</span>
+                  <h4>Bicarbonato de sódio</h4>
+                  <p>
+                    Para neutralizar odores no substrato, polvilhe uma camada fina antes de adicionar
+                    mais substrato. Absorve odores, é seguro e barato. Encontrado em farmácias e
+                    supermercados por R$ 2–4.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge good">Usar</span>
+                  <h4>Produtos enzimáticos</h4>
+                  <p>
+                    Quebram as moléculas de urina na fonte. Aplique nas áreas problemáticas e deixe
+                    agir conforme as instruções. Eliminam o odor na origem, sem apenas mascará-lo.
+                    Encontrados em pet shops e lojas online por R$ 20–50.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge good">Usar</span>
+                  <h4>Sabão neutro</h4>
+                  <p>
+                    Para limpeza geral, dilua em água, lave os acessórios e enxágue bem. Remove gordura
+                    e sujeira e é seguro quando bem enxaguado. Encontrado em supermercados por R$ 5–10.
+                  </p>
                 </div>
               </div>
 
-              <div className="product-card good">
-                <div className="product-icon">🧬</div>
-                <h4>Produtos Enzimáticos</h4>
-                <div className="product-info">
-                  <strong>Uso:</strong> Quebrar moléculas de urina na fonte
-                  <br />
-                  <strong>Como usar:</strong> Aplique em áreas problemáticas, deixe agir conforme instruções
-                  <br />
-                  <strong>Vantagem:</strong> Elimina odores na origem, não apenas mascara
-                  <br />
-                  <strong>Onde encontrar:</strong> Pet shops, lojas online (R$ 20-50)
+              <h3>Produtos a evitar</h3>
+              <div className="g-rows">
+                <div className="g-row">
+                  <span className="g-badge danger">Evitar</span>
+                  <h4>Desinfetantes com fenol</h4>
+                  <p>
+                    São extremamente tóxicos para ratos e podem causar problemas respiratórios graves
+                    e até morte. Exemplos: Lysol e alguns desinfetantes genéricos.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge danger">Evitar</span>
+                  <h4>Perfumes ou desodorantes</h4>
+                  <p>
+                    Podem irritar o sistema respiratório sensível dos ratos e causar problemas de saúde.
+                    Além disso, apenas mascaram o odor sem resolver a causa.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge danger">Evitar</span>
+                  <h4>Produtos com amônia</h4>
+                  <p>
+                    A urina já contém amônia; adicionar mais piora o problema e pode aumentar o odor
+                    em vez de reduzi-lo.
+                  </p>
+                </div>
+                <div className="g-row">
+                  <span className="g-badge danger">Evitar</span>
+                  <h4>Bleach (água sanitária)</h4>
+                  <p>
+                    É muito forte e pode deixar resíduos tóxicos mesmo após o enxágue. Prefira vinagre
+                    branco, uma alternativa mais segura.
+                  </p>
                 </div>
               </div>
+            </section>
 
-              <div className="product-card good">
-                <div className="product-icon">🧼</div>
-                <h4>Sabão Neutro</h4>
-                <div className="product-info">
-                  <strong>Uso:</strong> Limpeza geral de acessórios
-                  <br />
-                  <strong>Como usar:</strong> Dilua em água, lave acessórios, enxágue bem
-                  <br />
-                  <strong>Vantagem:</strong> Remove gordura e sujeira, seguro quando bem enxaguado
-                  <br />
-                  <strong>Onde encontrar:</strong> Supermercados (R$ 5-10)
-                </div>
-              </div>
-            </div>
+            <section className="g-section" id="sinais-problemas">
+              <span className="g-label">07 — Diagnóstico</span>
+              <h2>Quando o cheiro pode indicar problemas</h2>
+              <p className="g-intro">
+                Se odores muito fortes, diferentes ou persistentes continuarem mesmo com limpeza
+                adequada, investigue a causa.
+              </p>
 
-            <h3>❌ Produtos a evitar</h3>
-            <div className="products-grid">
-              <div className="product-card bad">
-                <div className="product-icon">☠️</div>
-                <h4>Desinfetantes com Fenol</h4>
-                <div className="product-info">
-                  <strong>Por que evitar:</strong> Extremamente tóxicos para ratos, podem causar problemas respiratórios graves e até morte
-                  <br />
-                  <strong>Exemplos:</strong> Lysol, alguns desinfetantes genéricos
-                </div>
-              </div>
-
-              <div className="product-card bad">
-                <div className="product-icon">💨</div>
-                <h4>Perfumes ou Desodorantes</h4>
-                <div className="product-info">
-                  <strong>Por que evitar:</strong> Podem irritar o sistema respiratório sensível dos ratos, causando problemas de saúde
-                  <br />
-                  <strong>Problema:</strong> Apenas mascaram o odor, não resolvem a causa
-                </div>
-              </div>
-
-              <div className="product-card bad">
-                <div className="product-icon">⚠️</div>
-                <h4>Produtos com Amônia</h4>
-                <div className="product-info">
-                  <strong>Por que evitar:</strong> A urina já contém amônia, adicionar mais piora o problema
-                  <br />
-                  <strong>Efeito:</strong> Pode aumentar o odor ao invés de reduzir
-                </div>
-              </div>
-
-              <div className="product-card bad">
-                <div className="product-icon">🧪</div>
-                <h4>Bleach (Água Sanitária)</h4>
-                <div className="product-info">
-                  <strong>Por que evitar:</strong> Muito forte, pode deixar resíduos tóxicos mesmo após enxágue
-                  <br />
-                  <strong>Alternativa:</strong> Use vinagre branco que é mais seguro
-                </div>
-              </div>
-            </div>
-
-            <h2>Quando o cheiro pode indicar problemas</h2>
-            <p>
-              Nem todo odor é normal. Se mesmo com limpeza adequada você notar odores muito fortes, 
-              diferentes ou persistentes, pode ser sinal de problemas mais sérios:
-            </p>
-
-            <div className="problem-signs">
-              <div className="problem-card">
-                <div className="problem-icon">🏥</div>
-                <h4>Problemas de Saúde</h4>
-                <div className="problem-details">
-                  <strong>Sinais de alerta:</strong>
-                  <ul>
+              <div className="g-rows">
+                <div className="g-row">
+                  <span className="g-badge danger">Saúde</span>
+                  <h3>Problemas de saúde</h3>
+                  <ul className="g-cons">
                     <li>Odor muito forte e persistente</li>
-                    <li>Urina com cheiro diferente do normal</li>
-                    <li>Odor de "peixe" ou "podre"</li>
-                    <li>Rato com dificuldade para urinar</li>
-                    <li>Sangue na urina</li>
+                    <li>Urina com cheiro diferente do normal, de peixe ou podre</li>
+                    <li>Dificuldade para urinar ou sangue na urina</li>
                   </ul>
-                  <div className="problem-action">
-                    <strong>⚠️ Ação:</strong> Consulte um veterinário de exóticos imediatamente. 
-                    Pode ser infecção urinária, pedras nos rins ou outros problemas de saúde.
-                  </div>
+                  <p>
+                    Consulte imediatamente um veterinário de exóticos: pode ser infecção urinária,
+                    pedras nos rins ou outro problema de saúde.
+                  </p>
                 </div>
-              </div>
-
-              <div className="problem-card">
-                <div className="problem-icon">📏</div>
-                <h4>Gaiola Muito Pequena</h4>
-                <div className="problem-details">
-                  <strong>Sinais:</strong>
-                  <ul>
-                    <li>Substrato sempre molhado</li>
-                    <li>Odor forte mesmo após limpeza</li>
+                <div className="g-row">
+                  <span className="g-badge warn">Espaço</span>
+                  <h3>Gaiola muito pequena</h3>
+                  <ul className="g-cons">
+                    <li>Substrato sempre molhado e odor forte mesmo após limpeza</li>
                     <li>Muitos ratos em pouco espaço</li>
-                    <li>Impossível manter limpo</li>
+                    <li>Impossibilidade de manter a gaiola limpa</li>
                   </ul>
-                  <div className="problem-action">
-                    <strong>💡 Solução:</strong> Aumente o tamanho da gaiola ou reduza o número 
-                    de ratos. Use nossa <Link to="/calculadora">Calculadora de Gaiola</Link> para verificar.
-                  </div>
+                  <p>
+                    Aumente a gaiola ou reduza o número de ratos. Verifique o espaço com nossa{' '}
+                    <Link to="/calculadora">Calculadora de Gaiola</Link>.
+                  </p>
                 </div>
-              </div>
-
-              <div className="problem-card">
-                <div className="problem-icon">💨</div>
-                <h4>Ventilação Inadequada</h4>
-                <div className="problem-details">
-                  <strong>Sinais:</strong>
-                  <ul>
-                    <li>Odor "pesado" no ar</li>
-                    <li>Gaiola sempre úmida</li>
+                <div className="g-row">
+                  <span className="g-badge warn">Ventilação</span>
+                  <h3>Ventilação inadequada</h3>
+                  <ul className="g-cons">
+                    <li>Odor pesado no ar e gaiola sempre úmida</li>
                     <li>Ratos com problemas respiratórios</li>
                     <li>Odor que não sai mesmo após limpeza</li>
                   </ul>
-                  <div className="problem-action">
-                    <strong>💡 Solução:</strong> Troque para uma gaiola de malha com boa ventilação. 
-                    NUNCA use aquários!
-                  </div>
+                  <p>Troque por uma gaiola de malha bem ventilada. Nunca use aquários.</p>
                 </div>
-              </div>
-
-              <div className="problem-card">
-                <div className="problem-icon">🌿</div>
-                <h4>Substrato de Baixa Qualidade</h4>
-                <div className="problem-details">
-                  <strong>Sinais:</strong>
-                  <ul>
-                    <li>Substrato não absorve urina</li>
-                    <li>Precisa trocar muito frequentemente</li>
-                    <li>Odor aparece rapidamente</li>
-                    <li>Substrato sempre molhado</li>
+                <div className="g-row">
+                  <span className="g-badge warn">Substrato</span>
+                  <h3>Substrato de baixa qualidade</h3>
+                  <ul className="g-cons">
+                    <li>Não absorve urina e fica sempre molhado</li>
+                    <li>Precisa de trocas muito frequentes</li>
+                    <li>O odor aparece rapidamente</li>
                   </ul>
-                  <div className="problem-action">
-                    <strong>💡 Solução:</strong> Invista em substrato de qualidade como celulose. 
-                    Pode parecer mais caro, mas economiza no longo prazo.
-                  </div>
+                  <p>
+                    Invista em um substrato de qualidade, como celulose. Pode parecer mais caro,
+                    mas economiza no longo prazo.
+                  </p>
                 </div>
               </div>
-            </div>
 
-            <HighlightBox variant="warning" icon="⚠️">
-              <p>
-                <strong>Importante:</strong> Se o problema persistir mesmo após seguir todas as 
-                recomendações, consulte um veterinário de exóticos. Odores anormais podem ser 
-                sinal de problemas de saúde que precisam de tratamento médico.
+              <div className="g-note warn">
+                <span className="g-note-label">Importante</span>
+                <p>
+                  Se o problema persistir após todas as recomendações, consulte um veterinário de
+                  exóticos. Odores anormais podem indicar problemas que precisam de tratamento médico.
+                </p>
+              </div>
+            </section>
+
+            <section className="g-section" id="checklist">
+              <span className="g-label">08 — Revisão</span>
+              <h2>Checklist de prevenção de odores</h2>
+              <p className="g-intro">Confira se todas as bases do controle de odores estão cobertas:</p>
+              <ul className="g-pros">
+                <li>Substrato de qualidade, com celulose recomendada</li>
+                <li>Limpeza parcial diária para remover áreas molhadas</li>
+                <li>Limpeza completa 1–2 vezes por semana</li>
+                <li>Limpeza profunda a cada 2–4 semanas</li>
+                <li>Gaiola de malha com boa ventilação</li>
+                <li>Bebedouros limpos semanalmente</li>
+                <li>Espaço adequado para o número de ratos</li>
+                <li>Uso de produtos seguros, como vinagre e bicarbonato</li>
+              </ul>
+            </section>
+
+            <section className="g-section" id="conclusao">
+              <span className="g-label">09 — Síntese</span>
+              <h2>Conclusão</h2>
+              <p className="g-intro">
+                Ratos Twister <strong>não precisam cheirar mal</strong>. Com substrato adequado,
+                limpeza regular e gaiola bem ventilada, o ambiente pode ficar praticamente sem odores.
+                O segredo está na prevenção e na manutenção consistente.
               </p>
-            </HighlightBox>
+              <p>
+                Um ambiente limpo não é apenas agradável para você: é essencial para a saúde e o
+                bem-estar dos ratos, animais muito limpos por natureza. A sujeira pode causar estresse
+                e problemas de saúde; uma rotina consistente mantém a gaiola agradável e o grupo saudável.
+              </p>
+            </section>
 
-            <h2>Checklist de Prevenção de Odores</h2>
-            <p>
-              Use este checklist para garantir que está fazendo tudo certo:
-            </p>
-            <div className="checklist">
-              <div className="checklist-item">
-                <input type="checkbox" id="check1" />
-                <label htmlFor="check1">Substrato de qualidade (celulose recomendado)</label>
-              </div>
-              <div className="checklist-item">
-                <input type="checkbox" id="check2" />
-                <label htmlFor="check2">Limpeza parcial diária (remover áreas molhadas)</label>
-              </div>
-              <div className="checklist-item">
-                <input type="checkbox" id="check3" />
-                <label htmlFor="check3">Limpeza completa 1-2x por semana</label>
-              </div>
-              <div className="checklist-item">
-                <input type="checkbox" id="check4" />
-                <label htmlFor="check4">Limpeza profunda a cada 2-4 semanas</label>
-              </div>
-              <div className="checklist-item">
-                <input type="checkbox" id="check5" />
-                <label htmlFor="check5">Gaiola de malha com boa ventilação</label>
-              </div>
-              <div className="checklist-item">
-                <input type="checkbox" id="check6" />
-                <label htmlFor="check6">Bebedouros limpos semanalmente</label>
-              </div>
-              <div className="checklist-item">
-                <input type="checkbox" id="check7" />
-                <label htmlFor="check7">Espaço adequado para o número de ratos</label>
-              </div>
-              <div className="checklist-item">
-                <input type="checkbox" id="check8" />
-                <label htmlFor="check8">Uso de produtos seguros (vinagre, bicarbonato)</label>
-              </div>
-            </div>
+            <section className="g-section" id="faq">
+              <span className="g-label">Perguntas frequentes</span>
+              <h2>Perguntas frequentes</h2>
 
-            <h2>Conclusão</h2>
-            <p>
-              Ratos Twister <strong>não precisam</strong> cheirar mal! Com substrato adequado, 
-              limpeza regular e gaiola bem ventilada, você pode manter um ambiente praticamente 
-              sem odores. O segredo está na prevenção e manutenção consistente.
-            </p>
-            <p>
-              Lembre-se: um ambiente limpo e sem odores não é apenas agradável para você, mas 
-              também essencial para a saúde e bem-estar dos seus ratos. Ratos são animais muito 
-              limpos por natureza, e um ambiente sujo pode causar estresse e problemas de saúde.
-            </p>
-            <p>
-              Se você seguir as recomendações deste guia, terá uma gaiola praticamente sem odores 
-              e ratos felizes e saudáveis!
-            </p>
-          </Card>
+              <h3>Ratos Twister naturalmente cheiram mal?</h3>
+              <p>
+                Não. Eles são animais muito limpos. Odor forte geralmente está relacionado ao substrato,
+                à limpeza, à ventilação, ao espaço ou a algum problema de saúde.
+              </p>
+
+              <h3>Qual é a frequência mínima de limpeza?</h3>
+              <p>
+                Faça limpeza parcial diariamente, limpeza completa 1–2 vezes por semana e limpeza
+                profunda a cada 2–4 semanas, ajustando a rotina ao grupo e à gaiola.
+              </p>
+
+              <h3>Posso usar perfume ou desodorante para disfarçar o cheiro?</h3>
+              <p>
+                Não. Esses produtos podem irritar o sistema respiratório dos ratos e apenas mascaram
+                o odor. Prefira identificar a causa e usar produtos seguros, como vinagre branco.
+              </p>
+
+              <h3>Quando o odor exige uma consulta veterinária?</h3>
+              <p>
+                Procure um veterinário de exóticos se houver odor persistente ou anormal, cheiro de
+                peixe ou podre, dificuldade para urinar ou sangue na urina, mesmo após a limpeza.
+              </p>
+            </section>
+          </div>
         </div>
-      </article>
-    </Container>
+      </Container>
     </div>
   )
 }
 
 export default Artigo1
-

@@ -1,0 +1,58 @@
+/* Base de alimentos — busca e filtros no design system */
+.page-alimentos {
+  padding-bottom: var(--spacing-2xl);
+}
+
+.page-alimentos .alimentos-busca input {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-lead-gray);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  outline: none;
+  margin-bottom: 1rem;
+  transition: border-color 0.2s;
+}
+
+.page-alimentos .alimentos-busca input:focus {
+  border-color: var(--color-sage-green);
+}
+
+.page-alimentos .alimentos-filtros {
+  margin-bottom: 0.6rem;
+}
+
+.page-alimentos .alimentos-filtros .g-chip {
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.page-alimentos .alimentos-filtros .g-chip:hover {
+  background-color: var(--color-card);
+}
+
+.page-alimentos .alimentos-filtros .g-chip.active {
+  background-color: var(--color-lead-gray);
+  color: var(--color-off-white);
+  border-color: var(--color-lead-gray);
+}
+
+.page-alimentos .alimentos-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-soft);
+  margin: 1.2rem 0 0.8rem;
+}
+
+.page-alimentos .g-row > a {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-sage-green);
+}

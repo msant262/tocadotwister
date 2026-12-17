@@ -1,524 +1,225 @@
-/* ==========================================================================
-   Artigos — Página de listagem — Design System "Minimalista Quente"
-   Linhas editoriais (padrão .art-list da Home): título + resumo à esquerda,
-   categoria mono à direita, hairlines e hover em tint. Chips de filtro mono.
-
-   NAMESPACING: classes genéricas (search-*, sort-*, filter-button, count-*,
-   badge-*, button-arrow, empty-icon, reset-filters) vivem sob ancestrais
-   .artigos-hero / .artigos-page / wrappers do próprio card para não vazar
-   em outras páginas (este CSS pode ser carregado globalmente).
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. Hero — alinhado à esquerda, ícone squircle flat, título 900
-   -------------------------------------------------------------------------- */
-
-.page-artigos-list .artigos-hero{
-  background-color: var(--color-off-white);
-  border-bottom: 1px solid var(--color-line);
-  padding: var(--spacing-2xl) 0;
-  margin-bottom: var(--spacing-2xl);
-  opacity: 0; /* animado via anime.js (opacity 0 → 1) */
+/* Lista de artigos — destaque editorial + linhas com metadados */
+.page-artigos-list {
+  padding-bottom: var(--spacing-2xl);
 }
 
-.page-artigos-list .artigos-hero-content{
-  max-width: 900px;
+.page-artigos-list .artigos-controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.page-artigos-list .artigos-search,
+.page-artigos-list .artigos-sort {
+  padding: 0.8rem 1.1rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-lead-gray);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.page-artigos-list .artigos-search:focus,
+.page-artigos-list .artigos-sort:focus {
+  border-color: var(--color-sage-green);
+}
+
+.page-artigos-list .artigos-sort {
+  cursor: pointer;
+  min-width: 190px;
+}
+
+.page-artigos-list .artigos-filters {
+  margin-bottom: 0.4rem;
+}
+
+.page-artigos-list .artigos-filters .g-chip {
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.page-artigos-list .artigos-filters .g-chip:hover {
+  background-color: var(--color-card);
+}
+
+.page-artigos-list .artigos-filters .g-chip.active {
+  background-color: var(--color-lead-gray);
+  color: var(--color-off-white);
+  border-color: var(--color-lead-gray);
+}
+
+.page-artigos-list .artigos-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-soft);
+  margin: 1rem 0 1.4rem;
+}
+
+/* Destaque */
+.page-artigos-list .artigo-destaque {
+  display: block;
+  background-color: var(--color-sage-tint);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.2rem;
+  margin-bottom: 2rem;
+  text-decoration: none;
+  color: var(--color-lead-gray);
+  transition: background-color 0.25s;
+}
+
+.page-artigos-list .artigo-destaque:hover {
+  background-color: #DCE4D4;
+}
+
+.page-artigos-list .artigo-destaque h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  max-width: 24ch;
+  margin-bottom: 0.8rem;
+}
+
+.page-artigos-list .artigo-destaque p {
+  color: var(--color-soft);
+  max-width: 62ch;
+  font-size: 1.02rem;
+  margin-bottom: 1.2rem;
+}
+
+.page-artigos-list .destaque-meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-sage-green);
+  margin-bottom: 1rem;
+}
+
+.page-artigos-list .destaque-cta {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-lead-gray);
+  border-bottom: 1px solid var(--color-sage-green);
+  padding-bottom: 2px;
+}
+
+/* Linhas */
+.page-artigos-list .artigo-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.5rem 0.6rem;
+  border-bottom: 1px solid var(--color-line);
+  text-decoration: none;
+  color: var(--color-lead-gray);
+  transition: background-color 0.2s;
+}
+
+.page-artigos-list .artigo-row:hover {
+  background-color: var(--color-card);
+}
+
+.page-artigos-list .artigo-row-main h3 {
+  font-size: clamp(1.15rem, 2.1vw, 1.45rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.page-artigos-list .artigo-row-main p {
+  color: var(--color-soft);
+  font-size: 0.92rem;
+  max-width: 62ch;
   margin: 0;
 }
 
-.page-artigos-list .artigos-hero-icon{
-  width: 56px;
-  height: 56px;
-  display: grid;
-  place-items: center;
-  font-size: 1.6rem;
-  background-color: var(--color-white);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
-  margin-bottom: var(--spacing-lg);
-}
-
-.page-artigos-list .artigos-hero-title{
-  font-size: clamp(2.4rem, 5vw, 3.6rem);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  color: var(--color-lead-gray);
-  margin-bottom: var(--spacing-md);
-}
-
-.page-artigos-list .artigos-hero-subtitle{
-  font-size: 1.125rem;
-  font-weight: 500;
-  color: var(--color-soft);
-  line-height: 1.6;
-  max-width: 62ch;
-  margin-bottom: 0;
-}
-
-/* --------------------------------------------------------------------------
-   2. Página e barra de controles (busca + ordenação)
-   -------------------------------------------------------------------------- */
-
-.page-artigos-list .artigos-page{
-  padding: 0 0 var(--spacing-3xl);
-}
-
-.page-artigos-list .artigos-page .artigos-controls{
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
-  margin-bottom: var(--spacing-xl);
-  padding: var(--spacing-lg);
-  background-color: var(--color-white);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
-}
-
-.page-artigos-list .artigos-page .search-container{
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex: 1;
-}
-
-.page-artigos-list .artigos-page .search-icon{
-  position: absolute;
-  left: var(--spacing-md);
-  font-size: 1rem;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.page-artigos-list .artigos-page .search-input{
-  width: 100%;
-  padding: 0.65rem var(--spacing-md) 0.65rem calc(var(--spacing-md) * 2 + 1.25rem);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
-  font-size: 0.95rem;
-  font-family: var(--font-body);
-  color: var(--color-lead-gray);
-  background-color: var(--color-white);
-  transition: border-color 0.2s ease;
-}
-
-.page-artigos-list .artigos-page .search-input::placeholder{
-  color: var(--color-soft);
-}
-
-.page-artigos-list .artigos-page .search-input:focus{
-  outline: none;
-  border-color: var(--color-sage-green);
-}
-
-.page-artigos-list .artigos-page .search-clear{
-  position: absolute;
-  right: var(--spacing-sm);
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: transparent;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: 1rem;
-  color: var(--color-soft);
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.page-artigos-list .artigos-page .search-clear:hover{
-  background-color: var(--color-danger-tint);
-  color: var(--color-error);
-}
-
-.page-artigos-list .artigos-page .sort-container{
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-}
-
-.page-artigos-list .artigos-page .sort-label{
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-soft);
-  white-space: nowrap;
-}
-
-.page-artigos-list .artigos-page .sort-select{
-  flex: 1;
-  max-width: 220px;
-  padding: 0.55rem var(--spacing-md);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
-  font-size: 0.875rem;
-  font-family: var(--font-body);
-  color: var(--color-lead-gray);
-  background-color: var(--color-white);
-  cursor: pointer;
-  transition: border-color 0.2s ease;
-}
-
-.page-artigos-list .artigos-page .sort-select:focus{
-  outline: none;
-  border-color: var(--color-sage-green);
-}
-
-/* --------------------------------------------------------------------------
-   3. Filtros de categoria — chips mono, ativo em ink + bone
-   -------------------------------------------------------------------------- */
-
-.page-artigos-list .artigos-page .artigos-filters{
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-sm);
-  margin-bottom: var(--spacing-xl);
-}
-
-.page-artigos-list .artigos-page .filter-button{
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 0.4rem 0.85rem;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-white);
-  color: var(--color-soft);
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.page-artigos-list .artigos-page .filter-button:hover{
-  background-color: var(--color-card);
-  color: var(--color-lead-gray);
-}
-
-.page-artigos-list .artigos-page .filter-button.active{
-  background-color: var(--color-lead-gray);
-  border-color: var(--color-lead-gray);
-  color: var(--color-off-white);
-}
-
-.page-artigos-list .artigos-page .filter-button.active:hover{
-  background-color: var(--color-lead-gray);
-  color: var(--color-off-white);
-}
-
-/* --------------------------------------------------------------------------
-   4. Contador de artigos — meta em mono
-   -------------------------------------------------------------------------- */
-
-.page-artigos-list .artigos-page .artigos-count{
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--spacing-sm);
-  margin-bottom: var(--spacing-lg);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-soft);
-}
-
-.page-artigos-list .artigos-count .count-number{
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--color-sage-green);
-  font-variant-numeric: tabular-nums;
-}
-
-.page-artigos-list .artigos-count .count-text{
-  color: var(--color-soft);
-}
-
-.page-artigos-list .artigos-count .count-category, .page-artigos-list .artigos-count .count-search{
-  color: var(--color-sage-green);
-}
-
-/* --------------------------------------------------------------------------
-   5. Lista editorial — linhas com hairline, hover em card tint
-   -------------------------------------------------------------------------- */
-
-.page-artigos-list .artigos-page .artigos-grid{
-  display: grid;
-  grid-template-columns: 1fr;
-  border-top: 1px solid var(--color-line);
-}
-
-.page-artigos-list .artigos-page .artigos-grid .artigo-card{
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas:
-    'badge badge'
-    'title side'
-    'excerpt footer';
-  column-gap: 2rem;
-  row-gap: 0.3rem;
-  align-items: start;
-  padding: 1.6rem 0.6rem;
-  background-color: transparent;
-  border: none;
-  border-bottom: 1px solid var(--color-line);
-  border-radius: 0;
-  transition: background-color 0.2s ease;
-}
-
-.page-artigos-list .artigos-page .artigos-grid .artigo-card:hover{
-  background-color: var(--color-card);
-  border-bottom-color: var(--color-line);
-}
-
-.page-artigos-list .artigos-page .artigos-grid .artigo-card.featured{
-  background-color: var(--color-card);
-}
-
-.page-artigos-list .artigos-page .artigos-grid .artigo-card.featured:hover{
-  background-color: var(--color-card-2);
-}
-
-/* Badge de destaque — chip mono flat */
-.page-artigos-list .artigos-grid .artigo-featured-badge{
-  grid-area: badge;
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  margin-bottom: 0.7rem;
-  padding: 0.25rem 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-sage-green);
-  background-color: var(--color-sage-tint);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-sm);
-}
-
-.page-artigos-list .artigo-featured-badge .badge-icon{
-  font-size: 0.8rem;
-}
-
-.page-artigos-list .artigo-featured-badge .badge-text{
-  font-size: 0.66rem;
-}
-
-/* Cabeçalho do card — categoria + tempo de leitura à direita */
-.page-artigos-list .artigos-grid .artigo-card-header{
-  grid-area: side;
+.page-artigos-list .artigo-row-meta {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 0.35rem;
-  text-align: right;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.page-artigos-list .artigo-card-header .artigo-category{
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.page-artigos-list .meta-cat {
   color: var(--color-sage-green);
-  white-space: nowrap;
 }
 
-.page-artigos-list .artigo-card-header .artigo-meta{
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-}
-
-.page-artigos-list .artigo-card-header .artigo-read-time{
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
+.page-artigos-list .meta-time,
+.page-artigos-list .meta-date {
   color: var(--color-soft);
-  white-space: nowrap;
 }
 
-/* Título + resumo à esquerda */
-.page-artigos-list .artigos-grid .artigo-title{
-  grid-area: title;
-  margin: 0;
-  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  color: var(--color-lead-gray);
-}
-
-.page-artigos-list .artigos-grid .artigo-card.featured .artigo-title{
-  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-}
-
-.page-artigos-list .artigos-grid .artigo-excerpt{
-  grid-area: excerpt;
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.6;
+.page-artigos-list .meta-arrow {
+  font-size: 1.1rem;
   color: var(--color-soft);
-  max-width: 62ch;
+  transition: transform 0.2s, color 0.2s;
 }
 
-/* Rodapé — botão "Ler artigo →" como chip editorial */
-.page-artigos-list .artigos-grid .artigo-card-footer{
-  grid-area: footer;
-  align-self: end;
-  justify-self: end;
-}
-
-.page-artigos-list .artigos-page .artigo-button{
-  width: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.9rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-soft);
-  background-color: transparent;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-sm);
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.page-artigos-list .artigos-page .artigo-card:hover .artigo-button{
-  color: var(--color-lead-gray);
-  border-color: var(--color-lead-gray);
-}
-
-.page-artigos-list .artigos-page .artigo-card .artigo-button:hover{
-  background-color: var(--color-lead-gray);
-  border-color: var(--color-lead-gray);
-  color: var(--color-off-white);
-}
-
-.page-artigos-list .artigo-button .button-arrow{
-  transition: transform 0.2s ease;
-}
-
-.page-artigos-list .artigo-button:hover .button-arrow{
+.page-artigos-list .artigo-row:hover .meta-arrow {
   transform: translateX(4px);
+  color: var(--color-sage-green);
 }
 
-/* --------------------------------------------------------------------------
-   6. Estado vazio
-   -------------------------------------------------------------------------- */
-
-.page-artigos-list .artigos-page .artigos-empty{
-  grid-column: 1 / -1;
-  margin: var(--spacing-xl) 0;
-  padding: var(--spacing-3xl) var(--spacing-xl);
+/* Vazio */
+.page-artigos-list .artigos-empty {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
   text-align: center;
-  background-color: var(--color-white);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
+  background-color: var(--color-card);
 }
 
-.page-artigos-list .artigos-empty .empty-icon{
-  width: 56px;
-  height: 56px;
-  display: grid;
-  place-items: center;
-  margin: 0 auto var(--spacing-md);
-  font-size: 1.6rem;
-  background-color: var(--color-off-white);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
+.page-artigos-list .artigos-empty h3 {
+  margin-bottom: 0.6rem;
 }
 
-.page-artigos-list .artigos-empty h3{
-  font-size: 1.35rem;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  margin-bottom: var(--spacing-sm);
-  color: var(--color-lead-gray);
-}
-
-.page-artigos-list .artigos-empty p{
-  font-size: 1rem;
+.page-artigos-list .artigos-empty p {
   color: var(--color-soft);
-  max-width: 50ch;
-  margin: 0 auto var(--spacing-lg);
+  max-width: 46ch;
+  margin: 0 auto 1.2rem;
 }
 
-.page-artigos-list .artigos-empty .reset-filters{
+.page-artigos-list .artigos-reset {
   font-family: var(--font-body);
-  font-size: 0.9rem;
   font-weight: 700;
-  padding: 0.7rem 1.5rem;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.4rem;
   background-color: var(--color-lead-gray);
   color: var(--color-off-white);
   border: 1px solid var(--color-lead-gray);
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s;
 }
 
-.page-artigos-list .artigos-empty .reset-filters:hover{
+.page-artigos-list .artigos-reset:hover {
   background-color: var(--color-sage-green);
   border-color: var(--color-sage-green);
 }
 
-/* --------------------------------------------------------------------------
-   7. Responsivo
-   -------------------------------------------------------------------------- */
-
-@media (min-width: 768px) {
-  .page-artigos-list .artigos-hero{
-    padding: var(--spacing-3xl) 0 var(--spacing-2xl);
-  }
-
-  .page-artigos-list .artigos-hero-subtitle{
-    font-size: 1.25rem;
-  }
-
-  .page-artigos-list .artigos-page .artigos-controls{
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .page-artigos-list .artigos-page .sort-container{
-    flex-shrink: 0;
-  }
-}
-
 @media (max-width: 760px) {
-  .page-artigos-list .artigos-page .artigos-grid .artigo-card{
+  .page-artigos-list .artigos-controls {
     grid-template-columns: 1fr;
-    grid-template-areas:
-      'badge'
-      'side'
-      'title'
-      'excerpt'
-      'footer';
-    row-gap: 0.5rem;
-    padding: 1.4rem 0.2rem;
   }
 
-  .page-artigos-list .artigos-grid .artigo-card-header{
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: var(--spacing-md);
-    text-align: left;
+  .page-artigos-list .artigo-row {
+    grid-template-columns: 1fr auto;
+    gap: 0.8rem;
   }
 
-  .page-artigos-list .artigos-grid .artigo-card-footer{
-    justify-self: start;
-    margin-top: var(--spacing-xs);
+  .page-artigos-list .artigo-row-meta .meta-date {
+    display: none;
   }
 }

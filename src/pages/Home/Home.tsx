@@ -213,6 +213,8 @@ const Home = () => {
               <span className="mini-links">
                 <span>Calculadora</span>
                 <span>Quiz</span>
+                <span>Checklist</span>
+                <span>Alimentos</span>
               </span>
             </Link>
           </div>

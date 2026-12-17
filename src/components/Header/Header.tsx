@@ -74,6 +74,21 @@ const Header = () => {
               Brasil
             </Link>
             <div className="header-dropdown">
+              <Link
+                to="/calculadora"
+                className={`header-dropdown-toggle ${['/calculadora', '/quiz', '/checklist', '/alimentos'].includes(location.pathname) ? 'active' : ''}`}
+                onClick={closeMenu}
+              >
+                Ferramentas
+              </Link>
+              <div className="header-dropdown-menu">
+                <Link to="/calculadora" onClick={closeMenu}>Calculadora de gaiola</Link>
+                <Link to="/quiz" onClick={closeMenu}>Quiz do tutor</Link>
+                <Link to="/checklist" onClick={closeMenu}>Checklist do novo tutor</Link>
+                <Link to="/alimentos" onClick={closeMenu}>Base de alimentos</Link>
+              </div>
+            </div>
+            <div className="header-dropdown">
               <Link 
                 to="/artigos" 
                 className={`header-dropdown-toggle ${location.pathname.startsWith('/artigos') ? 'active' : ''}`}

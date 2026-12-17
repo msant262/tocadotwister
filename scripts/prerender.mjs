@@ -29,7 +29,9 @@ const guides = [
   { route: '/enriquecimento', title: 'Enriquecimento Ambiental para Ratos Twister | Toca do Twister', description: 'Brinquedos DIY, foraging, layouts de gaiola e atividades para manter ratos Twister estimulados e felizes.', type: 'article' },
   { route: '/brasil-europa', title: 'Recursos para Ratos Twister no Brasil | Toca do Twister', description: 'Guia de produtos, gaiolas, alimentos e serviços disponíveis no mercado brasileiro para criar ratos Twister.', type: 'article' },
   { route: '/calculadora', title: 'Calculadora de Gaiola: Quantos Ratos Cabem? | Toca do Twister', description: 'Calcule quantos ratos Twister podem viver na sua gaiola com base no volume (mínimo de 0,5 m³ por rato).', type: 'webapp' },
-  { route: '/quiz', title: 'Quiz: Você Está Pronto para Ter um Twister? | Toca do Twister', description: 'Teste seus conhecimentos sobre criação de Ratos Twister com 8 perguntas rápidas e resultado instantâneo.', type: 'webapp' },
+  { route: '/quiz', title: 'Quiz: Você Está Pronto para Ter um Twister? | Toca do Twister', description: 'Teste seus conhecimentos sobre criação de Ratos Twister com 12 perguntas, revisão por área e resultado instantâneo.', type: 'webapp' },
+  { route: '/checklist', title: 'Checklist do Novo Tutor | Toca do Twister', description: 'Checklist interativo com tudo que você precisa preparar antes da chegada dos seus ratos Twister: gaiola, alimentação, grupo e saúde.', type: 'webapp' },
+  { route: '/alimentos', title: 'Base de Alimentos para Ratos Twister | Toca do Twister', description: 'Busque um alimento e descubra se é seguro, se deve ser oferecido com moderação ou se é tóxico para ratos Twister.', type: 'webapp' },
   { route: '/artigos', title: 'Artigos sobre Ratos Twister | Toca do Twister', description: 'Respostas baseadas em evidências para as perguntas mais comuns sobre criação de Ratos Twister no Brasil.', type: 'article' },
 ]
 
@@ -115,6 +117,17 @@ function jsonLdFor(page, dom) {
       mainEntityOfPage: abs(page.route),
       articleSection: page.category,
     })
+    if (dom.faq?.length) {
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: dom.faq.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      })
+    }
     blocks.push({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -143,10 +156,23 @@ function jsonLdFor(page, dom) {
 // ---------- Extratores executados no Chromium ----------
 function extractDomData() {
   const h1 = document.querySelector('main h1')?.textContent?.trim() || ''
-  const faq = [...document.querySelectorAll('.faq-item')].map((el) => ({
+  let faq = [...document.querySelectorAll('.faq-item')].map((el) => ({
     q: el.querySelector('dt')?.textContent?.trim() || '',
     a: el.querySelector('dd')?.textContent?.trim() || '',
   })).filter((f) => f.q && f.a)
+  // Fallback: seção #faq com pares h3 (pergunta) + p (resposta), usado nos artigos
+  if (!faq.length) {
+    const faqSection = document.getElementById('faq')
+    if (faqSection) {
+      faq = [...faqSection.querySelectorAll('h3')].map((h) => {
+        const p = h.nextElementSibling
+        return {
+          q: h.textContent?.trim() || '',
+          a: p && p.tagName.toLowerCase() === 'p' ? p.textContent.trim() : '',
+        }
+      }).filter((f) => f.q && f.a)
+    }
+  }
   return { h1, faq }
 }
 
