@@ -184,27 +184,38 @@
 }
 
 @media (max-width: 900px) {
+  /* Gaveta lateral off-canvas */
   .header-nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
+    position: fixed;
+    top: 0;
     right: 0;
+    height: 100dvh;
+    width: min(320px, 85vw);
     background-color: var(--color-off-white);
-    border-bottom: 1px solid var(--color-line);
+    border-left: 1px solid var(--color-line);
+    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 0.5rem 1.5rem 1.2rem;
+    padding: 1.2rem 1.5rem 2rem;
     z-index: 55;
+    overflow-y: auto;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0.25s;
   }
 
   .header-nav-open {
-    display: flex;
+    transform: translateX(0);
+    visibility: visible;
   }
 
   .header-nav a {
-    padding: 0.75rem 0;
+    padding: 0.85rem 0;
+    font-size: 1rem;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
     border-bottom: 1px solid var(--color-line);
   }
 
@@ -226,12 +237,16 @@
   }
 
   .header-nav a.header-quiz-cta {
-    margin: 0.9rem 0 0;
+    margin: 1rem 0 0;
     text-align: center;
+    justify-content: center;
     border-bottom: 1px solid var(--color-lead-gray);
+    min-height: 48px;
   }
 
   .header-menu-toggle {
     display: flex;
+    width: 44px;
+    height: 44px;
   }
 }

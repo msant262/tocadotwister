@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Container from '../Container/Container'
 import logoRato from '../../img/logoRato.png'
@@ -7,6 +7,14 @@ import './Header.css'
 const Header = () => {
   const location = useLocation()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  useEffect(() => {
+    // Trava o scroll do body enquanto a gaveta está aberta
+    document.body.style.overflow = isMenuOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [isMenuOpen])
 
   const isActive = (path: string) => location.pathname === path
 

@@ -184,6 +184,11 @@
   gap: 2.5rem;
 }
 
+/* Evita que conteúdo largo (ex.: tabelas com min-width) expanda a trilha do grid */
+.g-layout > * {
+  min-width: 0;
+}
+
 .g-toc {
   position: sticky;
   top: 104px;
@@ -222,10 +227,63 @@
 @media (max-width: 960px) {
   .g-layout {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 
+  /* Sumário móvel: barra sticky de chips roláveis sob o header */
   .g-toc {
+    position: sticky;
+    top: 66px;
+    z-index: 40;
+    background-color: var(--color-off-white);
+    margin: 0 calc(-1 * clamp(1.25rem, 4vw, 2.5rem));
+    padding: 0.6rem clamp(1.25rem, 4vw, 2.5rem);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .g-toc-title {
     display: none;
+  }
+
+  .g-toc ul {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    list-style: none;
+  }
+
+  .g-toc ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .g-toc a {
+    display: block;
+    white-space: nowrap;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8rem;
+    background-color: var(--color-white);
+    color: var(--color-soft);
+    min-height: 36px;
+    line-height: 1.4;
+  }
+
+  .g-toc a:hover {
+    color: var(--color-lead-gray);
+    border-color: var(--color-sage-green);
+  }
+
+  .g-toc::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 28px;
+    background: linear-gradient(to left, var(--color-off-white), transparent);
+    pointer-events: none;
   }
 }
 
@@ -555,4 +613,36 @@
   padding: 0.35rem 0.7rem;
   background-color: var(--color-white);
   color: var(--color-soft);
+}
+
+/* Mobile: tabelas largas com scroll indicado + touch targets */
+@media (max-width: 640px) {
+  .g-table th,
+  .g-table td {
+    padding: 0.55rem 0.7rem;
+    font-size: 0.85rem;
+  }
+
+  .g-table-wrap:has(th:nth-child(3)) {
+    position: relative;
+  }
+
+  .g-table-wrap:has(th:nth-child(3)) .g-table {
+    min-width: 540px;
+  }
+
+  .g-table-wrap:has(th:nth-child(3))::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 26px;
+    background: linear-gradient(to left, var(--color-white), transparent);
+    pointer-events: none;
+  }
+
+  .g-chip {
+    min-height: 38px;
+  }
 }

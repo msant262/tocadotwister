@@ -222,4 +222,20 @@
   .page-artigos-list .artigo-row-meta .meta-date {
     display: none;
   }
+
+  .page-artigos-list .artigos-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -1.25rem;
+    padding: 0.2rem 1.25rem 0.6rem;
+  }
+
+  .page-artigos-list .artigos-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .page-artigos-list .artigos-filters .g-chip {
+    white-space: nowrap;
+  }
 }

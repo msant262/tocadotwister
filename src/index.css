@@ -175,3 +175,30 @@ img {
     animation: none;
   }
 }
+
+/* Toque e mobile: sem highlight azul nem delay de double-tap */
+button,
+a,
+input,
+select,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+@media (max-width: 640px) {
+  /* 16px evita o zoom automático do iOS Safari ao focar inputs */
+  input,
+  select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+}
