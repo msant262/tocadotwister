@@ -56,7 +56,7 @@ const Enriquecimento = () => {
   }, [])
 
   return (
-    <>
+    <div className="page-enriquecimento">
       <section className="enriquecimento-hero" ref={heroRef}>
         <Container>
           <div className="enriquecimento-hero-content">
@@ -640,7 +640,7 @@ const Enriquecimento = () => {
       </section>
       </div>
     </Container>
-    </>
+    </div>
   )
 }
 

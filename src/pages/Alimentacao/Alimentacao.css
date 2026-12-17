@@ -1,178 +1,149 @@
-/* Estilos específicos - Design Moderno e Compacto */
+/* Alimentação — Design System "Minimalista Quente" */
 
-/* Hero Section */
-.alimentacao-hero {
-  background: linear-gradient(135deg, var(--color-sage-green) 0%, #7aab7a 50%, var(--color-baby-blue) 100%);
-  color: var(--color-white);
-  padding: var(--spacing-2xl) 0 calc(var(--spacing-2xl) + 20px);
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  margin-bottom: var(--spacing-4xl);
-  opacity: 0;
+/* Hero — painel plano, alinhado à esquerda */
+.page-alimentacao .alimentacao-hero{
+  padding: var(--spacing-2xl) 0 0;
+  margin-bottom: var(--spacing-2xl);
+  opacity: 0; /* revelado pelo anime.js */
 }
 
-.alimentacao-hero::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: 
-    radial-gradient(circle at 30% 50%, rgba(255, 219, 88, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 70% 80%, rgba(224, 255, 255, 0.1) 0%, transparent 50%);
-  pointer-events: none;
+.page-alimentacao .alimentacao-hero-content{
+  background-color: var(--color-sage-tint);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  text-align: left;
 }
 
-.alimentacao-hero::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 100px;
-  background: linear-gradient(to bottom, transparent, var(--color-off-white));
-  pointer-events: none;
-}
-
-.alimentacao-hero-content {
-  max-width: 900px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-
-.alimentacao-hero-title {
-  font-size: 1.875rem;
+.page-alimentacao .alimentacao-hero-title{
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--color-lead-gray);
   margin-bottom: var(--spacing-md);
-  color: var(--color-white);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  font-weight: 700;
-  line-height: 1.2;
-  font-family: var(--font-heading);
+  max-width: 20ch;
 }
 
-.alimentacao-hero-subtitle {
-  font-size: 1rem;
-  margin-bottom: 0;
-  opacity: 0.95;
-  line-height: 1.5;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
+.page-alimentacao .alimentacao-hero-subtitle{
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  color: var(--color-soft);
+  line-height: 1.6;
+  max-width: 60ch;
+  margin: 0;
 }
 
-@media (min-width: 768px) {
-  .alimentacao-hero {
-    padding: var(--spacing-4xl) 0 calc(var(--spacing-4xl) + 40px);
-    margin-bottom: var(--spacing-4xl);
-  }
-  
-  .alimentacao-hero-title {
-    font-size: 3.5rem;
-  }
-  
-  .alimentacao-hero-subtitle {
-    font-size: 1.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .alimentacao-hero-title {
-    font-size: 4rem;
-  }
-}
-
-/* Content Sections */
-.content-section {
-  opacity: 1;
-  margin-bottom: var(--spacing-xl);
-}
-
-.content-section:last-of-type {
-  margin-bottom: var(--spacing-lg);
-}
-
-.alimentacao-page-content {
+/* Estrutura da página */
+.page-alimentacao .alimentacao-page-content{
   padding-bottom: var(--spacing-xl);
 }
 
-/* Section Header Modern */
-.section-header-modern {
-  text-align: center;
+.page-alimentacao .content-section{
+  margin-bottom: var(--spacing-xl);
+}
+
+.page-alimentacao .content-section:last-of-type{
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Cabeçalhos de seção */
+.page-alimentacao .section-header-modern{
+  text-align: left;
   margin-bottom: var(--spacing-xl);
   padding-bottom: var(--spacing-md);
-  border-bottom: 2px solid var(--color-sage-green);
+  border-bottom: 1px solid var(--color-line);
 }
 
-.section-header-modern h2 {
+.page-alimentacao .section-header-modern h2{
   margin-bottom: var(--spacing-sm);
   font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
-.section-description {
+.page-alimentacao .section-description{
   font-size: 0.9375rem;
-  color: var(--color-lead-gray);
-  opacity: 0.8;
-  max-width: 800px;
-  margin: 0 auto;
+  color: var(--color-soft);
+  max-width: 70ch;
+  margin: 0;
   line-height: 1.6;
 }
 
-@media (min-width: 768px) {
-  .section-header-modern h2 {
-    font-size: 1.875rem;
-  }
-  
-  .section-description {
-    font-size: 1rem;
-  }
+/* Base comum: tiles planos, ícones squircle e badges mono */
+.page-alimentacao .comparison-card, .page-alimentacao .nutrition-card, .page-alimentacao .schedule-card, .page-alimentacao .food-card, .page-alimentacao .hydration-card, .page-alimentacao .tip-item, .page-alimentacao .treat-item, .page-alimentacao .problem-item-modern{
+  background-color: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-/* Comparison Modern */
-.comparison-modern {
+.page-alimentacao .comparison-card:hover, .page-alimentacao .nutrition-card:hover, .page-alimentacao .schedule-card:hover, .page-alimentacao .food-card:hover, .page-alimentacao .hydration-card:hover, .page-alimentacao .tip-item:hover, .page-alimentacao .problem-item-modern:hover{
+  background-color: var(--color-card-2);
+}
+
+.page-alimentacao .comparison-icon, .page-alimentacao .nutrition-icon, .page-alimentacao .schedule-icon, .page-alimentacao .food-icon, .page-alimentacao .danger-icon, .page-alimentacao .hydration-icon, .page-alimentacao .tip-icon, .page-alimentacao .treat-icon, .page-alimentacao .problem-icon{
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.page-alimentacao .nutrition-icon, .page-alimentacao .schedule-icon, .page-alimentacao .tip-icon, .page-alimentacao .treat-icon, .page-alimentacao .problem-icon{
+  margin-bottom: var(--spacing-sm);
+}
+
+.page-alimentacao .comparison-badge, .page-alimentacao .hydration-badge, .page-alimentacao .danger-badge{
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-line);
+  background-color: var(--color-white);
+  color: var(--color-soft);
+  white-space: nowrap;
+}
+
+.page-alimentacao .success-badge, .page-alimentacao .hydration-badge.success{
+  background-color: var(--color-sage-green);
+  border-color: var(--color-sage-green);
+  color: var(--color-white);
+}
+
+.page-alimentacao .hydration-badge.warning{
+  background-color: var(--color-mustard-tint);
+  border-color: var(--color-mustard-yellow);
+  color: var(--color-lead-gray);
+}
+
+/* Comparação: extrusada vs. mix */
+.page-alimentacao .comparison-modern{
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--spacing-sm);
   margin: var(--spacing-lg) 0;
 }
 
-.comparison-card {
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: 10px;
-  border: 2px solid transparent;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(47, 79, 79, 0.08);
-  position: relative;
-  overflow: hidden;
+.page-alimentacao .good-modern{
+  background-color: var(--color-sage-tint);
 }
 
-.comparison-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  transform: scaleX(0);
-  transition: transform 0.4s ease;
-}
-
-.comparison-card:hover::before {
-  transform: scaleX(1);
-}
-
-.good-modern {
-  background: linear-gradient(135deg, #f0fdf4 0%, var(--color-white) 100%);
+.page-alimentacao .good-modern:hover{
+  background-color: var(--color-sage-tint);
   border-color: var(--color-sage-green);
 }
 
-.good-modern::before {
-  background: linear-gradient(90deg, var(--color-sage-green) 0%, #7aab7a 100%);
-}
-
-.comparison-header {
+.page-alimentacao .comparison-header{
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
@@ -180,447 +151,291 @@
   flex-wrap: wrap;
 }
 
-.comparison-icon {
-  font-size: 2rem;
-  flex-shrink: 0;
-}
-
-.comparison-card h3 {
+.page-alimentacao .comparison-card h3{
   flex: 1;
   margin: 0;
   font-size: 1.125rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--color-lead-gray);
 }
 
-.comparison-badge {
-  padding: var(--spacing-xs) var(--spacing-sm);
-  border-radius: 12px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.success-badge {
-  background: linear-gradient(135deg, var(--color-sage-green) 0%, #7aab7a 100%);
-  color: var(--color-white);
-}
-
-.comparison-content {
+.page-alimentacao .comparison-content{
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
+  gap: var(--spacing-sm);
 }
 
-.comparison-point {
+.page-alimentacao .comparison-point{
   display: flex;
   gap: var(--spacing-sm);
   align-items: flex-start;
 }
 
-.point-icon {
-  font-size: 1.25rem;
+.page-alimentacao .point-icon{
+  font-size: 1.1rem;
   flex-shrink: 0;
   margin-top: 2px;
 }
 
-.comparison-point strong {
+.page-alimentacao .comparison-point strong{
   display: block;
-  margin-bottom: 2px;
+  margin-bottom: var(--spacing-xs);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
   color: var(--color-lead-gray);
-  font-size: 0.875rem;
 }
 
-.comparison-point ul {
-  margin: var(--spacing-xs) 0 0 0;
+.page-alimentacao .comparison-point ul{
+  margin: 0;
   padding-left: var(--spacing-lg);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
-.comparison-point li {
+.page-alimentacao .comparison-point li{
   margin-bottom: var(--spacing-xs);
   font-size: 0.8125rem;
-  color: var(--color-lead-gray);
+  color: var(--color-soft);
 }
 
-@media (min-width: 768px) {
-  .comparison-modern {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .comparison-card h3 {
-    font-size: 1.25rem;
-  }
-  
-  .comparison-point strong {
-    font-size: 1rem;
-  }
-  
-  .comparison-point li {
-    font-size: 0.875rem;
-  }
-}
-
-/* Nutrition Needs */
-.nutrition-needs {
+/* Necessidades nutricionais */
+.page-alimentacao .nutrition-needs{
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--spacing-sm);
   margin: var(--spacing-lg) 0;
 }
 
-.nutrition-card {
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-off-white) 100%);
-  border-radius: 10px;
-  border: 2px solid #e9ecef;
-  border-left: 4px solid var(--color-sage-green);
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(47, 79, 79, 0.08);
-  text-align: center;
-}
-
-.nutrition-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(143, 188, 143, 0.15);
-}
-
-.nutrition-icon {
-  font-size: 2.5rem;
-  margin-bottom: var(--spacing-sm);
-  display: block;
-  animation: float 3s ease-in-out infinite;
-}
-
-.nutrition-card h4 {
-  margin: 0 0 var(--spacing-sm) 0;
+.page-alimentacao .nutrition-card h4{
+  margin: 0 0 var(--spacing-xs);
   font-size: 1rem;
   font-weight: 700;
-  color: var(--color-sage-green);
-}
-
-.nutrition-card p {
-  margin-bottom: var(--spacing-xs);
-  font-size: 0.8125rem;
-  line-height: 1.5;
   color: var(--color-lead-gray);
 }
 
-.nutrition-sources {
+.page-alimentacao .nutrition-card p{
+  margin-bottom: var(--spacing-xs);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.page-alimentacao .nutrition-card p strong{
+  color: var(--color-lead-gray);
+}
+
+.page-alimentacao .nutrition-sources{
   margin-top: var(--spacing-sm);
   padding: var(--spacing-xs) var(--spacing-sm);
-  background: rgba(143, 188, 143, 0.1);
-  border-radius: 8px;
+  background-color: var(--color-sage-tint);
+  border-radius: var(--radius-sm);
   font-size: 0.75rem;
   line-height: 1.5;
+  color: var(--color-soft);
+}
+
+.page-alimentacao .nutrition-sources strong{
   color: var(--color-lead-gray);
 }
 
-@media (min-width: 640px) {
-  .nutrition-needs {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .nutrition-needs {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* Feeding Schedule */
-.feeding-schedule {
+/* Quantidade e frequência */
+.page-alimentacao .feeding-schedule{
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--spacing-sm);
   margin: var(--spacing-lg) 0;
 }
 
-.schedule-card {
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-off-white) 100%);
-  border-radius: 10px;
-  border: 2px solid #e9ecef;
-  border-left: 4px solid var(--color-sage-green);
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(47, 79, 79, 0.08);
-}
-
-.schedule-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(143, 188, 143, 0.15);
-}
-
-.schedule-icon {
-  font-size: 2rem;
-  margin-bottom: var(--spacing-sm);
-  display: block;
-  text-align: center;
-}
-
-.schedule-card h3 {
-  margin: 0 0 var(--spacing-sm) 0;
+.page-alimentacao .schedule-card h3{
+  margin: 0 0 var(--spacing-sm);
   font-size: 1rem;
   font-weight: 700;
-  color: var(--color-sage-green);
-  text-align: center;
-}
-
-.schedule-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
-}
-
-.schedule-item {
-  padding: var(--spacing-xs) var(--spacing-sm);
-  background: rgba(255, 255, 255, 0.6);
-  border-radius: 8px;
-  font-size: 0.8125rem;
-  line-height: 1.5;
+  letter-spacing: -0.02em;
   color: var(--color-lead-gray);
 }
 
-@media (min-width: 768px) {
-  .feeding-schedule {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  
-  .schedule-card h3 {
-    font-size: 1.125rem;
-  }
-  
-  .schedule-item {
-    font-size: 0.875rem;
-  }
+.page-alimentacao .schedule-content{
+  display: flex;
+  flex-direction: column;
 }
 
-/* Food Grid Modern */
-.food-grid-modern {
+.page-alimentacao .schedule-item{
+  padding: var(--spacing-xs) 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.page-alimentacao .schedule-item:last-child{
+  border-bottom: 0;
+}
+
+.page-alimentacao .schedule-item strong{
+  color: var(--color-lead-gray);
+}
+
+/* Alimentos permitidos */
+.page-alimentacao .food-grid-modern{
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--spacing-sm);
   margin: var(--spacing-lg) 0;
 }
 
-.food-card {
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-off-white) 100%);
-  border-radius: 10px;
-  border: 2px solid #e9ecef;
-  border-left: 4px solid var(--color-sage-green);
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(47, 79, 79, 0.08);
-}
-
-.food-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(143, 188, 143, 0.15);
-}
-
-.food-header {
+.page-alimentacao .food-header{
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
   margin-bottom: var(--spacing-sm);
 }
 
-.food-icon {
-  font-size: 2rem;
-  flex-shrink: 0;
-}
-
-.food-card h3 {
+.page-alimentacao .food-card h3{
   margin: 0;
   flex: 1;
   font-size: 1rem;
   font-weight: 700;
-  color: var(--color-sage-green);
+  letter-spacing: -0.02em;
+  color: var(--color-lead-gray);
 }
 
-.food-list {
+.page-alimentacao .food-list{
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--spacing-xs);
   margin-bottom: var(--spacing-sm);
 }
 
-.food-item {
-  padding: var(--spacing-xs);
-  background: rgba(255, 255, 255, 0.6);
-  border-radius: 6px;
+.page-alimentacao .food-item{
+  padding: 0.3rem 0.5rem;
+  background-color: var(--color-sage-tint);
+  border-radius: var(--radius-sm);
   font-size: 0.75rem;
   line-height: 1.4;
   color: var(--color-lead-gray);
-  text-align: center;
 }
 
-.food-note {
+.page-alimentacao .food-note{
   padding: var(--spacing-xs) var(--spacing-sm);
-  background: rgba(255, 219, 88, 0.15);
-  border-radius: 8px;
+  background-color: var(--color-baby-blue);
+  border-radius: var(--radius-sm);
   font-size: 0.75rem;
   line-height: 1.5;
+  color: var(--color-soft);
+}
+
+.page-alimentacao .food-note strong{
   color: var(--color-lead-gray);
 }
 
-@media (min-width: 640px) {
-  .food-grid-modern {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .food-list {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .food-grid-modern {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  
-  .food-card h3 {
-    font-size: 1.125rem;
-  }
-  
-  .food-item {
-    font-size: 0.8125rem;
-  }
-}
-
-/* Dangerous Foods Modern */
-.dangerous-foods-modern {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-xs);
-  margin: var(--spacing-lg) 0;
-}
-
-.danger-card {
-  padding: var(--spacing-xs) var(--spacing-sm);
-  background: linear-gradient(135deg, #fff5f5 0%, #fffafa 100%);
-  border-radius: 8px;
-  border: 2px solid #fee2e2;
-  border-left: 3px solid #ef4444;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.12);
-  position: relative;
-  overflow: hidden;
-}
-
-.danger-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
-}
-
-.danger-header {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  margin-bottom: var(--spacing-xs);
-  flex-wrap: wrap;
-}
-
-.danger-icon {
-  font-size: 1.5rem;
-  flex-shrink: 0;
-}
-
-.danger-card h3 {
-  margin: 0;
-  flex: 1;
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: #991b1b;
-}
-
-.danger-badge {
-  padding: 2px var(--spacing-xs);
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-  color: var(--color-white);
-  border-radius: 8px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.danger-content {
-  padding-left: var(--spacing-lg);
-}
-
-.danger-content p {
-  margin-bottom: var(--spacing-xs);
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--color-lead-gray);
-}
-
-.danger-list {
-  margin-top: var(--spacing-xs);
-  padding: var(--spacing-xs);
-  background: rgba(239, 68, 68, 0.1);
-  border-radius: 6px;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--color-lead-gray);
-}
-
-.danger-note {
-  margin-top: var(--spacing-xs);
-  padding: var(--spacing-xs);
-  background: rgba(255, 219, 88, 0.15);
-  border-radius: 6px;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--color-lead-gray);
-}
-
-@media (min-width: 640px) {
-  .dangerous-foods-modern {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .danger-card h3 {
-    font-size: 1rem;
-  }
-  
-  .danger-content p {
-    font-size: 0.8125rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .dangerous-foods-modern {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* Hydration Comparison Modern */
-.hydration-comparison-modern {
+/* Alimentos proibidos / tóxicos */
+.page-alimentacao .dangerous-foods-modern{
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--spacing-sm);
   margin: var(--spacing-lg) 0;
 }
 
-.hydration-card {
+.page-alimentacao .danger-card{
+  background-color: var(--color-danger-tint);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
   padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: 10px;
-  border: 2px solid transparent;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(47, 79, 79, 0.08);
-  position: relative;
-  overflow: hidden;
+  transition: border-color 0.25s ease;
 }
 
-.hydration-card.good {
-  background: linear-gradient(135deg, #f0fdf4 0%, var(--color-white) 100%);
+.page-alimentacao .danger-card:hover{
+  border-color: var(--color-error);
+}
+
+.page-alimentacao .danger-header{
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+  flex-wrap: wrap;
+}
+
+.page-alimentacao .danger-icon{
+  width: 44px;
+  height: 44px;
+  font-size: 1.1rem;
+}
+
+.page-alimentacao .danger-card h3{
+  margin: 0;
+  flex: 1;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-error);
+}
+
+.page-alimentacao .danger-badge{
+  background-color: var(--color-error);
+  border-color: var(--color-error);
+  color: var(--color-white);
+}
+
+.page-alimentacao .danger-content p{
+  margin-bottom: var(--spacing-xs);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--color-soft);
+}
+
+.page-alimentacao .danger-content p strong{
+  color: var(--color-error);
+}
+
+.page-alimentacao .danger-list{
+  margin-top: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-soft);
+}
+
+.page-alimentacao .danger-list strong{
+  color: var(--color-lead-gray);
+}
+
+.page-alimentacao .danger-note{
+  margin-top: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--color-mustard-tint);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-lead-gray);
+}
+
+/* Hidratação */
+.page-alimentacao .hydration-comparison-modern{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-lg) 0;
+}
+
+.page-alimentacao .hydration-card.good{
+  background-color: var(--color-sage-tint);
+}
+
+.page-alimentacao .hydration-card.good:hover{
+  background-color: var(--color-sage-tint);
   border-color: var(--color-sage-green);
 }
 
-.hydration-header {
+.page-alimentacao .hydration-header{
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
@@ -628,350 +443,296 @@
   flex-wrap: wrap;
 }
 
-.hydration-icon {
-  font-size: 2rem;
-  flex-shrink: 0;
-}
-
-.hydration-card h3 {
+.page-alimentacao .hydration-card h3{
   flex: 1;
   margin: 0;
   font-size: 1.125rem;
   font-weight: 700;
-  color: var(--color-sage-green);
-}
-
-.hydration-badge {
-  padding: var(--spacing-xs) var(--spacing-sm);
-  border-radius: 12px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.hydration-badge.success {
-  background: linear-gradient(135deg, var(--color-sage-green) 0%, #7aab7a 100%);
-  color: var(--color-white);
-}
-
-.hydration-badge.warning {
-  background: linear-gradient(135deg, var(--color-mustard-yellow) 0%, #ffd700 100%);
+  letter-spacing: -0.02em;
   color: var(--color-lead-gray);
 }
 
-.hydration-pros, .hydration-cons {
+.page-alimentacao .hydration-pros, .page-alimentacao .hydration-cons{
   margin-bottom: var(--spacing-sm);
 }
 
-.hydration-pros h4, .hydration-cons h4 {
-  margin: 0 0 var(--spacing-xs) 0;
+.page-alimentacao .hydration-pros h4, .page-alimentacao .hydration-cons h4{
+  margin: 0 0 var(--spacing-xs);
   font-size: 0.875rem;
   font-weight: 700;
   color: var(--color-lead-gray);
 }
 
-.hydration-pros ul, .hydration-cons ul {
+.page-alimentacao .hydration-pros ul, .page-alimentacao .hydration-cons ul{
   margin: 0;
   padding-left: var(--spacing-lg);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
-.hydration-pros li, .hydration-cons li {
+.page-alimentacao .hydration-pros li, .page-alimentacao .hydration-cons li{
   margin-bottom: var(--spacing-xs);
   font-size: 0.8125rem;
-  color: var(--color-lead-gray);
+  color: var(--color-soft);
 }
 
-.hydration-recommendation {
+.page-alimentacao .hydration-recommendation{
   padding: var(--spacing-xs) var(--spacing-sm);
-  background: rgba(143, 188, 143, 0.1);
-  border-radius: 8px;
+  background-color: var(--color-sage-tint);
+  border-radius: var(--radius-sm);
   font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--color-lead-gray);
-  text-align: center;
 }
 
-.hydration-recommendation.warning {
-  background: rgba(255, 219, 88, 0.15);
+.page-alimentacao .hydration-card.good .hydration-recommendation{
+  background-color: var(--color-white);
 }
 
-@media (min-width: 768px) {
-  .hydration-comparison-modern {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .hydration-card h3 {
-    font-size: 1.25rem;
-  }
-  
-  .hydration-pros li, .hydration-cons li {
-    font-size: 0.875rem;
-  }
+.page-alimentacao .hydration-recommendation.warning{
+  background-color: var(--color-mustard-tint);
 }
 
-/* Hydration Tips */
-.hydration-tips {
+/* Dicas de hidratação */
+.page-alimentacao .hydration-tips{
   margin-top: var(--spacing-xl);
   padding-top: var(--spacing-lg);
-  border-top: 2px solid #e9ecef;
+  border-top: 1px solid var(--color-line);
 }
 
-.hydration-tips h3 {
-  margin: 0 0 var(--spacing-md) 0;
+.page-alimentacao .hydration-tips h3{
+  margin: 0 0 var(--spacing-md);
   font-size: 1.125rem;
   font-weight: 700;
-  color: var(--color-sage-green);
-  text-align: center;
+  letter-spacing: -0.02em;
+  color: var(--color-lead-gray);
 }
 
-.tips-grid {
+.page-alimentacao .tips-grid{
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--spacing-sm);
 }
 
-.tip-item {
-  padding: var(--spacing-sm);
-  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-off-white) 100%);
-  border-radius: 10px;
-  border: 2px solid #e9ecef;
-  border-left: 4px solid var(--color-baby-blue);
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(47, 79, 79, 0.08);
-  text-align: center;
+.page-alimentacao .tip-icon{
+  background-color: var(--color-baby-blue);
 }
 
-.tip-item:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(224, 255, 255, 0.15);
-}
-
-.tip-icon {
-  font-size: 2rem;
-  margin-bottom: var(--spacing-xs);
-  display: block;
-}
-
-.tip-item h4 {
-  margin: 0 0 var(--spacing-xs) 0;
+.page-alimentacao .tip-item h4{
+  margin: 0 0 var(--spacing-xs);
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--color-sage-green);
-}
-
-.tip-item p {
-  margin: 0;
-  font-size: 0.75rem;
-  line-height: 1.5;
   color: var(--color-lead-gray);
 }
 
-@media (min-width: 640px) {
-  .tips-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.page-alimentacao .tip-item p{
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--color-soft);
 }
 
-@media (min-width: 1024px) {
-  .tips-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  
-  .tip-item h4 {
-    font-size: 1rem;
-  }
-  
-  .tip-item p {
-    font-size: 0.8125rem;
-  }
-}
-
-/* Treats Section */
-.treats-section {
+/* Petiscos e recompensas */
+.page-alimentacao .treats-section{
   display: flex;
   flex-direction: column;
   gap: var(--spacing-lg);
   margin: var(--spacing-lg) 0;
 }
 
-.treats-safe h3 {
-  margin: 0 0 var(--spacing-md) 0;
+.page-alimentacao .treats-safe h3, .page-alimentacao .treats-guidelines h3{
+  margin: 0 0 var(--spacing-md);
   font-size: 1.125rem;
   font-weight: 700;
-  color: var(--color-sage-green);
+  letter-spacing: -0.02em;
+  color: var(--color-lead-gray);
 }
 
-.treats-grid {
+.page-alimentacao .treats-grid{
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--spacing-sm);
-  margin-bottom: var(--spacing-lg);
 }
 
-.treat-item {
-  padding: var(--spacing-sm);
-  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-off-white) 100%);
-  border-radius: 10px;
-  border: 2px solid #e9ecef;
-  border-left: 4px solid var(--color-sage-green);
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(47, 79, 79, 0.08);
-  text-align: center;
+.page-alimentacao .treat-item{
+  background-color: var(--color-sage-tint);
 }
 
-.treat-item:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(143, 188, 143, 0.15);
+.page-alimentacao .treat-item:hover{
+  background-color: var(--color-sage-tint);
+  border-color: var(--color-sage-green);
 }
 
-.treat-icon {
-  font-size: 2rem;
-  margin-bottom: var(--spacing-xs);
-  display: block;
-}
-
-.treat-item h4 {
-  margin: 0 0 var(--spacing-xs) 0;
+.page-alimentacao .treat-item h4{
+  margin: 0 0 var(--spacing-xs);
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--color-sage-green);
+  color: var(--color-lead-gray);
 }
 
-.treat-item p {
+.page-alimentacao .treat-item p{
   margin: 0;
   font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--color-lead-gray);
+  line-height: 1.55;
+  color: var(--color-soft);
 }
 
-.treats-guidelines h3 {
-  margin: 0 0 var(--spacing-md) 0;
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--color-sage-green);
-}
-
-.guidelines-list {
+.page-alimentacao .guidelines-list{
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
+  border-top: 1px solid var(--color-line);
 }
 
-.guideline-item {
-  padding: var(--spacing-xs) var(--spacing-sm);
-  background: rgba(143, 188, 143, 0.1);
-  border-radius: 8px;
+.page-alimentacao .guideline-item{
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--color-line);
   font-size: 0.8125rem;
   line-height: 1.5;
+  color: var(--color-soft);
+}
+
+.page-alimentacao .guideline-item strong{
   color: var(--color-lead-gray);
 }
 
-@media (min-width: 640px) {
-  .treats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .treats-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  
-  .treat-item h4 {
-    font-size: 1rem;
-  }
-  
-  .treat-item p {
-    font-size: 0.8125rem;
-  }
-  
-  .guideline-item {
-    font-size: 0.875rem;
-  }
-}
-
-/* Feeding Problems */
-.feeding-problems {
+/* Problemas alimentares comuns */
+.page-alimentacao .feeding-problems{
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--spacing-sm);
   margin: var(--spacing-lg) 0;
 }
 
-.problem-item-modern {
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: linear-gradient(135deg, #fff5f5 0%, #fffafa 100%);
-  border-radius: 10px;
-  border: 2px solid #fee2e2;
-  border-left: 4px solid #ef4444;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.12);
+.page-alimentacao .problem-icon{
+  background-color: var(--color-mustard-tint);
 }
 
-.problem-item-modern:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
-}
-
-.problem-icon {
-  font-size: 2rem;
-  margin-bottom: var(--spacing-sm);
-  display: block;
-  text-align: center;
-}
-
-.problem-item-modern h3 {
-  margin: 0 0 var(--spacing-sm) 0;
+.page-alimentacao .problem-item-modern h3{
+  margin: 0 0 var(--spacing-sm);
   font-size: 1rem;
   font-weight: 700;
-  color: #991b1b;
-  text-align: center;
+  letter-spacing: -0.02em;
+  color: var(--color-lead-gray);
 }
 
-.problem-solution p {
+.page-alimentacao .problem-solution p{
   margin-bottom: var(--spacing-xs);
   font-size: 0.8125rem;
-  line-height: 1.5;
+  line-height: 1.55;
+  color: var(--color-soft);
+}
+
+.page-alimentacao .problem-solution p strong{
   color: var(--color-lead-gray);
 }
 
-.problem-solution ul {
-  margin: var(--spacing-xs) 0 0 0;
+.page-alimentacao .problem-solution ul{
+  margin: var(--spacing-xs) 0 0;
   padding-left: var(--spacing-lg);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
-.problem-solution li {
+.page-alimentacao .problem-solution li{
   margin-bottom: var(--spacing-xs);
   font-size: 0.75rem;
-  color: var(--color-lead-gray);
+  color: var(--color-soft);
 }
 
+/* Responsivo — mobile first */
 @media (min-width: 640px) {
-  .feeding-problems {
+  .page-alimentacao .nutrition-needs, .page-alimentacao .food-grid-modern, .page-alimentacao .dangerous-foods-modern, .page-alimentacao .tips-grid, .page-alimentacao .treats-grid, .page-alimentacao .feeding-problems{
     grid-template-columns: repeat(2, 1fr);
   }
-  
-  .problem-item-modern h3 {
+
+  .page-alimentacao .food-list{
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .page-alimentacao .danger-card h3{
+    font-size: 1rem;
+  }
+
+  .page-alimentacao .danger-content p{
+    font-size: 0.8125rem;
+  }
+
+  .page-alimentacao .problem-item-modern h3{
     font-size: 1.125rem;
   }
-  
-  .problem-solution p {
+
+  .page-alimentacao .problem-solution p{
     font-size: 0.875rem;
   }
-  
-  .problem-solution li {
+
+  .page-alimentacao .problem-solution li{
     font-size: 0.8125rem;
   }
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
+@media (min-width: 768px) {
+  .page-alimentacao .alimentacao-hero{
+    padding-top: var(--spacing-3xl);
+    margin-bottom: var(--spacing-3xl);
   }
-  50% {
-    transform: translateY(-10px);
+
+  .page-alimentacao .section-header-modern h2{
+    font-size: 1.875rem;
+  }
+
+  .page-alimentacao .section-description{
+    font-size: 1rem;
+  }
+
+  .page-alimentacao .comparison-modern, .page-alimentacao .hydration-comparison-modern{
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .page-alimentacao .feeding-schedule{
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .page-alimentacao .comparison-card h3, .page-alimentacao .hydration-card h3{
+    font-size: 1.25rem;
+  }
+
+  .page-alimentacao .comparison-point strong{
+    font-size: 0.72rem;
+  }
+
+  .page-alimentacao .comparison-point li, .page-alimentacao .hydration-pros li, .page-alimentacao .hydration-cons li{
+    font-size: 0.875rem;
+  }
+
+  .page-alimentacao .schedule-card h3{
+    font-size: 1.125rem;
+  }
+
+  .page-alimentacao .schedule-item{
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-alimentacao .nutrition-needs, .page-alimentacao .dangerous-foods-modern{
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .page-alimentacao .food-grid-modern, .page-alimentacao .tips-grid, .page-alimentacao .treats-grid{
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .page-alimentacao .food-card h3{
+    font-size: 1.125rem;
+  }
+
+  .page-alimentacao .food-item, .page-alimentacao .tip-item p, .page-alimentacao .treat-item p{
+    font-size: 0.8125rem;
+  }
+
+  .page-alimentacao .tip-item h4, .page-alimentacao .treat-item h4{
+    font-size: 1rem;
+  }
+
+  .page-alimentacao .guideline-item{
+    font-size: 0.875rem;
   }
 }

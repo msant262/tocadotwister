@@ -89,6 +89,9 @@ const Header = () => {
                 <Link to="/artigos/apresentar-rato" onClick={closeMenu}>Apresentar novo rato</Link>
               </div>
             </div>
+            <Link to="/quiz" className="header-quiz-cta" onClick={closeMenu}>
+              Fazer quiz
+            </Link>
           </nav>
           <button 
             className={`header-menu-toggle ${isMenuOpen ? 'header-menu-toggle-open' : ''}`}

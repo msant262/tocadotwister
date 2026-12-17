@@ -61,7 +61,7 @@ const Habitacao = () => {
   }, [])
 
   return (
-    <>
+    <div className="page-habitacao">
       <section className="habitacao-hero" ref={heroRef}>
         <Container>
           <div className="habitacao-hero-content">
@@ -1276,7 +1276,7 @@ const Habitacao = () => {
       </section>
         </div>
       </Container>
-    </>
+    </div>
   )
 }
 

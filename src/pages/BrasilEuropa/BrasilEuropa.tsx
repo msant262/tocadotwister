@@ -46,7 +46,7 @@ const BrasilEuropa = () => {
   }, [])
 
   return (
-    <>
+    <div className="page-brasil">
       <section className="brasil-hero" ref={heroRef}>
         <Container>
           <div className="brasil-hero-content">
@@ -729,7 +729,7 @@ const BrasilEuropa = () => {
       </section>
       </div>
     </Container>
-    </>
+    </div>
   )
 }
 

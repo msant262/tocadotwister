@@ -60,7 +60,7 @@ const Basico = () => {
   }, [])
 
   return (
-    <>
+    <div className="page-basico">
       <section className="basico-hero" ref={heroRef}>
         <Container>
           <div className="basico-hero-content">
@@ -461,7 +461,7 @@ const Basico = () => {
       </section>
         </div>
       </Container>
-    </>
+    </div>
   )
 }
 

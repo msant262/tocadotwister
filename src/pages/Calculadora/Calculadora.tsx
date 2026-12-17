@@ -55,7 +55,7 @@ const Calculadora = () => {
   }
 
   return (
-    <Container>
+    <Container className="page-calculadora">
       <div className="page-header">
         <h1>Calculadora de Gaiola</h1>
         <p className="page-intro">

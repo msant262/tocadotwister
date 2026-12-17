@@ -86,7 +86,7 @@ const ArtigosList = () => {
   }, [artigos])
 
   return (
-    <>
+    <div className="page-artigos-list">
       <section className="artigos-hero" ref={heroRef}>
         <Container>
           <div className="artigos-hero-content">
@@ -218,7 +218,7 @@ const ArtigosList = () => {
           </div>
         </div>
       </Container>
-    </>
+    </div>
   )
 }
 

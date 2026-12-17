@@ -134,7 +134,7 @@ const Quiz = () => {
     }
 
     return (
-      <Container>
+      <Container className="page-quiz">
         <div className="page-header">
           <h1>Quiz: Você está pronto para ter um Twister?</h1>
         </div>
@@ -161,7 +161,7 @@ const Quiz = () => {
   const question = questions[currentQuestion]
 
   return (
-    <Container>
+    <Container className="page-quiz">
       <div className="page-header">
         <h1>Quiz: Você está pronto para ter um Twister?</h1>
         <p className="page-intro">

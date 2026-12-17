@@ -2,17 +2,63 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import anime from 'animejs'
 import Container from '../../components/Container/Container'
-import Card from '../../components/Card/Card'
 import Button from '../../components/Button/Button'
 import Stats from '../../components/Stats/Stats'
-import HighlightBox from '../../components/HighlightBox/HighlightBox'
+import logoRato from '../../img/logoRato.png'
+import { artigosConfig } from '../Artigos/artigos.config'
 import './Home.css'
+
+const guias = [
+  {
+    to: '/basico',
+    idx: '01',
+    title: 'O Básico',
+    desc: 'O que é um Twister, diferenças para ratos de rua, inteligência, sociabilidade e expectativa de vida.',
+    tone: 'tint',
+  },
+  {
+    to: '/habitacao',
+    idx: '02',
+    title: 'Habitação',
+    desc: 'Calcule o espaço necessário, escolha a gaiola ideal e os substratos seguros.',
+    tone: '',
+  },
+  {
+    to: '/alimentacao',
+    idx: '03',
+    title: 'Alimentação',
+    desc: 'A melhor nutrição, com tabelas completas de alimentos permitidos e proibidos.',
+    tone: '',
+  },
+  {
+    to: '/enriquecimento',
+    idx: '04',
+    title: 'Enriquecimento',
+    desc: 'Brinquedos DIY, foraging e layouts de gaiola para um ambiente estimulante.',
+    tone: '',
+  },
+  {
+    to: '/brasil-europa',
+    idx: '05',
+    title: 'Brasil',
+    desc: 'Recursos, produtos e serviços disponíveis no mercado brasileiro para seus ratos.',
+    tone: 'tint',
+  },
+]
+
+const valores = [
+  { n: 'V.01', title: 'Precisão', desc: 'Informações verificadas, baseadas em evidências científicas e práticas internacionais.' },
+  { n: 'V.02', title: 'Adaptação local', desc: 'Produtos, serviços e recursos disponíveis na realidade brasileira.' },
+  { n: 'V.03', title: 'Bem-estar animal', desc: 'A saúde e o bem-estar dos ratos vêm antes de qualquer recomendação.' },
+  { n: 'V.04', title: 'Educação', desc: 'A educação é a base de uma criação responsável e bem-sucedida.' },
+  { n: 'V.05', title: 'Acessibilidade', desc: 'Conteúdo gratuito e acessível, de iniciantes a criadores experientes.' },
+  { n: 'V.06', title: 'Atualização contínua', desc: 'Conteúdo revisado com as descobertas e práticas mais recentes.' },
+]
 
 const Home = () => {
   const heroRef = useRef<HTMLDivElement>(null)
   const cardsRef = useRef<HTMLDivElement>(null)
   const aboutRef = useRef<HTMLDivElement>(null)
-  const twisterInfoRef = useRef<HTMLDivElement>(null)
   const valuesRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -20,8 +66,8 @@ const Home = () => {
       anime({
         targets: heroRef.current,
         opacity: [0, 1],
-        translateY: [30, 0],
-        duration: 800,
+        translateY: [18, 0],
+        duration: 700,
         easing: 'easeOutExpo',
       })
     }
@@ -29,12 +75,12 @@ const Home = () => {
 
   useEffect(() => {
     if (cardsRef.current) {
-      const cards = cardsRef.current.querySelectorAll('.feature-card')
+      const cards = cardsRef.current.querySelectorAll('.bento-cell')
       anime({
         targets: cards,
         opacity: [0, 1],
-        translateY: [50, 0],
-        delay: (_el, i) => i * 100,
+        translateY: [24, 0],
+        delay: (_el, i) => i * 80,
         duration: 600,
         easing: 'easeOutExpo',
       })
@@ -46,23 +92,10 @@ const Home = () => {
       anime({
         targets: aboutRef.current,
         opacity: [0, 1],
-        translateY: [40, 0],
-        duration: 800,
+        translateY: [18, 0],
+        duration: 700,
         easing: 'easeOutExpo',
-        delay: 200,
-      })
-    }
-  }, [])
-
-  useEffect(() => {
-    if (twisterInfoRef.current) {
-      anime({
-        targets: twisterInfoRef.current,
-        opacity: [0, 1],
-        translateY: [40, 0],
-        duration: 800,
-        easing: 'easeOutExpo',
-        delay: 100,
+        delay: 150,
       })
     }
   }, [])
@@ -73,9 +106,9 @@ const Home = () => {
       anime({
         targets: items,
         opacity: [0, 1],
-        scale: [0.9, 1],
-        delay: (_el, i) => i * 150,
-        duration: 600,
+        translateY: [14, 0],
+        delay: (_el, i) => i * 90,
+        duration: 550,
         easing: 'easeOutExpo',
       })
     }
@@ -83,358 +116,188 @@ const Home = () => {
 
   return (
     <div className="home">
-      <section className="hero" ref={heroRef}>
+      <section className="home-hero" ref={heroRef}>
         <Container>
-          <div className="hero-content">
-            <h1 className="hero-title">Bem-vindo à Toca do Twister</h1>
-            <p className="hero-subtitle">
-              Seu guia completo sobre criação de Ratos Twister no Brasil
-            </p>
-            <p className="hero-description">
-              Informações precisas, baseadas em evidências científicas e melhores práticas internacionais, 
-              adaptadas especialmente para a realidade brasileira. Tudo que você precisa para criar e cuidar 
-              de seus Ratos Twister de forma responsável e com muito amor.
-            </p>
-            <div className="hero-buttons">
-              <Button as={Link} to="/basico" size="lg" className="hero-btn-primary">
-                Começar Agora
-              </Button>
-              <Link to="/quiz" className="hero-btn-quiz">
-                <span className="quiz-icon">🎯</span>
-                <span className="quiz-text">
-                  <strong>Você está pronto?</strong>
-                  <small>Teste seus conhecimentos</small>
-                </span>
-                <span className="quiz-arrow">→</span>
-              </Link>
+          <p className="hero-label">Guia completo · Criação responsável · Brasil</p>
+          <h1 className="hero-title">
+            Bem-vindo à Toca do <span className="accent">Twister.</span>
+          </h1>
+          <p className="hero-lede">
+            Seu guia completo sobre criação de Ratos Twister no Brasil.
+          </p>
+          <p className="hero-desc">
+            Informações precisas, baseadas em evidências científicas e melhores práticas internacionais,
+            adaptadas especialmente para a realidade brasileira. Tudo que você precisa para criar e cuidar
+            de seus Ratos Twister de forma responsável e com muito amor.
+          </p>
+          <div className="hero-buttons">
+            <Button as={Link} to="/basico" size="lg">
+              Começar agora <span className="btn-arr">→</span>
+            </Button>
+            <Button as={Link} to="/quiz" variant="outline" size="lg">
+              Você está pronto? Teste no quiz
+            </Button>
+          </div>
+          <Stats />
+        </Container>
+      </section>
+
+      <section className="home-about" ref={aboutRef}>
+        <Container>
+          <div className="sec-head">
+            <span className="sec-label">01 — O essencial</span>
+            <div>
+              <h2>O que é um Rato Twister?</h2>
+              <p className="sec-sub">E por que a Toca do Twister existe.</p>
+            </div>
+          </div>
+          <div className="about-grid">
+            <div className="about-side">
+              <img src={logoRato} alt="Ilustração de um rato twister em verde sálvia" />
+              <div>
+                <span className="side-label">Rattus norvegicus</span>
+                <p>Linhagem doméstica, criada para companhia.</p>
+              </div>
+            </div>
+            <div className="about-body">
+              <p>
+                Os Ratos Twister são ratos domésticos criados especificamente para serem animais de estimação.
+                Diferente dos ratos de rua, eles são <span className="sage">sociáveis, inteligentes e carinhosos</span>,
+                desenvolvidos através de criação seletiva para serem companheiros ideais.
+              </p>
+              <p>
+                São animais extremamente sociais que precisam viver em grupos de pelo menos 2 ratos, com
+                expectativa de vida de 2 a 3 anos e cuidados específicos em habitação, alimentação e
+                enriquecimento ambiental.
+              </p>
+              <p>
+                A <strong>Toca do Twister</strong> nasceu da necessidade de reunir informações precisas, baseadas
+                em evidências científicas e nas melhores práticas internacionais, adaptadas à realidade
+                brasileira — um guia completo e acessível para uma criação responsável.
+              </p>
+              <ul className="hl-list">
+                <li>Muito inteligentes e fáceis de treinar</li>
+                <li>Extremamente sociáveis e carinhosos</li>
+                <li>Perfeitos para viver em ambientes domésticos</li>
+              </ul>
             </div>
           </div>
         </Container>
       </section>
 
-      <Container>
-        <section className="twister-info" ref={twisterInfoRef}>
-          <div className="twister-info-content">
-            <div className="twister-info-text">
-              <h2>O que é um Rato Twister? 🐭</h2>
-              <p>
-                Os Ratos Twister são ratos domésticos criados especificamente para serem animais de estimação. 
-                Diferente dos ratos de rua, eles são <strong>sociáveis, inteligentes e carinhosos</strong>, 
-                desenvolvidos através de criação seletiva para serem companheiros ideais.
-              </p>
-              <p>
-                Eles são animais extremamente <strong>sociais</strong> que precisam viver em grupos de pelo menos 2 ratos, 
-                têm uma <strong>expectativa de vida de 2 a 3 anos</strong> e requerem cuidados específicos em termos de 
-                habitação, alimentação e enriquecimento ambiental.
-              </p>
-              <div className="twister-info-highlights">
-                <div className="info-highlight-item">
-                  <span className="highlight-icon">🧠</span>
-                  <span>Muito inteligentes e fáceis de treinar</span>
-                </div>
-                <div className="info-highlight-item">
-                  <span className="highlight-icon">❤️</span>
-                  <span>Extremamente sociáveis e carinhosos</span>
-                </div>
-                <div className="info-highlight-item">
-                  <span className="highlight-icon">🏠</span>
-                  <span>Perfeitos para viver em ambientes domésticos</span>
-                </div>
-              </div>
-            </div>
-            <div className="twister-info-visual">
-              <div className="twister-emoji-large">🐭</div>
+      <section className="home-guias">
+        <Container>
+          <div className="sec-head">
+            <span className="sec-label">02 — Guias</span>
+            <div>
+              <h2>O que você vai aprender</h2>
+              <p className="sec-sub">Seis guias completos para criar e cuidar dos seus Ratos Twister.</p>
             </div>
           </div>
-        </section>
+          <div className="guias-bento" ref={cardsRef}>
+            {guias.map((guia) => (
+              <Link key={guia.to} to={guia.to} className={`bento-cell ${guia.tone}`}>
+                <span className="cell-idx">
+                  {guia.idx} <span className="cell-go">↗</span>
+                </span>
+                <h3>{guia.title}</h3>
+                <p>{guia.desc}</p>
+              </Link>
+            ))}
+            <Link to="/calculadora" className="bento-cell sage">
+              <span className="cell-idx">
+                06 <span className="cell-go">↗</span>
+              </span>
+              <h3>Ferramentas</h3>
+              <p>Dimensione a gaiola e teste seus conhecimentos com nossas ferramentas interativas.</p>
+              <span className="mini-links">
+                <span>Calculadora</span>
+                <span>Quiz</span>
+              </span>
+            </Link>
+          </div>
+        </Container>
+      </section>
 
-        <section className="about-project" ref={aboutRef}>
-          <div className="section-header">
-            <h2>Sobre a Toca do Twister</h2>
-            <p className="section-subtitle">
-              Seu guia completo e confiável sobre criação de Ratos Twister no Brasil
-            </p>
-          </div>
-          <div className="about-content">
-            <div className="about-text">
-              <p>
-                A <strong>Toca do Twister</strong> nasceu da necessidade de reunir informações precisas, 
-                baseadas em evidências científicas e nas melhores práticas internacionais, adaptadas 
-                especificamente para a realidade brasileira.
-              </p>
-              <p>
-                Nosso objetivo é fornecer um <strong>guia completo e acessível</strong> para todos que desejam 
-                criar Ratos Twister de forma responsável, garantindo o bem-estar desses animais incríveis.
-              </p>
+      <section className="home-values" ref={valuesRef}>
+        <Container>
+          <div className="sec-head">
+            <span className="sec-label">03 — Valores</span>
+            <div>
+              <h2>O que nos guia</h2>
             </div>
-            <HighlightBox variant="info" icon="📚" className="about-highlight">
-              <div>
-                <h3>Conteúdo Baseado em Evidências</h3>
-                <p>
-                  Todas as informações são baseadas em pesquisas científicas, padrões internacionais 
-                  de bem-estar animal e experiências de criadores experientes, adaptadas para o contexto brasileiro.
-                </p>
-              </div>
-            </HighlightBox>
-          </div>
-        </section>
-
-        <section className="values" ref={valuesRef}>
-          <div className="section-header">
-            <h2>Nossos Valores</h2>
-            <p className="section-subtitle">
-              O que nos guia na criação deste projeto
-            </p>
           </div>
           <div className="values-grid">
-            <div className="value-item">
-              <div className="value-icon">🎯</div>
-              <h3>Precisão</h3>
+            {valores.map((valor) => (
+              <div className="value-item" key={valor.n}>
+                <span className="v-n">{valor.n}</span>
+                <h3>{valor.title}</h3>
+                <p>{valor.desc}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="home-quiz">
+        <Container>
+          <div className="quiz-grid">
+            <div>
+              <span className="sec-label quiz-label">04 — Antes de adotar</span>
+              <h2>Descubra se você está pronto para ter um Twister</h2>
               <p>
-                Informações verificadas e baseadas em evidências científicas e melhores práticas internacionais.
+                Responda ao quiz interativo e descubra se você tem os conhecimentos necessários para cuidar
+                de Ratos Twister. É rápido, divertido e educativo.
               </p>
+              <div className="quiz-feats">
+                <span>8 perguntas</span>
+                <span>5 minutos</span>
+                <span>Resultado instantâneo</span>
+              </div>
             </div>
-            <div className="value-item">
-              <div className="value-icon">🇧🇷</div>
-              <h3>Adaptação Local</h3>
-              <p>
-                Conteúdo adaptado para a realidade brasileira, com produtos, serviços e recursos disponíveis no Brasil.
-              </p>
-            </div>
-            <div className="value-item">
-              <div className="value-icon">❤️</div>
-              <h3>Bem-estar Animal</h3>
-              <p>
-                Priorizamos sempre o bem-estar e a saúde dos Ratos Twister em todas as nossas recomendações.
-              </p>
-            </div>
-            <div className="value-item">
-              <div className="value-icon">📖</div>
-              <h3>Educação</h3>
-              <p>
-                Acreditamos que a educação é a base para uma criação responsável e bem-sucedida.
-              </p>
-            </div>
-            <div className="value-item">
-              <div className="value-icon">🤝</div>
-              <h3>Acessibilidade</h3>
-              <p>
-                Conteúdo gratuito e acessível para todos, desde iniciantes até criadores experientes.
-              </p>
-            </div>
-            <div className="value-item">
-              <div className="value-icon">🔄</div>
-              <h3>Atualização Contínua</h3>
-              <p>
-                Mantemos nosso conteúdo atualizado com as mais recentes descobertas e melhores práticas.
-              </p>
+            <div className="quiz-action">
+              <Button as={Link} to="/quiz" size="lg">
+                Fazer o quiz agora <span className="btn-arr">→</span>
+              </Button>
             </div>
           </div>
-        </section>
+        </Container>
+      </section>
 
-        <section className="features">
-          <div className="section-header">
-            <h2>O que você vai aprender</h2>
-            <p className="section-subtitle">
-              Guias completos para criar e cuidar de seus Ratos Twister
-            </p>
-          </div>
-          <div className="features-grid" ref={cardsRef}>
-            <Card className="feature-card">
-              <div className="feature-icon">📚</div>
-              <h3>O Básico</h3>
-              <p>
-                Entenda o que é um Twister, diferenças para ratos de rua, 
-                inteligência, sociabilidade e expectativa de vida.
-              </p>
-              <Button as={Link} to="/basico" variant="outline">
-                Saiba mais →
-              </Button>
-            </Card>
-
-            <Card className="feature-card">
-              <div className="feature-icon">🏠</div>
-              <h3>Habitação</h3>
-              <p>
-                Aprenda a calcular o espaço necessário, escolher a gaiola ideal 
-                e os substratos seguros para seus ratos.
-              </p>
-              <Button as={Link} to="/habitacao" variant="outline">
-                Saiba mais →
-              </Button>
-            </Card>
-
-            <Card className="feature-card">
-              <div className="feature-icon">🥗</div>
-              <h3>Alimentação</h3>
-              <p>
-                Descubra a melhor nutrição para seus ratos, com tabelas completas 
-                de alimentos permitidos e proibidos.
-              </p>
-              <Button as={Link} to="/alimentacao" variant="outline">
-                Saiba mais →
-              </Button>
-            </Card>
-
-            <Card className="feature-card">
-              <div className="feature-icon">🎪</div>
-              <h3>Enriquecimento</h3>
-              <p>
-                Crie um ambiente estimulante com brinquedos DIY, foraging 
-                e layouts de gaiola ideais.
-              </p>
-              <Button as={Link} to="/enriquecimento" variant="outline">
-                Saiba mais →
-              </Button>
-            </Card>
-
-            <Card className="feature-card">
-              <div className="feature-icon">🌍</div>
-              <h3>Brasil</h3>
-              <p>
-                Guia completo de recursos, produtos e serviços disponíveis no Brasil 
-                para seus ratos. Aproveite o melhor do mercado brasileiro!
-              </p>
-              <Button as={Link} to="/brasil-europa" variant="outline">
-                Saiba mais →
-              </Button>
-            </Card>
-
-            <Card className="feature-card">
-              <div className="feature-icon">🛠️</div>
-              <h3>Ferramentas</h3>
-              <p>
-                Use nossa calculadora de gaiola e faça o quiz para descobrir 
-                se você está pronto para ter um Twister.
-              </p>
-              <div className="card-buttons">
-                <Button as={Link} to="/calculadora" variant="outline" size="sm">
-                  Calculadora
-                </Button>
-                <Button as={Link} to="/quiz" variant="outline" size="sm">
-                  Quiz
-                </Button>
-              </div>
-            </Card>
-          </div>
-        </section>
-
-        <Stats />
-
-        <section className="why-use">
-          <Container>
-            <div className="section-header">
-              <h2>Por que usar a Toca do Twister?</h2>
-              <p className="section-subtitle">
-                Tudo que você precisa em um só lugar
-              </p>
+      <section className="home-artigos">
+        <Container>
+          <div className="sec-head">
+            <span className="sec-label">05 — Artigos</span>
+            <div>
+              <h2>Artigos em destaque</h2>
+              <p className="sec-sub">Respostas para as perguntas mais comuns sobre Ratos Twister.</p>
             </div>
-            <div className="why-use-grid">
-              <div className="why-use-item">
-                <div className="why-use-icon">📋</div>
-                <h3>Guias Completos</h3>
-                <p>
-                  Informações detalhadas sobre habitação, alimentação, enriquecimento e cuidados básicos, 
-                  tudo em um formato fácil de seguir.
-                </p>
-              </div>
-              <div className="why-use-item">
-                <div className="why-use-icon">🛠️</div>
-                <h3>Ferramentas Práticas</h3>
-                <p>
-                  Calculadora de gaiola para determinar o espaço adequado e quiz interativo para testar seus conhecimentos.
-                </p>
-              </div>
-              <div className="why-use-item">
-                <div className="why-use-icon">📚</div>
-                <h3>Artigos Educativos</h3>
-                <p>
-                  Respostas para as perguntas mais comuns, baseadas em evidências e experiências reais.
-                </p>
-              </div>
-              <div className="why-use-item">
-                <div className="why-use-icon">🇧🇷</div>
-                <h3>Focado no Brasil</h3>
-                <p>
-                  Produtos, serviços e recursos disponíveis no mercado brasileiro, com dicas específicas para nossa realidade.
-                </p>
-              </div>
-            </div>
-          </Container>
-        </section>
-
-        <section className="quiz-highlight">
-          <Container>
-            <Card className="quiz-card">
-              <div className="quiz-card-content">
-                <div className="quiz-card-icon">🎯</div>
-                <div className="quiz-card-text">
-                  <h2>Descubra se você está pronto para ter um Twister</h2>
-                  <p>
-                    Responda nosso quiz interativo e descubra se você tem os conhecimentos 
-                    necessários para cuidar de Ratos Twister. É rápido, divertido e educativo!
-                  </p>
-                  <div className="quiz-features">
-                    <span className="quiz-feature">✓ 8 perguntas</span>
-                    <span className="quiz-feature">✓ 5 minutos</span>
-                    <span className="quiz-feature">✓ Resultado instantâneo</span>
-                  </div>
+          </div>
+          <div className="art-list">
+            {artigosConfig.map((artigo, index) => (
+              <Link
+                key={artigo.slug}
+                to={`/artigos/${artigo.slug}`}
+                className={`art-row${index === 0 ? ' featured' : ''}`}
+              >
+                <div>
+                  <h3>{artigo.title}</h3>
+                  <p>{artigo.excerpt}</p>
                 </div>
-                <div className="quiz-card-action">
-                  <Button as={Link} to="/quiz" size="lg" className="quiz-cta-btn">
-                    Fazer Quiz Agora
-                  </Button>
-                </div>
-              </div>
-            </Card>
-          </Container>
-        </section>
-
-        <section className="artigos-preview">
-          <Container>
-            <div className="section-header">
-              <h2>Artigos em Destaque</h2>
-              <p className="section-subtitle">
-                Respostas para as perguntas mais comuns sobre Ratos Twister
-              </p>
-            </div>
-            <div className="artigos-preview-grid">
-              <Card className="artigo-preview-card">
-                <span className="artigo-badge">Cuidados</span>
-                <h3>Rato Twister cheira mal?</h3>
-                <p>Como evitar odores na gaiola com cuidados adequados</p>
-                <Button as={Link} to="/artigos/cheira-mal" variant="outline" size="sm">
-                  Ler artigo →
-                </Button>
-              </Card>
-              <Card className="artigo-preview-card">
-                <span className="artigo-badge">Comportamento</span>
-                <h3>Por que não ter apenas um?</h3>
-                <p>Entenda a regra de ouro da criação de ratos</p>
-                <Button as={Link} to="/artigos/nao-ter-apenas-um" variant="outline" size="sm">
-                  Ler artigo →
-                </Button>
-              </Card>
-              <Card className="artigo-preview-card">
-                <span className="artigo-badge">Alimentação</span>
-                <h3>Alimentos tóxicos</h3>
-                <p>Lista completa do que evitar para manter seus ratos seguros</p>
-                <Button as={Link} to="/artigos/alimentos-toxicos" variant="outline" size="sm">
-                  Ler artigo →
-                </Button>
-              </Card>
-            </div>
-            <div className="artigos-cta">
-              <Button as={Link} to="/artigos" size="lg">
-                Ver todos os artigos
-              </Button>
-            </div>
-          </Container>
-        </section>
-      </Container>
+                <span className="art-cat">{artigo.category}</span>
+                <span className="art-go">→</span>
+              </Link>
+            ))}
+          </div>
+          <div className="art-all">
+            <Button as={Link} to="/artigos" variant="outline">
+              Ver todos os artigos <span className="btn-arr">→</span>
+            </Button>
+          </div>
+        </Container>
+      </section>
     </div>
   )
 }
 
 export default Home
-

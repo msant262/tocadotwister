@@ -9,10 +9,10 @@ interface StatItem {
 }
 
 const stats: StatItem[] = [
-  { number: '2-3', label: 'Anos de vida', icon: '⏱️' },
-  { number: '2+', label: 'Ratos mínimo', icon: '🐭' },
-  { number: '0.5m³', label: 'Volume por rato', icon: '📏' },
-  { number: '100%', label: 'Sociáveis', icon: '❤️' },
+  { number: '2–3', label: 'Anos de expectativa de vida', icon: '⏱️' },
+  { number: '2+', label: 'Ratos por grupo, no mínimo', icon: '🐭' },
+  { number: '0,5 m³', label: 'Volume de gaiola por rato', icon: '📏' },
+  { number: '100%', label: 'Sociáveis — companhia é essencial', icon: '❤️' },
 ]
 
 const Stats = () => {

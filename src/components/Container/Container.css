@@ -1,37 +1,11 @@
 .container {
   width: 100%;
   margin: 0 auto;
-  padding: 0 var(--spacing-md);
-}
-
-@media (min-width: 640px) {
-  .container {
-    max-width: 640px;
-  }
-}
-
-@media (min-width: 768px) {
-  .container {
-    max-width: 768px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .container {
-    max-width: 1024px;
-  }
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
 }
 
 @media (min-width: 1280px) {
   .container {
-    max-width: 1400px;
-    padding: 0 var(--spacing-xl);
+    max-width: 1200px;
   }
 }
-
-@media (min-width: 1536px) {
-  .container {
-    max-width: 1600px;
-  }
-}
-

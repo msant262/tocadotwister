@@ -2,18 +2,31 @@
 
 Site completo sobre criação de Ratos Twister no Brasil. Desenvolvido com React 19.2, TypeScript, Vite 7.2.7 e anime.js.
 
-## 🎨 Design System
+## 🎨 Design System — "Minimalista Quente"
+
+Base monocromática quente com um único acento de marca (sálvia dessaturado).
+Superfícies flat, divisórias hairline, sem sombras nem gradientes.
 
 ### Cores
-- **Verde Sálvia** (#8FBC8F): Natureza, saúde e alimentação natural
-- **Amarelo Mostarda** (#FFDB58): Energia, inteligência e aspecto lúdico
-- **Branco Off-White** (#F8F9FA): Fundo limpo
-- **Cinza Chumbo** (#2F4F4F): Textos e rodapés
-- **Azul Bebê** (#E0FFFF): Detalhes de higiene e limpeza
+- **Bone** (#FAF7F2): fundo quente
+- **Card** (#F1ECE2) / **Card 2** (#EAE3D6): superfícies e zebras
+- **Line** (#E3DCCD): divisórias hairline
+- **Ink** (#33302A): títulos e texto principal
+- **Soft** (#7C766A): texto secundário
+- **Verde Sálvia** (#6F8266): único acento de marca + semântica de sucesso
+- **Sage Tint** (#E6EBE0): painéis de destaque e estados positivos
+- **Âmbar** (#C99A35) + **Mustard Tint** (#F1E3BC): reservados a avisos
+- **Névoa** (#E9EEEF): detalhes de higiene e informação
+- **Danger Tint** (#F2E0D9) / **Error** (#A8503C): estados de perigo
 
 ### Tipografia
-- **Títulos**: Fredoka
-- **Corpo do Texto**: Lato
+- **Display e corpo**: Satoshi (400/500/700/900)
+- **Dados, labels e badges**: JetBrains Mono (uppercase, tracking largo)
+
+### Estrutura
+- Cada página escopa seu CSS sob uma classe raiz (`.page-basico`, `.page-artigo`, …)
+  para evitar vazamento de estilos entre rotas.
+- Tokens centralizados em `src/index.css` (CSS variables) e `src/styles/`.
 
 ## 🚀 Tecnologias
 

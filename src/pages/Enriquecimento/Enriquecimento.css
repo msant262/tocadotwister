@@ -1,739 +1,358 @@
-/* Estilos específicos - Design Moderno e Compacto */
+/* Enriquecimento — Design System "Minimalista Quente" */
 
-/* Hero Section */
-.enriquecimento-hero {
-  background: linear-gradient(135deg, var(--color-sage-green) 0%, #7aab7a 50%, var(--color-mustard-yellow) 100%);
-  color: var(--color-white);
-  padding: var(--spacing-2xl) 0 calc(var(--spacing-2xl) + 20px);
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  margin-bottom: var(--spacing-4xl);
-  opacity: 0;
+/* Hero — painel plano, alinhado à esquerda */
+.page-enriquecimento .enriquecimento-hero{
+  padding: var(--spacing-2xl) 0 0;
+  margin-bottom: var(--spacing-2xl);
+  opacity: 0; /* revelado pelo anime.js */
 }
 
-.enriquecimento-hero::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: 
-    radial-gradient(circle at 30% 50%, rgba(255, 219, 88, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 70% 80%, rgba(224, 255, 255, 0.1) 0%, transparent 50%);
-  pointer-events: none;
+.page-enriquecimento .enriquecimento-hero-content{
+  background-color: var(--color-sage-tint);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  text-align: left;
 }
 
-.enriquecimento-hero::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 100px;
-  background: linear-gradient(to bottom, transparent, var(--color-off-white));
-  pointer-events: none;
-}
-
-.enriquecimento-hero-content {
-  max-width: 900px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
-}
-
-.enriquecimento-hero-title {
-  font-size: 1.875rem;
+.page-enriquecimento .enriquecimento-hero-title{
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--color-lead-gray);
   margin-bottom: var(--spacing-md);
-  color: var(--color-white);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  font-weight: 700;
-  line-height: 1.2;
-  font-family: var(--font-heading);
+  max-width: 20ch;
 }
 
-.enriquecimento-hero-subtitle {
-  font-size: 1rem;
-  margin-bottom: 0;
-  opacity: 0.95;
-  line-height: 1.5;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
+.page-enriquecimento .enriquecimento-hero-subtitle{
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  color: var(--color-soft);
+  line-height: 1.6;
+  max-width: 60ch;
+  margin: 0;
 }
 
-@media (min-width: 768px) {
-  .enriquecimento-hero {
-    padding: var(--spacing-4xl) 0 calc(var(--spacing-4xl) + 40px);
-    margin-bottom: var(--spacing-4xl);
-  }
-  
-  .enriquecimento-hero-title {
-    font-size: 3.5rem;
-  }
-  
-  .enriquecimento-hero-subtitle {
-    font-size: 1.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .enriquecimento-hero-title {
-    font-size: 4rem;
-  }
-}
-
-/* Content Sections */
-.content-section {
-  opacity: 1;
-  margin-bottom: var(--spacing-xl);
-}
-
-.content-section:last-of-type {
-  margin-bottom: var(--spacing-lg);
-}
-
-.enriquecimento-page-content {
+/* Estrutura da página */
+.page-enriquecimento .enriquecimento-page-content{
   padding-bottom: var(--spacing-xl);
 }
 
-/* Section Header Modern */
-.section-header-modern {
-  text-align: center;
+.page-enriquecimento .content-section{
+  margin-bottom: var(--spacing-xl);
+}
+
+.page-enriquecimento .content-section:last-of-type{
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Cabeçalhos de seção */
+.page-enriquecimento .section-header-modern{
+  text-align: left;
   margin-bottom: var(--spacing-xl);
   padding-bottom: var(--spacing-md);
-  border-bottom: 2px solid var(--color-sage-green);
+  border-bottom: 1px solid var(--color-line);
 }
 
-.section-header-modern h2 {
+.page-enriquecimento .section-header-modern h2{
   margin-bottom: var(--spacing-sm);
   font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
-.section-description {
+.page-enriquecimento .section-description{
   font-size: 0.9375rem;
-  color: var(--color-lead-gray);
-  opacity: 0.8;
-  max-width: 800px;
-  margin: 0 auto;
+  color: var(--color-soft);
+  max-width: 70ch;
+  margin: 0;
   line-height: 1.6;
 }
 
-@media (min-width: 768px) {
-  .section-header-modern h2 {
-    font-size: 1.875rem;
-  }
-  
-  .section-description {
-    font-size: 1rem;
-  }
+/* Base comum: tiles planos e ícones squircle */
+.page-enriquecimento .enrichment-card, .page-enriquecimento .toy-category, .page-enriquecimento .foraging-card, .page-enriquecimento .diy-card, .page-enriquecimento .rotation-card, .page-enriquecimento .sensory-card, .page-enriquecimento .activity-card{
+  background-color: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-/* Enrichment Grid Modern */
-.enrichment-grid-modern {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-sm);
-  margin: var(--spacing-lg) 0;
+.page-enriquecimento .enrichment-card:hover, .page-enriquecimento .toy-category:hover, .page-enriquecimento .foraging-card:hover, .page-enriquecimento .diy-card:hover, .page-enriquecimento .rotation-card:hover, .page-enriquecimento .sensory-card:hover, .page-enriquecimento .activity-card:hover{
+  background-color: var(--color-card-2);
 }
 
-.enrichment-card {
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-off-white) 100%);
-  border-radius: 10px;
-  border: 2px solid #e9ecef;
-  border-left: 4px solid var(--color-sage-green);
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(47, 79, 79, 0.08);
-  opacity: 1;
-}
-
-.enrichment-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(143, 188, 143, 0.15);
-}
-
-.enrichment-icon {
-  font-size: 2.5rem;
-  margin-bottom: var(--spacing-sm);
-  display: block;
-  text-align: center;
-  animation: float 3s ease-in-out infinite;
-}
-
-.enrichment-card h3 {
-  margin: 0 0 var(--spacing-sm) 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--color-sage-green);
-  text-align: center;
-}
-
-.enrichment-card p {
-  margin-bottom: var(--spacing-sm);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--color-lead-gray);
-  text-align: center;
-}
-
-.enrichment-tips {
-  margin-top: var(--spacing-sm);
-  padding: var(--spacing-xs) var(--spacing-sm);
-  background: rgba(143, 188, 143, 0.1);
-  border-radius: 8px;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--color-lead-gray);
-}
-
-.enrichment-tips ul {
-  margin: var(--spacing-xs) 0 0 0;
-  padding-left: var(--spacing-lg);
-}
-
-.enrichment-tips li {
-  margin-bottom: var(--spacing-xs);
-}
-
-.enrichment-where {
-  margin-top: var(--spacing-sm);
-  padding: var(--spacing-xs) var(--spacing-sm);
-  background: rgba(224, 255, 255, 0.2);
-  border-radius: 8px;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--color-lead-gray);
-  text-align: center;
-}
-
-@media (min-width: 640px) {
-  .enrichment-grid-modern {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .enrichment-card h3 {
-    font-size: 1.125rem;
-  }
-  
-  .enrichment-card p {
-    font-size: 0.875rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .enrichment-grid-modern {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-/* Commercial Toys */
-.commercial-toys {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-sm);
-  margin: var(--spacing-lg) 0;
-}
-
-.toy-category {
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-off-white) 100%);
-  border-radius: 10px;
-  border: 2px solid #e9ecef;
-  border-left: 4px solid var(--color-baby-blue);
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(47, 79, 79, 0.08);
-  text-align: center;
-}
-
-.toy-category:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(224, 255, 255, 0.15);
-}
-
-.toy-icon {
-  font-size: 2.5rem;
-  margin-bottom: var(--spacing-sm);
-  display: block;
-}
-
-.toy-category h3 {
-  margin: 0 0 var(--spacing-sm) 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--color-sage-green);
-}
-
-.toy-category p {
-  margin-bottom: var(--spacing-sm);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--color-lead-gray);
-}
-
-.toy-list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--spacing-xs);
-}
-
-.toy-item {
-  padding: var(--spacing-xs);
-  background: rgba(255, 255, 255, 0.6);
-  border-radius: 6px;
-  font-size: 0.75rem;
-  line-height: 1.4;
-  color: var(--color-lead-gray);
-  text-align: center;
-}
-
-@media (min-width: 640px) {
-  .commercial-toys {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .toy-category h3 {
-    font-size: 1.125rem;
-  }
-  
-  .toy-item {
-    font-size: 0.8125rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .commercial-toys {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-/* Foraging Methods Modern */
-.foraging-methods-modern {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-sm);
-  margin: var(--spacing-lg) 0;
-}
-
-.foraging-card {
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: linear-gradient(135deg, #f0f9ff 0%, var(--color-white) 100%);
-  border-radius: 10px;
-  border: 2px solid #e9ecef;
-  border-left: 4px solid var(--color-baby-blue);
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(47, 79, 79, 0.08);
-  position: relative;
-}
-
-.foraging-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(224, 255, 255, 0.15);
-}
-
-.foraging-number {
-  position: absolute;
-  top: var(--spacing-sm);
-  right: var(--spacing-sm);
-  width: 32px;
-  height: 32px;
-  background: linear-gradient(135deg, var(--color-baby-blue) 0%, #7dd3fc 100%);
-  color: var(--color-white);
-  border-radius: 50%;
+.page-enriquecimento .enrichment-icon, .page-enriquecimento .toy-icon, .page-enriquecimento .diy-icon, .page-enriquecimento .rotation-icon, .page-enriquecimento .sensory-icon, .page-enriquecimento .activity-icon{
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 1rem;
-  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
-}
-
-.foraging-card h3 {
-  margin: 0 0 var(--spacing-sm) 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--color-sage-green);
-  padding-right: 50px;
-}
-
-.foraging-card p {
+  font-size: 1.4rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
   margin-bottom: var(--spacing-sm);
-  font-size: 0.8125rem;
-  line-height: 1.5;
+}
+
+.page-enriquecimento .enrichment-card h3, .page-enriquecimento .toy-category h3, .page-enriquecimento .foraging-card h3, .page-enriquecimento .diy-card h3, .page-enriquecimento .rotation-card h3, .page-enriquecimento .sensory-card h3, .page-enriquecimento .activity-card h3{
+  margin: 0 0 var(--spacing-xs);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--color-lead-gray);
 }
 
-.foraging-tips {
+.page-enriquecimento .enrichment-card p, .page-enriquecimento .toy-category p, .page-enriquecimento .foraging-card p, .page-enriquecimento .rotation-card p, .page-enriquecimento .sensory-card p, .page-enriquecimento .activity-card p{
+  margin: 0 0 var(--spacing-sm);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-soft);
+}
+
+.page-enriquecimento .rotation-card p{
+  margin-bottom: 0;
+}
+
+/* Blocos de dicas com hairline (enrichment / foraging / activity) */
+.page-enriquecimento .enrichment-tips, .page-enriquecimento .foraging-tips, .page-enriquecimento .activity-tips{
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--color-line);
+}
+
+.page-enriquecimento .enrichment-tips strong, .page-enriquecimento .foraging-tips strong, .page-enriquecimento .activity-tips strong{
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-lead-gray);
+}
+
+.page-enriquecimento .enrichment-tips ul, .page-enriquecimento .foraging-tips ul, .page-enriquecimento .activity-tips ul{
+  margin: 0;
+  padding-left: var(--spacing-lg);
+  line-height: 1.6;
+}
+
+.page-enriquecimento .enrichment-tips li, .page-enriquecimento .foraging-tips li, .page-enriquecimento .activity-tips li{
+  margin-bottom: var(--spacing-xs);
+  font-size: 0.8125rem;
+  color: var(--color-soft);
+}
+
+/* Faixas de informação (onde encontrar / exemplos sensoriais) */
+.page-enriquecimento .enrichment-where, .page-enriquecimento .sensory-examples{
   margin-top: var(--spacing-sm);
   padding: var(--spacing-xs) var(--spacing-sm);
-  background: rgba(224, 255, 255, 0.2);
-  border-radius: 8px;
+  background-color: var(--color-baby-blue);
+  border-radius: var(--radius-sm);
   font-size: 0.75rem;
   line-height: 1.5;
+  color: var(--color-soft);
+}
+
+.page-enriquecimento .enrichment-where strong, .page-enriquecimento .sensory-examples strong{
   color: var(--color-lead-gray);
 }
 
-.foraging-tips ul {
-  margin: var(--spacing-xs) 0 0 0;
-  padding-left: var(--spacing-lg);
+/* Layout da gaiola */
+.page-enriquecimento .enrichment-grid-modern{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-lg) 0;
 }
 
-.foraging-tips li {
+/* Brinquedos comerciais */
+.page-enriquecimento .commercial-toys{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-lg) 0;
+}
+
+.page-enriquecimento .toy-list{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-sm);
+}
+
+.page-enriquecimento .toy-item{
+  padding: 0.3rem 0.5rem;
+  background-color: var(--color-white);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-lead-gray);
+}
+
+/* Foraging */
+.page-enriquecimento .foraging-methods-modern{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-lg) 0;
+}
+
+.page-enriquecimento .foraging-number{
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-sage-green);
+  background-color: var(--color-sage-tint);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* DIY */
+.page-enriquecimento .diy-projects-modern{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-lg) 0;
+}
+
+.page-enriquecimento .diy-materials{
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-soft);
+  margin-bottom: var(--spacing-sm);
+}
+
+.page-enriquecimento .diy-materials strong{
+  color: var(--color-lead-gray);
+}
+
+.page-enriquecimento .diy-steps strong{
+  display: block;
   margin-bottom: var(--spacing-xs);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-lead-gray);
 }
 
+.page-enriquecimento .diy-steps ol{
+  margin: 0;
+  padding-left: var(--spacing-lg);
+  line-height: 1.6;
+}
+
+.page-enriquecimento .diy-steps li{
+  margin-bottom: var(--spacing-xs);
+  font-size: 0.8125rem;
+  color: var(--color-soft);
+}
+
+.page-enriquecimento .diy-variation{
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--color-sage-tint);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-soft);
+}
+
+.page-enriquecimento .diy-variation strong{
+  color: var(--color-lead-gray);
+}
+
+/* Rotação de brinquedos */
+.page-enriquecimento .rotation-tips{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-lg) 0;
+}
+
+/* Enriquecimento sensorial */
+.page-enriquecimento .sensory-enrichment{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-lg) 0;
+}
+
+/* Atividades fora da gaiola */
+.page-enriquecimento .out-of-cage{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-lg) 0;
+}
+
+/* Responsivo — mobile first */
 @media (min-width: 640px) {
-  .foraging-methods-modern {
+  .page-enriquecimento .enrichment-grid-modern, .page-enriquecimento .commercial-toys, .page-enriquecimento .foraging-methods-modern, .page-enriquecimento .diy-projects-modern, .page-enriquecimento .rotation-tips, .page-enriquecimento .sensory-enrichment, .page-enriquecimento .out-of-cage{
     grid-template-columns: repeat(2, 1fr);
   }
-  
-  .foraging-card h3 {
+
+  .page-enriquecimento .enrichment-card h3, .page-enriquecimento .toy-category h3, .page-enriquecimento .foraging-card h3, .page-enriquecimento .diy-card h3, .page-enriquecimento .rotation-card h3, .page-enriquecimento .sensory-card h3, .page-enriquecimento .activity-card h3{
     font-size: 1.125rem;
   }
-  
-  .foraging-card p {
+
+  .page-enriquecimento .enrichment-card p, .page-enriquecimento .foraging-card p, .page-enriquecimento .rotation-card p, .page-enriquecimento .sensory-card p, .page-enriquecimento .activity-card p{
+    font-size: 0.875rem;
+  }
+
+  .page-enriquecimento .toy-item{
+    font-size: 0.8125rem;
+  }
+
+  .page-enriquecimento .diy-materials, .page-enriquecimento .diy-steps li{
+    font-size: 0.875rem;
+  }
+
+  .page-enriquecimento .diy-variation, .page-enriquecimento .sensory-examples{
+    font-size: 0.8125rem;
+  }
+
+  .page-enriquecimento .activity-tips li{
     font-size: 0.875rem;
   }
 }
 
-@media (min-width: 1024px) {
-  .foraging-methods-modern {
-    grid-template-columns: repeat(3, 1fr);
+@media (min-width: 768px) {
+  .page-enriquecimento .enriquecimento-hero{
+    padding-top: var(--spacing-3xl);
+    margin-bottom: var(--spacing-3xl);
   }
-}
 
-/* DIY Projects Modern */
-.diy-projects-modern {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-sm);
-  margin: var(--spacing-lg) 0;
-}
-
-.diy-card {
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: linear-gradient(135deg, var(--color-white) 0%, #fffef0 100%);
-  border-radius: 10px;
-  border: 2px solid transparent;
-  border-left: 4px solid var(--color-mustard-yellow);
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(255, 219, 88, 0.15);
-  opacity: 1;
-}
-
-.diy-card:hover {
-  transform: translateY(-4px) rotateY(2deg);
-  box-shadow: 0 4px 12px rgba(255, 219, 88, 0.25);
-  border-color: var(--color-mustard-yellow);
-}
-
-.diy-icon {
-  font-size: 2.5rem;
-  margin-bottom: var(--spacing-sm);
-  display: block;
-  text-align: center;
-}
-
-.diy-card h3 {
-  margin: 0 0 var(--spacing-sm) 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--color-lead-gray);
-  text-align: center;
-}
-
-.diy-materials {
-  margin-bottom: var(--spacing-sm);
-  padding: var(--spacing-xs) var(--spacing-sm);
-  background: rgba(255, 219, 88, 0.1);
-  border-radius: 8px;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--color-lead-gray);
-}
-
-.diy-steps {
-  margin-bottom: var(--spacing-sm);
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--color-lead-gray);
-}
-
-.diy-steps ol {
-  margin: var(--spacing-xs) 0 0 0;
-  padding-left: var(--spacing-lg);
-}
-
-.diy-steps li {
-  margin-bottom: var(--spacing-xs);
-}
-
-.diy-variation {
-  margin-top: var(--spacing-sm);
-  padding: var(--spacing-xs) var(--spacing-sm);
-  background: rgba(255, 219, 88, 0.15);
-  border-radius: 8px;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--color-lead-gray);
-}
-
-@media (min-width: 640px) {
-  .diy-projects-modern {
-    grid-template-columns: repeat(2, 1fr);
+  .page-enriquecimento .section-header-modern h2{
+    font-size: 1.875rem;
   }
-  
-  .diy-card h3 {
-    font-size: 1.125rem;
-  }
-  
-  .diy-materials, .diy-steps, .diy-variation {
-    font-size: 0.8125rem;
-  }
-}
 
-@media (min-width: 1024px) {
-  .diy-projects-modern {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* Rotation Tips */
-.rotation-tips {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-sm);
-  margin: var(--spacing-lg) 0;
-}
-
-.rotation-card {
-  padding: var(--spacing-sm);
-  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-off-white) 100%);
-  border-radius: 10px;
-  border: 2px solid #e9ecef;
-  border-left: 4px solid var(--color-sage-green);
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(47, 79, 79, 0.08);
-  text-align: center;
-}
-
-.rotation-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(143, 188, 143, 0.15);
-}
-
-.rotation-icon {
-  font-size: 2rem;
-  margin-bottom: var(--spacing-xs);
-  display: block;
-}
-
-.rotation-card h3 {
-  margin: 0 0 var(--spacing-xs) 0;
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--color-sage-green);
-}
-
-.rotation-card p {
-  margin: 0;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--color-lead-gray);
-}
-
-@media (min-width: 640px) {
-  .rotation-tips {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .rotation-card h3 {
+  .page-enriquecimento .section-description{
     font-size: 1rem;
   }
-  
-  .rotation-card p {
-    font-size: 0.8125rem;
-  }
 }
 
 @media (min-width: 1024px) {
-  .rotation-tips {
+  .page-enriquecimento .enrichment-grid-modern, .page-enriquecimento .commercial-toys, .page-enriquecimento .rotation-tips, .page-enriquecimento .sensory-enrichment{
     grid-template-columns: repeat(4, 1fr);
   }
-}
 
-/* Sensory Enrichment */
-.sensory-enrichment {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-sm);
-  margin: var(--spacing-lg) 0;
-}
-
-.sensory-card {
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-off-white) 100%);
-  border-radius: 10px;
-  border: 2px solid #e9ecef;
-  border-left: 4px solid var(--color-baby-blue);
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(47, 79, 79, 0.08);
-  text-align: center;
-}
-
-.sensory-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(224, 255, 255, 0.15);
-}
-
-.sensory-icon {
-  font-size: 2.5rem;
-  margin-bottom: var(--spacing-sm);
-  display: block;
-}
-
-.sensory-card h3 {
-  margin: 0 0 var(--spacing-sm) 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--color-sage-green);
-}
-
-.sensory-card p {
-  margin-bottom: var(--spacing-sm);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--color-lead-gray);
-}
-
-.sensory-examples {
-  padding: var(--spacing-xs) var(--spacing-sm);
-  background: rgba(224, 255, 255, 0.2);
-  border-radius: 8px;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--color-lead-gray);
-}
-
-@media (min-width: 640px) {
-  .sensory-enrichment {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .sensory-card h3 {
-    font-size: 1.125rem;
-  }
-  
-  .sensory-card p {
-    font-size: 0.875rem;
-  }
-  
-  .sensory-examples {
-    font-size: 0.8125rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .sensory-enrichment {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-/* Out of Cage Activities */
-.out-of-cage {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--spacing-sm);
-  margin: var(--spacing-lg) 0;
-}
-
-.activity-card {
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-off-white) 100%);
-  border-radius: 10px;
-  border: 2px solid #e9ecef;
-  border-left: 4px solid var(--color-sage-green);
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 6px rgba(47, 79, 79, 0.08);
-}
-
-.activity-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(143, 188, 143, 0.15);
-}
-
-.activity-icon {
-  font-size: 2.5rem;
-  margin-bottom: var(--spacing-sm);
-  display: block;
-  text-align: center;
-}
-
-.activity-card h3 {
-  margin: 0 0 var(--spacing-sm) 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--color-sage-green);
-  text-align: center;
-}
-
-.activity-card p {
-  margin-bottom: var(--spacing-sm);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--color-lead-gray);
-  text-align: center;
-}
-
-.activity-tips {
-  margin-top: var(--spacing-sm);
-  padding: var(--spacing-xs) var(--spacing-sm);
-  background: rgba(143, 188, 143, 0.1);
-  border-radius: 8px;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--color-lead-gray);
-}
-
-.activity-tips ul {
-  margin: var(--spacing-xs) 0 0 0;
-  padding-left: var(--spacing-lg);
-}
-
-.activity-tips li {
-  margin-bottom: var(--spacing-xs);
-}
-
-@media (min-width: 640px) {
-  .out-of-cage {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .activity-card h3 {
-    font-size: 1.125rem;
-  }
-  
-  .activity-card p {
-    font-size: 0.875rem;
-  }
-  
-  .activity-tips {
-    font-size: 0.8125rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .out-of-cage {
+  .page-enriquecimento .foraging-methods-modern, .page-enriquecimento .diy-projects-modern, .page-enriquecimento .out-of-cage{
     grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
   }
 }
